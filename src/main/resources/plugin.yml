@@ -1,0 +1,12 @@
+main: net.novaplay.bedwars.BedWars
+name: "BedWars"
+api: ["1.0.0"]
+version: "1.0"
+author: "Ragnok123"
+depend: ["NovaCore"]
+load: POSTWORLD
+commands:
+ bw:
+   description: "BedWars"
+ hub:
+   description: "Transfer to hub"

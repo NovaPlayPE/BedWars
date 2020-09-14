@@ -1,0 +1,614 @@
+package net.novaplay.bedwars.arena;
+
+import java.util.ArrayList;
+
+import cn.nukkit.Player;
+import cn.nukkit.Server;
+import cn.nukkit.block.Block;
+import cn.nukkit.block.BlockPressurePlateBase;
+import cn.nukkit.entity.Entity;
+import cn.nukkit.entity.item.EntityItem;
+import cn.nukkit.entity.passive.EntityVillager;
+import cn.nukkit.event.EventHandler;
+import cn.nukkit.event.Listener;
+import cn.nukkit.event.block.BlockBreakEvent;
+import cn.nukkit.event.block.BlockPlaceEvent;
+import cn.nukkit.event.entity.EntityDamageByEntityEvent;
+import cn.nukkit.event.entity.EntityDamageEvent;
+import cn.nukkit.event.entity.EntityDespawnEvent;
+import cn.nukkit.event.entity.EntityExplodeEvent;
+import cn.nukkit.event.entity.ProjectileHitEvent;
+import cn.nukkit.event.entity.ProjectileLaunchEvent;
+import cn.nukkit.event.inventory.CraftItemEvent;
+import cn.nukkit.event.inventory.InventoryPickupItemEvent;
+import cn.nukkit.event.player.PlayerBedEnterEvent;
+import cn.nukkit.event.player.PlayerChatEvent;
+import cn.nukkit.event.player.PlayerDeathEvent;
+import cn.nukkit.event.player.PlayerDropItemEvent;
+import cn.nukkit.event.player.PlayerFoodLevelChangeEvent;
+import cn.nukkit.event.player.PlayerInteractEvent;
+import cn.nukkit.event.player.PlayerMoveEvent;
+import cn.nukkit.event.player.PlayerQuitEvent;
+import cn.nukkit.event.player.PlayerRespawnEvent;
+import cn.nukkit.item.Item;
+import cn.nukkit.level.GlobalBlockPalette;
+import cn.nukkit.level.Position;
+import cn.nukkit.level.Sound;
+import cn.nukkit.math.Vector3;
+import cn.nukkit.nbt.tag.CompoundTag;
+import cn.nukkit.nbt.tag.DoubleTag;
+import cn.nukkit.nbt.tag.FloatTag;
+import cn.nukkit.nbt.tag.ListTag;
+import cn.nukkit.network.protocol.UpdateBlockPacket;
+import cn.nukkit.potion.Effect;
+import net.novaplay.bedwars.BWPlayer;
+import net.novaplay.bedwars.BWType;
+import net.novaplay.bedwars.BedWars;
+import net.novaplay.bedwars.arena.object.GameData;
+import net.novaplay.bedwars.arena.object.Trap;
+import net.novaplay.bedwars.entity.EggBuilderEntity;
+import net.novaplay.bedwars.entity.FireballEntity;
+import net.novaplay.bedwars.util.EggBuilderUtil;
+import net.novaplay.bedwars.util.ExplosionUtil;
+import net.novaplay.core.Lang;
+import net.novaplay.core.player.NPlayer;
+import net.novaplay.core.utils.Utils;
+
+public class ArenaListener  implements Listener {
+	
+	@EventHandler
+	public void interact(PlayerInteractEvent event) {
+		Player player = event.getPlayer();
+		Item item = event.getItem();
+		Block block = event.getBlock();
+		BWPlayer pl = BedWars.getPlayer(player.getName());
+		try {
+		Arena a = pl.getArena();
+		if(a != null) {
+			if(a.PHASE < 2) {
+				if(event.getAction() == PlayerInteractEvent.Action.PHYSICAL) {
+					if(event.getBlock() instanceof BlockPressurePlateBase) {
+						event.setCancelled();
+						return;
+					}
+				}
+			} else if(a.PHASE >= 2 && a.PHASE <= 4 && player.getLevel().getName().equals(a.level.getName())) {
+				if(pl.getGameData().hasKit()) {
+					pl.getGameData().getKit().useItem(event);
+				}
+				if(BedWars.bwType == BWType.QUICK) {
+					a.getTeams().forEach((id, team) -> {
+						if((block.equals(team.getTeamBed().getPos1()) || block.equals(team.getTeamBed().getPos2())) && player.getInventory().getItemInHand().getId() == Item.CLOCK) {
+							if(team == a.getTeam(player)) {
+								event.setCancelled();
+								Utils.reduceItem(player, item);
+								team.getTeamBed().time += 10;
+								player.sendMessage(Lang.send(player, new String[] {
+										BedWars.getPrefix("a") + "You've added &b+10 &aseconds to your bed",
+										BedWars.getPrefix("a") + "Ты добавил &b+10 &aсекунд своей кровати"
+								}));
+							} else {
+								event.setCancelled();
+								player.sendMessage(Lang.send(player, new String[] {
+										BedWars.getPrefix("c") + "Are you crazy helping to enemy team??",
+										BedWars.getPrefix("c") + "Ты совсем поехал, помогая своим врагам??"
+								}));
+							}
+						}
+					});
+				}
+				if(item.getCustomName().equals("§6Bridge Builder")) {
+					event.setCancelled();
+					Utils.reduceItem(player, item);
+					CompoundTag nbt = new CompoundTag()
+							.putList(new ListTag<DoubleTag>("Pos")
+									.add(new DoubleTag("", player.x))
+									.add(new DoubleTag("", player.y + player.getEyeHeight()))
+									.add(new DoubleTag("", player.z)))
+					        .putList(new ListTag<DoubleTag>("Motion")
+					        		.add(new DoubleTag("", -Math.sin(player.yaw / 180 * Math.PI) * Math.cos(player.pitch / 180 * Math.PI)))
+					        		.add(new DoubleTag("", -Math.sin(player.pitch / 180 * Math.PI)))
+					        		.add(new DoubleTag("", Math.cos(player.yaw / 180 * Math.PI) * Math.cos(player.pitch / 180 * Math.PI))))
+					        .putList(new ListTag<FloatTag>("Rotation")
+					        		.add(new FloatTag("", (float) player.yaw))
+					        		.add(new FloatTag("", (float) player.pitch)));
+					EggBuilderEntity e = new EggBuilderEntity(player.chunk,nbt,player);
+					e.setMotion(e.getMotion().multiply(1));
+					e.spawnToAll();
+					EggBuilderUtil.bridges.put(e,Block.get(Block.SANDSTONE));
+				}else if(item.getCustomName().equals("§6Teleport to base")) {
+					event.setCancelled();
+					Utils.reduceItem(player, item);
+					Effect nausea = Effect.getEffect(Effect.NAUSEA);
+					nausea.setAmplifier(100);
+					nausea.setDuration(100);
+					player.addEffect(nausea);
+					Server.getInstance().getScheduler().scheduleDelayedTask(new Runnable() {
+						public void run(){player.teleport(a.getTeam(player).getTeamSpawn());}
+					},100);
+					player.teleport(a.getTeam(player).getTeamSpawn());
+				}else if(item.getCustomName().equals("§cRescue Platform")) {
+					event.setCancelled();							//xx0
+					Utils.reduceItem(player,item);					//xxx
+					Vector3 vec = player.clone().subtract(0,7,0);   //xx0
+					Vector3	vecx1 = vec.clone().add(1,0,0);
+					Vector3 vecx2 = vec.clone().subtract(1,0,0);
+					Vector3 vecz1 = vec.clone().add(0,0,1);
+					Vector3 vecz2 = vec.clone().subtract(0,0,1);
+					Vector3 vecxz1 = vec.clone().add(1,0,1);
+					Vector3 vecxz2 = vec.clone().add(-1,0,-1);
+					Vector3 vecxz3 = vec.clone().add(1,0,-1);
+					Vector3 vecxz4 = vec.clone().add(-1,0,1);
+					pl.isRescuePlatformUsed = true;
+					ArrayList<Vector3> v = new ArrayList<Vector3>() {{add(vec);add(vecx1);add(vecx2);
+					add(vecz1);add(vecz2);add(vecxz1);add(vecxz2);add(vecxz3);add(vecxz4);}};
+					for(Vector3 s : v) {
+						UpdateBlockPacket pk = new UpdateBlockPacket();
+						pk.x = (int) s.x;
+						pk.y = (int) s.y;
+						pk.z = (int) s.z;
+						pk.blockRuntimeId = GlobalBlockPalette.getOrCreateRuntimeId(Block.WOOL,0);
+						pk.flags = UpdateBlockPacket.FLAG_NONE;
+						a.players.forEach((id,gamers) -> { gamers.getLevel().setBlock(s,Block.get(Block.WOOL));});
+						Server.getInstance().getScheduler().scheduleDelayedTask(new Runnable() {public void run() {pl.isRescuePlatformUsed = false;}},100);
+						Server.getInstance().getScheduler().scheduleDelayedTask(new Runnable() {
+							public void run() {
+							a.players.forEach((id,gamers) -> {gamers.getLevel().setBlock(s,Block.get(Block.AIR));/*sendBlocks(new Player[] {gamers},new Vector3[] {s});*/});
+							}
+						},200);
+					}
+				}
+			}
+		}
+		} catch(NullPointerException e) {
+			
+		}
+		
+	}
+	
+	
+	@EventHandler
+	public void onHit(ProjectileHitEvent event) {
+		if(event.getEntity() instanceof EggBuilderEntity) {
+			EggBuilderEntity egg = (EggBuilderEntity)event.getEntity();
+			if(EggBuilderUtil.bridges.containsKey(egg)) {
+				EggBuilderUtil.bridges.remove(egg);
+			}
+		}
+	}
+	
+	@EventHandler
+	public void lUNCH(ProjectileLaunchEvent event){
+		if(event.getEntity() instanceof EggBuilderEntity) {
+			EggBuilderEntity egg = (EggBuilderEntity)event.getEntity();
+			if(egg.shootingEntity instanceof Player) {
+				Player player = (Player)egg.shootingEntity;
+				if(thrownEggs.contains(player)) {
+					thrownEggs.remove(player);
+					EggBuilderUtil.bridges.put(egg,Block.get(Block.SANDSTONE));
+				}
+			}
+		}
+	}
+	
+	public ArrayList<Player> thrownEggs = new ArrayList<Player>();
+	
+	@EventHandler
+	public void drop(PlayerDropItemEvent e) {
+		Player p = e.getPlayer();
+		BWPlayer d = BedWars.getPlayer(p.getName());
+		try {
+			Arena a = d.getArena();
+			if(a.game(p)) {
+				if(a.PHASE < a.ANTI_DAMAGE) {
+					e.setCancelled();
+				}
+			}
+		} catch (NullPointerException ex) {
+			
+		}
+	}
+	
+	@EventHandler
+	public void quit(PlayerQuitEvent e) {
+		Player p = e.getPlayer();
+		BWPlayer d = BedWars.getPlayer(p.getName());
+		try {
+			Arena a = d.getArena();
+			d.getArena().getTeam(p).removePlayer(p);
+			a.leave(p,"quit");
+		} catch(NullPointerException ex) {
+			
+		}
+	}
+	
+	@EventHandler
+	public void hunger(PlayerFoodLevelChangeEvent event) {
+		Player p = event.getPlayer();
+		BWPlayer d = BedWars.getPlayer(p.getName());
+		try {
+			Arena a = d.getArena();
+			if(a.PHASE < a.ANTI_DAMAGE) {
+				event.setCancelled();
+			}
+		}catch(NullPointerException e) {
+			
+		}
+	}
+	
+	@EventHandler
+	public void voidkill(PlayerMoveEvent e) {
+		Player p = e.getPlayer();
+		BWPlayer d = BedWars.getPlayer(p.getName());
+		try {
+			Arena a = d.getArena();
+			if(a.PHASE >= a.ANTI_DAMAGE && a.game(p)) {
+				if(p.getY()< 5) {
+					if(d.getGameData().damager == null){
+						kill(p,a,"void");		
+					} else {
+						Player damager = d.getGameData().damager;
+						BWPlayer hitter = BedWars.getPlayer(damager.getName());
+						kill(p,damager,a,"kill");
+					}
+				} else {
+					Block block = e.getTo().getLevelBlock();
+					ArrayList<Trap> traps = new ArrayList<Trap>(a.traps);
+					for(Trap trap : traps) {
+						if(trap.getTrap().equals(block)) {
+							if(!trap.getTeam().getName().equals(a.getTeam(p).getName())) {
+								trap.activate(p);
+								a.traps.remove(trap);
+							}
+						}
+					}
+				}
+			}
+		}catch(NullPointerException ex) {
+			
+		}
+	}
+	
+	
+	@EventHandler
+	public void handleBreak(BlockBreakEvent event) {
+		Player player = event.getPlayer();
+		BWPlayer p = BedWars.getPlayer(player.getName());
+		try {
+			Arena a = p.getArena();
+			if(a.PHASE < a.ANTI_DAMAGE) {
+				event.setCancelled();
+			} else {
+				if(!a.allowedBlocks.contains(event.getBlock().getId())) {
+					event.setCancelled();
+				}
+				a.getTeams().forEach((id,team) -> {
+					if(event.getBlock().equals(team.getTeamBed().getPos1()) || event.getBlock().equals(team.getTeamBed().getPos2())) {
+						if(team.getName() != a.getTeam(player).getName()) {
+							team.getTeamBed().destroyBed();
+							event.setDrops(new Item[] {});
+							p.addBeds(1);
+							p.getBaseData().addExperience(50);
+							p.getBaseData().addMoney(50);
+							team.players.forEach((s,teammates) -> {
+								String title = Lang.send(teammates, new String[] {"&cBED DESTROYED", "&cКРОВАТЬ УНИЧТОЖЕНА"});
+								String subtitle = Lang.send(teammates, new String[] {"&eBe careful", "&eБудь осторожнее"});
+								teammates.sendTitle(title,subtitle);
+							});
+							a.players.forEach((s,pla) -> {
+								pla.getLevel().addSound(pla, Sound.MOB_ENDERDRAGON_DEATH);
+								pla.sendMessage(Lang.send(pla, new String[] {
+										BedWars.getPrefix("f")+"BED OF TEAM "+ team.getColor()+team.getName() + " &fWAS DESTROYED BY "+p.getGameNick(),
+										BedWars.getPrefix("f")+"КРОВАТЬ КОМАНДЫ "+ team.getColor()+team.getName() + " &fБЫЛА УНИЧТОЖЕНА " + p.getGameNick()
+								}));
+							});
+						} else {
+							event.setCancelled();
+						}
+					}
+				});
+			}
+			
+		}catch(NullPointerException e) {
+			
+		}
+	}
+	
+	@EventHandler
+	public void handleBlockPlace(BlockPlaceEvent event) {
+		Player player = event.getPlayer();
+		BWPlayer p = BedWars.getPlayer(player.getName());
+		try {
+			Arena a = p.getArena();
+			if(a.PHASE < a.ANTI_DAMAGE && a.game(player)) {
+				event.setCancelled();
+			} else if(a.PHASE >=2 && a.PHASE <= 4 && a.game(player)) {
+				Item item = event.getItem();
+				if(item.getCustomName().equals("§eBlinding Trap")) {
+					Trap trap = new Trap(event.getBlock(),a.getTeam(player));
+					a.traps.add(trap);
+				}
+			}
+		} catch(NullPointerException e) {
+			
+		}
+	}
+	
+	@EventHandler
+	public void chat(PlayerChatEvent e) {
+		Player p = e.getPlayer();
+		BWPlayer d = BedWars.getPlayer(p.getName());
+		try {
+			Arena a = d.getArena();
+			if(a.game(p)) {
+				e.setCancelled();
+				if(a.getTeam(p) == null) {
+					a.players.forEach((n, pla) -> {pla.sendMessage("§7[§dLOBBY§7] " + p.getDisplayName() + " §l§7> " + e.getMessage());});
+				} else {
+					if(e.getMessage().startsWith("!")) {
+						a.players.forEach((n, pla) -> {pla.sendMessage("§7["+a.getTeam(p).getColor()+"ALL§7] " + p.getDisplayName() + " §7> " + e.getMessage().substring(1));});
+					} else {
+						a.getTeam(p).players.forEach((n, pla) -> {pla.sendMessage("§7["+a.getTeam(p).getColor()+"TEAM§7] " + p.getDisplayName() + " §7> " + e.getMessage());});
+					}
+				}
+			}
+		} catch(NullPointerException ex) {
+			
+		}
+	}
+	
+	@EventHandler
+	public void handleExplosion(EntityExplodeEvent e) {
+		
+	}
+	
+	@EventHandler
+	public void handleDespawn(EntityDespawnEvent e) {
+		Entity entity = e.getEntity();
+		if(entity instanceof FireballEntity) {
+			FireballEntity snowball = (FireballEntity)entity;
+			if(snowball.namedTag.getString("kit_id").equals("wizard")) {
+				Player player = Server.getInstance().getPlayerExact(snowball.namedTag.getString("player"));
+				if(player != null) {
+					BWPlayer p = BedWars.getPlayer(player.getName());
+					try {
+						Arena a = p.getArena();
+						ExplosionUtil explo = new ExplosionUtil(entity.getPosition(),0.8,null);
+						explo.explode(a,entity.namedTag.getString("team"));
+					} catch(NullPointerException ex) {}
+				}
+			}
+		}
+	}
+	
+	@EventHandler
+	public void pickup(InventoryPickupItemEvent e) {
+		EntityItem itemEntity = e.getItem();
+		Item item = itemEntity.getItem();
+		if(e.getInventory().getHolder() instanceof Player) {
+			Player p = (Player)e.getInventory().getHolder();
+			BWPlayer d = BedWars.getPlayer(p.getName());
+			if(BedWars.bwType == BWType.MATERIAL) {
+				if(item.getId() == Item.BRICK) {
+					e.setCancelled();
+					itemEntity.close();
+					d.getGameData().resources +=3;
+				} else if(item.getId() == Item.IRON_INGOT) {
+					d.getGameData().resources += 10;
+					itemEntity.close();
+					e.setCancelled();
+				} else if(item.getId() == Item.GOLD_INGOT) {
+					d.getGameData().resources += 20;
+					itemEntity.close();
+					e.setCancelled();
+				}
+			}
+		}
+	}
+	
+	@EventHandler
+	public void handleBedEnter(PlayerBedEnterEvent e) {
+		e.setCancelled();
+	}
+	
+	@EventHandler
+	public void craftItem(CraftItemEvent e) {
+		e.setCancelled();
+	}
+	
+	@EventHandler
+	public void handleDamage(EntityDamageEvent event) {
+		Entity entity = event.getEntity();
+		if(entity instanceof Player) {
+			BWPlayer data = BedWars.getPlayer(((Player)entity).getName());
+			try {
+				Arena a = data.getArena();
+				if(a.PHASE < 2) {
+					event.setCancelled();
+				} else if(a.PHASE >= 2 && a.PHASE <= 4) {
+					if(data.isRescuePlatformUsed){
+						event.setCancelled();
+					}
+				}
+			}catch(NullPointerException e) {
+				
+			}
+		}
+	    if(event instanceof EntityDamageByEntityEvent) {
+	    	EntityDamageByEntityEvent e = (EntityDamageByEntityEvent) event;
+	    	if(e.getEntity() instanceof EntityVillager && e.getDamager() instanceof Player) {
+	    		e.setCancelled();
+	    		Player damager = (Player) e.getDamager();
+	    		BWPlayer p = BedWars.getPlayer(damager.getName());
+	    		try {
+	    			Arena a = p.getArena();
+	    			if(a.PHASE >= a.ANTI_DAMAGE && a.game(damager)) {
+	    				a.getShopManager().openShop(damager);
+	    			}
+	    		} catch(NullPointerException exception) {
+	    			
+	    		}
+	    	}
+	    	else if(e.getEntity() instanceof Player &&  e.getDamager() instanceof Player) {
+	    		Player target = (Player) e.getEntity();
+	    		Player damager = (Player) e.getDamager();
+	    		BWPlayer p = BedWars.getPlayer(target.getName());
+	    		BWPlayer at = BedWars.getPlayer(damager.getName());
+	    		try {
+	    			Arena a = p.getArena();
+	    			if(a.PHASE > a.ANTI_DAMAGE) {
+	    				if(damager.getInventory().getItemInHand().getCustomName().equals("§l§7Knockback stick")) {
+	    					if(!e.isCancelled()) {
+	    						e.setKnockBack(1);
+	    					}
+	    				}
+	    				if(a.game(target) && a.game(damager)) {
+	    					if(a.getTeam(target).getName() != a.getTeam(damager).getName()) {
+	    						at.getGameData().target = target;
+	    						p.getGameData().damager = damager;
+	    						if(p.getGameData().hasKit()) {
+	    							p.getGameData().getKit().useDanage((EntityDamageByEntityEvent)event);
+	    						}
+	    						if(at.getGameData().hasKit()) {
+	    							at.getGameData().getKit().useDanage((EntityDamageByEntityEvent)event);
+	    						}
+	    						if ((target.getHealth() - event.getFinalDamage()) < 1) {
+	    							kill(target,damager,a,"kill");
+	    							event.setCancelled();	
+	    						}
+	    					} else {
+	    						event.setCancelled();
+	    					}
+	    				} else {
+	    				}
+	    			} else {
+	    				event.setCancelled();
+	    			}
+	    		} catch(NullPointerException exception) {
+	    			
+	    		}
+	    	}
+	    }
+	}
+	
+	@EventHandler
+	public void unexpectedDeath(PlayerDeathEvent e) {
+		Player p = e.getEntity();
+		BWPlayer b = BedWars.getPlayer(p.getName());
+		if(b.getArena() != null) {
+			try {
+				Arena a = b.getArena();
+				GameData d = b.getGameData();
+				d.dead = true;
+			}catch(NullPointerException ex) {}
+		}
+	}
+	
+	@EventHandler
+	public void unexpectedRespawn(PlayerRespawnEvent e) {
+		Player p = e.getPlayer();
+		BWPlayer b = BedWars.getPlayer(p.getName());
+		if(b.getArena() != null && !b.getBaseData().isInLobby()) {
+			try {
+				Arena a = b.getArena();
+				GameData d = b.getGameData();
+				d.dead = false;
+				if(a.getTeam(p).getTeamBed().isDestroyed()) {
+					p.setMaxHealth(20);
+					p.setHealth(20);
+					p.removeAllEffects();
+					a.getTeam(p).removePlayer(p);
+					//target.teleport(NovaCore.LEVEL.getSafeSpawn());
+					p.getFoodData().setLevel(20);
+					p.getInventory().clearAll();
+					a.leave(p,"lobby");
+					b.addLoses(1);
+				} else {
+					Vector3 v = a.getTeam(p).getTeamSpawn();
+					p.setHealth(p.getPlayer().getMaxHealth());
+					p.teleport(new Position(v.x,v.y,v.z,a.level));
+					p.getFoodData().setLevel(20);
+					p.removeAllEffects();
+				}
+			}catch(NullPointerException ex) {}
+		}
+	}
+	
+	public void kill(Player target,Arena a,String reason) {
+		kill(target,null,a,reason);
+	}
+	
+	public void kill(Player target, Player damager, Arena a,String reason) {
+		BWPlayer targeter = BedWars.getPlayer(target.getName());
+		if(damager != null) {
+			BWPlayer attacker = BedWars.getPlayer(damager.getName());	
+			if(reason.equals("kill")) {
+				a.players.forEach((s,p) -> {
+					p.sendMessage(Lang.send(p, new String[] {
+						BedWars.getPrefix("a")+"Player "+attacker.getGameNick() + " &asmashed player " + targeter.getGameNick() + " &ainto cocktail",	
+						BedWars.getPrefix("a")+"Игрок "+attacker.getGameNick() + " &aраздавил игрока " + targeter.getGameNick() + " &aв хороший коктейль"
+					}));
+				});
+				if(attacker.getGameData().hasKit()) {
+					attacker.getGameData().getKit().kill(damager,target);
+				}
+				NPlayer dat = attacker.getBaseData();
+				dat.addMoney(5);
+				dat.addExperience(5);
+				attacker.addKills(1);
+				attacker.addRound(1);
+				targeter.getGameData().damager = null;
+				attacker.getGameData().target = null;
+			}
+		}
+		BWPlayer player = BedWars.getPlayer(target.getName());
+		player.addDeaths(1);
+		if(reason.equals("void")) {
+			a.players.forEach((s,p) -> {
+				p.sendMessage(Lang.send(p, new String[] {
+						BedWars.getPrefix("a") + "Player "+ player.getGameNick() + " &ajust died, continue fight",
+						BedWars.getPrefix("a") + "Игрок "+ player.getGameNick() + " &aчто-то приуныл, продолжайте драться"
+				}));
+			});
+		}
+		if(!a.getTeam(target).getTeamBed().isDestroyed()) { //postel neni znicena
+			Vector3 v = a.getTeam(target).getTeamSpawn();
+			player.getPlayer().setHealth(player.getPlayer().getMaxHealth());
+			player.getPlayer().teleport(new Position(v.x,v.y,v.z,a.level));
+			player.getPlayer().getFoodData().setLevel(20);
+			player.getPlayer().removeAllEffects();
+			Effect invis = Effect.getEffect(Effect.INVISIBILITY);
+			invis.setAmplifier(5);
+			invis.setDuration(80);
+			invis.setVisible(false);
+			target.addEffect(invis);
+			Effect clowness = Effect.getEffect(Effect.SLOWNESS);
+			clowness.setAmplifier(3);
+			clowness.setDuration(80);
+			Effect effect = Effect.getEffect(Effect.BLINDNESS);
+			effect.setAmplifier(100);
+			effect.setDuration(80);
+			target.addEffect(effect);
+			target.addEffect(clowness);
+			target.getInventory().clearAll();
+			target.getServer().getScheduler().scheduleDelayedTask(new Runnable() {
+				public void run() {
+					if(player.getGameData().hasKit()) {
+						player.getGameData().getKit().respawn(target);
+					}
+				}
+			},80);
+		} else { //tady uz je znicena
+			player.getPlayer().setMaxHealth(20);
+			player.getPlayer().setHealth(20);
+			player.getPlayer().removeAllEffects();
+			player.getArena().getTeam(target).removePlayer(target);
+			//target.teleport(NovaCore.LEVEL.getSafeSpawn());
+			target.getFoodData().setLevel(20);
+			target.getInventory().clearAll();
+			a.leave(target,"lobby");
+			player.addLoses(1);
+		}
+	}
+	
+}
