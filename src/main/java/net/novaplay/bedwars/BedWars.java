@@ -49,7 +49,7 @@ import net.novaplay.core.Lang;
 import net.novaplay.core.NovaCore;
 import net.novaplay.core.NovaServer;
 import net.novaplay.core.bossbar.BossBar;
-import net.novaplay.core.entity.LobbyNPC;
+import net.novaplay.core.entity.BasicNPC;
 import net.novaplay.core.player.NPlayer;
 import net.novaplay.core.server.ServerType;
 import net.novaplay.core.utils.ActivableItem;
@@ -384,9 +384,9 @@ public class BedWars extends PluginBase implements Listener{
 	@EventHandler
 	public void joinToArena(EntityDamageEvent event) {
 		if(event instanceof EntityDamageByEntityEvent) {
-			if(event.getEntity() instanceof LobbyNPC) {
+			if(event.getEntity() instanceof BasicNPC) {
 				event.setCancelled();
-				LobbyNPC npc = (LobbyNPC)event.getEntity();
+				BasicNPC npc = (BasicNPC)event.getEntity();
 				Player p = (Player) ((EntityDamageByEntityEvent)event).getDamager();
 				BWPlayer d = getPlayer(p.getName());
 				if(npc.getNpcId().equals("kit")) {
