@@ -439,8 +439,8 @@ public abstract class Arena implements IArena{
 		bossBar.removePlayer(player);
 		GTScoreboard.removeScoreboard(player);
 		leaveArena(player);
-		p.getBaseData().setLobby(true);
 		if(cause.equals("lobby")) {
+			p.getBaseData().setLobby(true);
 			player.setGamemode(2);
 			player.removeAllEffects();
 			player.getInventory().clearAll();
