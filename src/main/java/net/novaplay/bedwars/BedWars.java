@@ -45,13 +45,13 @@ import net.novaplay.bedwars.manager.QuickBedWarsManager;
 import net.novaplay.bedwars.maps.ArenaData;
 import net.novaplay.bedwars.maps.MapType;
 import net.novaplay.bedwars.util.EggBuilderUtil;
+import net.novaplay.common.server.ServerType;
 import net.novaplay.core.Lang;
 import net.novaplay.core.NovaCore;
-import net.novaplay.core.NovaServer;
+import net.novaplay.core.Settings;
 import net.novaplay.core.bossbar.BossBar;
 import net.novaplay.core.entity.BasicNPC;
 import net.novaplay.core.player.NPlayer;
-import net.novaplay.core.server.ServerType;
 import net.novaplay.core.utils.ActivableItem;
 import ru.ragnok123.gtscoreboard.GTScoreboard;
 import ru.ragnok123.gtscoreboard.scoreboard.Criteria;
@@ -116,7 +116,7 @@ public class BedWars extends PluginBase implements Listener{
 	}
 	
 	public void checkBedWarsType() {
-		ServerType typ = NovaCore.getInstance().getNserver().getServerType();
+		ServerType typ = Settings.SERVER_TYPE;
 		if(typ == ServerType.BEDWARS_CLASSIC) {
 			bwType = BWType.CLASSIC;
 			bedWarsManager = new ClassicBedWarsManager(this);
@@ -175,7 +175,7 @@ public class BedWars extends PluginBase implements Listener{
 	}
 	
 	public String getLobbyBossText() {
-		return "§a" + NovaCore.getInstance().getNserver().getId() + " §7| §fPlayers: §b"+String.valueOf(getServer().getOnlinePlayers().size());
+		return "§a" + Settings.SERVER_TYPE + " §7| §fPlayers: §b"+String.valueOf(getServer().getOnlinePlayers().size());
 	}
 	
 	public CompoundTag getItemNBT(MaterialSpawner spawner) {
