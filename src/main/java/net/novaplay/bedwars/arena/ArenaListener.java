@@ -50,7 +50,7 @@ import net.novaplay.bedwars.entity.EggBuilderEntity;
 import net.novaplay.bedwars.entity.FireballEntity;
 import net.novaplay.bedwars.util.EggBuilderUtil;
 import net.novaplay.bedwars.util.ExplosionUtil;
-import net.novaplay.core.Lang;
+import net.novaplay.core.lang.Lang;
 import net.novaplay.core.player.NPlayer;
 import net.novaplay.core.utils.Utils;
 

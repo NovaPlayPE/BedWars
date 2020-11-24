@@ -7,7 +7,7 @@ import cn.nukkit.item.ItemPotion;
 import cn.nukkit.item.enchantment.Enchantment;
 import net.novaplay.bedwars.arena.Arena;
 import net.novaplay.bedwars.arena.classic.ClassicArena;
-import net.novaplay.core.Lang;
+import net.novaplay.core.lang.Lang;
 import ru.ragnok123.menuAPI.form.impl.SimpleFormMenu;
 import ru.ragnok123.menuAPI.form.impl.elements.Button;
 import ru.ragnok123.menuAPI.form.impl.response.ButtonResponse;

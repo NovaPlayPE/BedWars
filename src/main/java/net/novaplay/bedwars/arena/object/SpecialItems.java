@@ -2,8 +2,7 @@ package net.novaplay.bedwars.arena.object;
 
 import cn.nukkit.Player;
 import cn.nukkit.item.Item;
-
-import net.novaplay.core.Lang;
+import net.novaplay.core.lang.Lang;
 import net.novaplay.core.utils.ActivableItem;
 import ru.ragnok123.menuAPI.form.impl.SimpleFormMenu;
 import ru.ragnok123.menuAPI.form.impl.elements.Button;

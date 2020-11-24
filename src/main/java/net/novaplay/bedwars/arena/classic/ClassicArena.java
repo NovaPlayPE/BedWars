@@ -9,7 +9,7 @@ import net.novaplay.bedwars.arena.Arena;
 import net.novaplay.bedwars.arena.shop.ClassicShop;
 import net.novaplay.bedwars.manager.BedWarsManager;
 import net.novaplay.bedwars.maps.MapType;
-import net.novaplay.core.Lang;
+import net.novaplay.core.lang.Lang;
 import ru.ragnok123.gtscoreboard.GTScoreboard;
 import ru.ragnok123.gtscoreboard.scoreboard.Criteria;
 import ru.ragnok123.gtscoreboard.scoreboard.DisplaySlot;

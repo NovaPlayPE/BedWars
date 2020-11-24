@@ -16,7 +16,7 @@ import net.novaplay.bedwars.BWType;
 import net.novaplay.bedwars.BedWars;
 import net.novaplay.bedwars.arena.object.Team;
 import net.novaplay.bedwars.arena.quick.QuickArena;
-import net.novaplay.core.Lang;
+import net.novaplay.core.lang.Lang;
 import net.novaplay.core.player.NPlayer;
 import net.novaplay.core.utils.ActivableItem;
 import ru.ragnok123.menuAPI.form.impl.SimpleFormMenu;

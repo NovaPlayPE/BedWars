@@ -6,7 +6,7 @@ import net.novaplay.api.player.GamePlayer;
 import net.novaplay.bedwars.BWLang;
 import net.novaplay.bedwars.BWPlayer;
 import net.novaplay.bedwars.BedWars;
-import net.novaplay.core.Lang;
+import net.novaplay.core.lang.Lang;
 
 public class CoinsData implements KitData {
 

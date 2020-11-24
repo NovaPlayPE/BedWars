@@ -15,7 +15,7 @@ import net.novaplay.bedwars.BWPlayer;
 import net.novaplay.bedwars.BedWars;
 import net.novaplay.bedwars.entity.FireballEntity;
 import net.novaplay.api.kits.Kit;
-import net.novaplay.core.Lang;
+import net.novaplay.core.lang.Lang;
 import net.novaplay.core.utils.ActivableItem;
 
 public class WizzardKit implements Kit {

@@ -2,6 +2,7 @@ package net.novaplay.bedwars.arena;
 
 import net.novaplay.bedwars.*;
 import net.novaplay.core.*;
+import net.novaplay.core.lang.Lang;
 import net.novaplay.core.player.NPlayer;
 import ru.ragnok123.menuAPI.inventory.InventoryCategory;
 import ru.ragnok123.menuAPI.inventory.InventoryMenu;

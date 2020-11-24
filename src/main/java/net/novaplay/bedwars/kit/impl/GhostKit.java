@@ -7,7 +7,7 @@ import cn.nukkit.item.Item;
 import cn.nukkit.potion.Effect;
 import net.novaplay.bedwars.BWLang;
 import net.novaplay.api.kits.Kit;
-import net.novaplay.core.Lang;
+import net.novaplay.core.lang.Lang;
 import net.novaplay.core.utils.ActivableItem;
 import net.novaplay.core.utils.Utils;
 

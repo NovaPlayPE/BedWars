@@ -5,7 +5,7 @@ import cn.nukkit.event.entity.EntityDamageByEntityEvent;
 import cn.nukkit.event.player.PlayerInteractEvent;
 import cn.nukkit.potion.Effect;
 import net.novaplay.api.kits.Kit;
-import net.novaplay.core.Lang;
+import net.novaplay.core.lang.Lang;
 
 public class NinjaKit implements Kit {
 

@@ -46,11 +46,11 @@ import net.novaplay.bedwars.maps.ArenaData;
 import net.novaplay.bedwars.maps.MapType;
 import net.novaplay.bedwars.util.EggBuilderUtil;
 import net.novaplay.common.server.ServerType;
-import net.novaplay.core.Lang;
 import net.novaplay.core.NovaCore;
 import net.novaplay.core.Settings;
 import net.novaplay.core.bossbar.BossBar;
 import net.novaplay.core.entity.BasicNPC;
+import net.novaplay.core.lang.Lang;
 import net.novaplay.core.player.NPlayer;
 import net.novaplay.core.utils.ActivableItem;
 import ru.ragnok123.gtscoreboard.GTScoreboard;
@@ -512,7 +512,7 @@ public class BedWars extends PluginBase implements Listener{
 			Player player = (Player)sender;
 			NPlayer p = NovaCore.getPlayer(player.getName());
 			BWPlayer data = getPlayer(player.getName());
-			if(p.isAdmin() && p.getAdminManager().getRole() >= 3) {
+			if(player.hasPermission("novaplay.admin")) {
 			if(args[0].equals("npc")) {
 				if(args.length == 2) {
 					String mode = args[1];

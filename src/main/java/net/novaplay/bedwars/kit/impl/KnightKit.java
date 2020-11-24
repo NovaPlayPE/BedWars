@@ -6,7 +6,7 @@ import cn.nukkit.event.player.PlayerInteractEvent;
 import cn.nukkit.item.Item;
 import cn.nukkit.item.enchantment.Enchantment;
 import net.novaplay.api.kits.Kit;
-import net.novaplay.core.Lang;
+import net.novaplay.core.lang.Lang;
 
 public class KnightKit implements Kit {
 

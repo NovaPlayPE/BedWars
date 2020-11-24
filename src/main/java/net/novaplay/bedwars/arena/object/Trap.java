@@ -6,7 +6,7 @@ import cn.nukkit.potion.Effect;
 import lombok.Getter;
 import lombok.Setter;
 import net.novaplay.bedwars.BWLang;
-import net.novaplay.core.Lang;
+import net.novaplay.core.lang.Lang;
 
 public class Trap {
 	

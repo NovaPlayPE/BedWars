@@ -5,7 +5,7 @@ import net.novaplay.api.kits.Kit;
 import net.novaplay.api.player.IGameData;
 import net.novaplay.bedwars.BWPlayer;
 import net.novaplay.bedwars.BedWars;
-import net.novaplay.core.Lang;
+import net.novaplay.core.lang.Lang;
 import lombok.Getter;
 
 public class GameData implements IGameData{

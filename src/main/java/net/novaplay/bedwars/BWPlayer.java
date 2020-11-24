@@ -9,8 +9,8 @@ import net.novaplay.bedwars.arena.object.GameData;
 import net.novaplay.bedwars.arena.object.Team;
 import net.novaplay.bedwars.kit.KitManager;
 import net.novaplay.callback.MySQLCallback;
-import net.novaplay.core.Lang;
 import net.novaplay.core.NovaCore;
+import net.novaplay.core.lang.Lang;
 import net.novaplay.core.player.DisplayName;
 import net.novaplay.core.player.NPlayer;
 import ru.ragnok123.gtscoreboard.scoreboard.Scoreboard;
@@ -149,23 +149,21 @@ public class BWPlayer implements GamePlayer{
 		DisplayName display = getBaseData().getDisplayManager();
 		display.setSuffix(getPrefix());
 		display.setLevelVisible(false);
-		display.setRankVisible(getBaseData().hasRankWhileFake());
+		display.setRankVisible(getBaseData().getFakeManager().checkRank());
 		display.setColorVisible(true);
 		display.setColor(stringColor);
-		display.setName(getBaseData().getPlayerName());
-		getPlayer().setDisplayName(display.getFinalFormat());
-		getPlayer().setNameTag(getPlayer().getDisplayName());
+		display.setName(getBaseData().getName());
+		getBaseData().getNickManager().updateNametag();
 	}
 	
 	public void setupLobbyDisplayName() {
 		DisplayName display = getBaseData().getDisplayManager();
 		display.setSuffix(getPrefix());
 		display.setLevelVisible(true);
-		display.setRankVisible(getBaseData().hasRankWhileFake());
+		display.setRankVisible(getBaseData().getFakeManager().checkRank());
 		display.setColorVisible(false);
-		display.setName(getBaseData().getPlayerName());
-		getPlayer().setDisplayName(display.getFinalFormat());
-		getPlayer().setNameTag(getPlayer().getDisplayName());
+		display.setName(getBaseData().getName());
+		getBaseData().getNickManager().updateNametag();
 	}
 	
 	public void setRank(String rank) {
