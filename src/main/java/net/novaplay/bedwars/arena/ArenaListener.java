@@ -77,7 +77,7 @@ public class ArenaListener  implements Listener {
 					pl.getGameData().getKit().useItem(event);
 				}
 				if(BedWars.bwType == BWType.QUICK) {
-					a.getTeams().forEach((id, team) -> {
+					a.getTeams().forEach(team -> {
 						if((block.equals(team.getTeamBed().getPos1()) || block.equals(team.getTeamBed().getPos2())) && player.getInventory().getItemInHand().getId() == Item.CLOCK) {
 							if(team == a.getTeam(player)) {
 								event.setCancelled();
@@ -282,7 +282,7 @@ public class ArenaListener  implements Listener {
 				if(!a.allowedBlocks.contains(event.getBlock().getId())) {
 					event.setCancelled();
 				}
-				a.getTeams().forEach((id,team) -> {
+				a.getTeams().forEach(team -> {
 					if(event.getBlock().equals(team.getTeamBed().getPos1()) || event.getBlock().equals(team.getTeamBed().getPos2())) {
 						if(team.getName() != a.getTeam(player).getName()) {
 							team.getTeamBed().destroyBed();

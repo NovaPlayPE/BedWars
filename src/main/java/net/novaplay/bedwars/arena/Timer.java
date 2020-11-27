@@ -175,11 +175,11 @@ public class Timer extends Task{
 					this.arena.selectLevel();
 					ActivableItem teamItem = new ActivableItem(Item.BOOK, new String[] {"&l&cTeams", "&l&cКомманды"}, pl -> {
 						SimpleFormMenu form = new SimpleFormMenu(Lang.send(pl, new String[] {"&l&cTeams", "&l&cКомманды"}), "");
-						this.arena.getTeams().forEach((k,t) -> {
+						this.arena.getTeams().forEach(t -> {
 							String text = t.getColor() + t.getName() + " §7(§b"+t.players.size()+"§7/§b"+t.maxMembers+"§7)";
 							form.addButton(text, new ButtonResponse() {
 								public void onResponse(Player re, Button sponse) {
-									arena.selectTeam(re, t.getSettings());
+									arena.selectTeam(re, t);
 								}
 							});
 						});
@@ -242,7 +242,7 @@ public class Timer extends Task{
 			this.arena.time--;
 			switch(this.arena.time) {
 			case 0:
-				this.arena.getTeams().forEach((k,v) -> {
+				this.arena.getTeams().forEach(v -> {
 					if(v.players.size() == 0) {
 						v.getTeamBed().destroyBed();
 					}
@@ -324,7 +324,7 @@ public class Timer extends Task{
 			//drop
 			this.totalTime--;
 			if(BedWars.bwType == BWType.QUICK) {
-				this.arena.getTeams().forEach((id, teams) -> {
+				this.arena.getTeams().forEach(teams -> {
 					if(teams.getTeamBed().time > 0) {
 						teams.getTeamBed().time--;
 					} else if(teams.getTeamBed().time == 0) {

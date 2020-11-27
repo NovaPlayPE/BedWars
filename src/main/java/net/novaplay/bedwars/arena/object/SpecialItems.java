@@ -24,11 +24,11 @@ public class SpecialItems {
 	public void init() {
 		TEAMS_ITEM = new ActivableItem(Item.BOOK, new String[] {"&l&cTeams", "&l&cКомманды"}, pl -> {
 			SimpleFormMenu form = new SimpleFormMenu(Lang.send(pl, new String[] {"&l&cTeams", "&l&cКомманды"}), "");
-			this.arena.getTeams().forEach((k,t) -> {
+			this.arena.getTeams().forEach(t -> {
 				String text = t.getColor() + t.getName() + " §7(§b"+t.players.size()+"§7/§b"+t.maxMembers+"§7)";
 				form.addButton(text, new ButtonResponse() {
 					public void onResponse(Player re, Button sponse) {
-						arena.selectTeam(re, t.getSettings());
+						arena.selectTeam(re, t);
 					}
 				});
 			});

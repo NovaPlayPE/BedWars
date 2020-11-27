@@ -84,7 +84,7 @@ public class MaterialArena extends Arena {
 				"&c---&2Map: &e"+this.map+" &c---",
 				"&c---&2Карта: &e"+this.map+" &c---"
 		}));
-		getTeams().forEach((k,s) -> {obj.registerScore("bw_teams_"+s.getName(), s.getStatus(), s.scoreboardPos);});
+		getTeams().forEach(s -> {obj.registerScore("bw_teams_"+s.getName(), s.getStatus(), s.scoreboardPos);});
 		obj.registerScore("bw_empty", " ", 4);
 		obj.registerScore("bw_materials", Lang.send(player, new String[] {"&7>> &fMaterials: &e","&7>> &fМатериалов: &e"}) + "0",3);
 		obj.registerScore("bw_kit", Lang.send(player, new String[] {"&7>> &fKit: &bNONE", "&7>> &fКласс: ОТСУТСТВУЕТ"}),2);
@@ -95,7 +95,7 @@ public class MaterialArena extends Arena {
 			String kitName = d.getGameData().hasKit() ? d.getGameData().getKit().getName() : Lang.send(player, new String[] {
 					"NONE",
 					"ОТСУТСТВУЕТ"});
-			getTeams().forEach((k,s)->{obj.setScoreText("bw_teams_"+s.getName(), s.getStatus());});
+			getTeams().forEach(s->{obj.setScoreText("bw_teams_"+s.getName(), s.getStatus());});
 			obj.setScoreText("bw_materials", Lang.send(player, new String[] {"&7>> &fMaterials: &e","&7>> &fМатериалов: &e"}) + String.valueOf(d.getGameData().resources));
 			obj.setScoreText("bw_kit", Lang.send(player, new String[] {"&7>> &fKit: &b"+kitName, "&7>> &fКласс: &b"+kitName}));
 		});

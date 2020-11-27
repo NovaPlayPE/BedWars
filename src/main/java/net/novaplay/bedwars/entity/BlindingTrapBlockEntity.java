@@ -31,7 +31,7 @@ public class BlindingTrapBlockEntity extends BlockEntity{
 		Team team = null;
 		if(this.namedTag.contains("Team")) {
 			String teamId = this.namedTag.getString("TeamId");
-			for(Team teams : getArena().getTeams().values()) {
+			for(Team teams : getArena().getTeams()) {
 				if(teams.getName().contains(teamId)) {
 					team = teams;
 				}

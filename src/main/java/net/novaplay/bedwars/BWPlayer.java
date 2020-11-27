@@ -14,6 +14,7 @@ import net.novaplay.core.lang.Lang;
 import net.novaplay.core.player.DisplayName;
 import net.novaplay.core.player.NPlayer;
 import ru.ragnok123.gtscoreboard.scoreboard.Scoreboard;
+import ru.ragnok123.sqlNukkitLib.utils.Pair;
 
 import java.util.HashMap;
 
@@ -77,28 +78,23 @@ public class BWPlayer implements GamePlayer{
 	public BWPlayer(Player player) {
 		this.player = player;
 		kitMgr = new KitManager(this.player);
-		NovaCore.getInstance().mysql.fetchData(new MySQLCallback<HashMap<String,Object>>(){
-			public void accept(HashMap<String,Object> map) {
-				if(!map.isEmpty()) {
-					isRegistered = true;
-					rank = (String) map.get("rank");
-					loses = (int) map.get("loses");
-					wins = (int) map.get("wins");
-					kills = (int) map.get("kills");
-					deaths = (int) map.get("deaths");
-					recordKillsPerRound = (int) map.get("maxKills");
-					gamesPlayed = (int) map.get("games");
-					bedsBroken = (int) map.get("beds");
-					xp = (int) map.get("exp");
-					kitMgr.loadData();
-				} else {
-					isRegistered = false;
-				}
+		NovaCore.getDatabase().select("bw_stats", "nickname", player.getName().toLowerCase(), map -> {
+			if(!map.isEmpty()) {
+				isRegistered = true;
+				rank = (String) map.get("rank");
+				loses = (int) map.get("loses");
+				wins = (int) map.get("wins");
+				kills = (int) map.get("kills");
+				deaths = (int) map.get("deaths");
+				recordKillsPerRound = (int) map.get("maxKills");
+				gamesPlayed = (int) map.get("games");
+				bedsBroken = (int) map.get("beds");
+				xp = (int) map.get("exp");
+				kitMgr.loadData();
+			} else {
+				isRegistered = false;
 			}
-			public void fail(Throwable fail) {
-				
-			}
-		}, player.getName().toLowerCase(), "bw_stats");
+		});
 	}
 	
 	public String getRank() {
@@ -399,21 +395,23 @@ public class BWPlayer implements GamePlayer{
 	}
 	
 	public void createData() {
-		NovaCore.getInstance().mysql.updateData("INSERT INTO `bw_stats` (`nickname`,`rank`,`wins`,`kills`,`deaths`,`loses`,`maxKills`,`games`,`beds`,`exp`) VALUES ('"+getPlayer().getName().toLowerCase()+"','"+UNRANKED+"','0','0','0','0','0','0','0','0')");
-		NovaCore.getInstance().mysql.updateData("INSERT INTO `bw_kits` (`nickname`,`builder`,`knight`,`wizzard`,`ghost`,`ninja`,`slayer`,`railer`,`protector`,`rusher`) VALUES ('"+getPlayer().getName().toLowerCase()+"','false','false','false','false','false','false','false','false','false')");
+		NovaCore.getDatabase().insert("bw_stats", new Pair[] {new Pair("nickname", getPlayer().getName().toLowerCase())});
+		NovaCore.getDatabase().insert("bw_kits", new Pair[] {new Pair("nickname", getPlayer().getName().toLowerCase())});
 		kitMgr.loadData();
 	}
 	
 	public void save() {
-		NovaCore.getInstance().mysql.updateData("UPDATE `bw_stats` SET `rank` = '"+rank+"' WHERE `nickname`='"+getPlayer().getName().toLowerCase()+"'");
-		NovaCore.getInstance().mysql.updateData("UPDATE `bw_stats` SET `wins` ='"+wins+"' WHERE `nickname`='"+getPlayer().getName().toLowerCase()+"'");
-		NovaCore.getInstance().mysql.updateData("UPDATE `bw_stats` SET `loses` ='"+loses+"' WHERE `nickname`='"+getPlayer().getName().toLowerCase()+"'");
-		NovaCore.getInstance().mysql.updateData("UPDATE `bw_stats` SET `kills` = '"+kills+"' WHERE `nickname`='"+getPlayer().getName().toLowerCase()+"'");
-		NovaCore.getInstance().mysql.updateData("UPDATE `bw_stats` SET `deaths` ='"+deaths+"' WHERE `nickname`='"+getPlayer().getName().toLowerCase()+"'");
-		NovaCore.getInstance().mysql.updateData("UPDATE `bw_stats` SET `maxKills` = '"+recordKillsPerRound+"' WHERE `nickname`='"+getPlayer().getName().toLowerCase()+"'");
-		NovaCore.getInstance().mysql.updateData("UPDATE `bw_stats` SET `games` = '"+gamesPlayed+"' WHERE `nickname`='"+getPlayer().getName().toLowerCase()+"'");
-		NovaCore.getInstance().mysql.updateData("UPDATE `bw_stats` SET `beds` = '"+bedsBroken+"' WHERE `nickname`='"+getPlayer().getName().toLowerCase()+"'");
-		NovaCore.getInstance().mysql.updateData("UPDATE `bw_stats` SET `exp` = '"+xp+"' WHERE `nickname`='"+getPlayer().getName().toLowerCase()+"'");
+		NovaCore.getDatabase().update("bw_stats", "nickname", getPlayer().getName().toLowerCase(), new Pair[] {
+			new Pair("rank", rank),
+			new Pair("wins", wins),
+			new Pair("loses", loses),
+			new Pair("kills", kills),
+			new Pair("deaths", deaths),
+			new Pair("maxKills", recordKillsPerRound),
+			new Pair("games", gamesPlayed),
+			new Pair("beds", bedsBroken),
+			new Pair("exp", xp)
+		});
 		kitMgr.save();
 	}
 	

@@ -12,7 +12,7 @@ import net.novaplay.bedwars.arena.object.*;
 public class ArenaData implements IArenaData{
 	
 	public String id;
-	public HashMap<TeamSettings,Team> teams = new HashMap<TeamSettings,Team>();
+	public ArrayList<Team> teams = new ArrayList<Team>();
 	public Vector3 spawnPos;
 	public Level level;
 	public ArrayList<MaterialSpawner> spawners = new ArrayList<>();
@@ -43,13 +43,13 @@ public class ArenaData implements IArenaData{
 		return spawners;
 	}
 	
-	public void addTeam(TeamSettings s, Team team) {
-		if(!teams.containsKey(s)) {
-			teams.put(s,team);
+	public void addTeam(Team team) {
+		if(!teams.contains(team)) {
+			teams.add(team);
 		}
 	}
 	
-	public HashMap<TeamSettings, Team> getTeams(){
+	public ArrayList<Team> getTeams(){
 		return teams;
 	}
 	

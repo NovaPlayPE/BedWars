@@ -32,28 +32,28 @@ public class MaterialBedWarsManager extends BedWarsManager {
 	@Override
 	public void registerMapsData() {
 		ArenaData ender_bw4x4 = new ArenaData("Ender", 16) {{
-			addTeam(TeamSettings.RED,new Team(TeamSettings.RED, new Vector3(64.5,62,124.5), 4) {{
+			addTeam(new Team(TeamSettings.RED, new Vector3(64.5,62,124.5), 4) {{
 				setTeamBed(new Bed(new Vector3(64,61,115), new Vector3(64,61,116)));
 				addMaterialSpawner(new MaterialSpawner(new Vector3(54,61,125), Item.get(Item.BRICK)));
 				addMaterialSpawner(new MaterialSpawner(new Vector3(98,61,124), Item.get(Item.IRON_INGOT)));
 				invPos = 0;
 				scoreboardPos = 8;
 				}});
-			addTeam(TeamSettings.BLUE,new Team(TeamSettings.BLUE, new Vector3(129.5,62,60.5), 4) {{
+			addTeam(new Team(TeamSettings.BLUE, new Vector3(129.5,62,60.5), 4) {{
 				setTeamBed(new Bed(new Vector3(137,61,60), new Vector3(138,61,60)));
 				addMaterialSpawner(new MaterialSpawner(new Vector3(128,61,56), Item.get(Item.BRICK)));
 				addMaterialSpawner(new MaterialSpawner(new Vector3(129,61,94), Item.get(Item.IRON_INGOT)));
 				invPos = 1;
 				scoreboardPos = 7;
 				}});
-			addTeam(TeamSettings.GREEN,new Team(TeamSettings.GREEN, new Vector3(131.5,62,191.5), 4) {{
+			addTeam(new Team(TeamSettings.GREEN, new Vector3(131.5,62,191.5), 4) {{
 				setTeamBed(new Bed(new Vector3(122,61,191), new Vector3(123,61,191)));
 				addMaterialSpawner(new MaterialSpawner(new Vector3(132,61,201), Item.get(Item.BRICK)));
 				addMaterialSpawner(new MaterialSpawner(new Vector3(131,61,151), Item.get(Item.IRON_INGOT)));
 				invPos = 2;
 				scoreboardPos = 6;
 				}});
-			addTeam(TeamSettings.YELLOW, new Team(TeamSettings.YELLOW, new Vector3(195.5,62,126.5),4) {{
+			addTeam(new Team(TeamSettings.YELLOW, new Vector3(195.5,62,126.5),4) {{
 				setTeamBed(new Bed(new Vector3(195,61,134), new Vector3(195,61,135)));
 				addMaterialSpawner(new MaterialSpawner(new Vector3(205,61,125), Item.get(Item.BRICK)));
 				addMaterialSpawner(new MaterialSpawner(new Vector3(161,61,126), Item.get(Item.IRON_INGOT)));
@@ -66,28 +66,28 @@ public class MaterialBedWarsManager extends BedWarsManager {
 		}};
 		
 		ArenaData odyssey_bw4x4 = new ArenaData("Odyssey", 16) {{
-			addTeam(TeamSettings.BLUE,new Team(TeamSettings.BLUE, new Vector3(75.5,75,128.5), 4) {{
+			addTeam(new Team(TeamSettings.BLUE, new Vector3(75.5,75,128.5), 4) {{
 				setTeamBed(new Bed(new Vector3(73,73,133), new Vector3(74,73,133)));
 				addMaterialSpawner(new MaterialSpawner(new Vector3(78,73,128), Item.get(Item.BRICK)));
 				addMaterialSpawner(new MaterialSpawner(new Vector3(84,71,139), Item.get(Item.IRON_INGOT)));
 				invPos = 0;
 				scoreboardPos = 8;
 				}});
-			addTeam(TeamSettings.RED,new Team(TeamSettings.RED, new Vector3(128.5,75,181.5), 4) {{
+			addTeam(new Team(TeamSettings.RED, new Vector3(128.5,75,181.5), 4) {{
 				setTeamBed(new Bed(new Vector3(133,73,182), new Vector3(133,73,183)));
 				addMaterialSpawner(new MaterialSpawner(new Vector3(128,73,178), Item.get(Item.BRICK)));
 				addMaterialSpawner(new MaterialSpawner(new Vector3(139,71,172), Item.get(Item.IRON_INGOT)));
 				invPos = 1;
 				scoreboardPos = 7;
 				}});
-			addTeam(TeamSettings.GREEN,new Team(TeamSettings.GREEN, new Vector3(181.5,75,128.5), 4) {{
+			addTeam(new Team(TeamSettings.GREEN, new Vector3(181.5,75,128.5), 4) {{
 				setTeamBed(new Bed(new Vector3(182,73,123), new Vector3(183,73,123)));
 				addMaterialSpawner(new MaterialSpawner(new Vector3(178,73,128), Item.get(Item.BRICK)));
 				addMaterialSpawner(new MaterialSpawner(new Vector3(172,71,117), Item.get(Item.IRON_INGOT)));
 				invPos = 2;
 				scoreboardPos = 6;
 				}});
-			addTeam(TeamSettings.YELLOW, new Team(TeamSettings.YELLOW, new Vector3(128.5,75,75.5),4) {{
+			addTeam(new Team(TeamSettings.YELLOW, new Vector3(128.5,75,75.5),4) {{
 				setTeamBed(new Bed(new Vector3(123,73,73), new Vector3(123,73,74)));
 				addMaterialSpawner(new MaterialSpawner(new Vector3(128,73,78), Item.get(Item.BRICK)));
 				addMaterialSpawner(new MaterialSpawner(new Vector3(128,71,84), Item.get(Item.IRON_INGOT)));

@@ -35,7 +35,7 @@ public class ResourceSpawner {
 							},spawner.delay());
 						}
 					}
-					for(Team team : arena.getTeams().values()) {
+					for(Team team : arena.getTeams()) {
 						if(team.players.size() > 0) {
 							for(MaterialSpawner spawner : team.getMaterialSpawners()) {
 								if(spawner.getMaterial().getId() == Item.BRICK) {
@@ -70,7 +70,7 @@ public class ResourceSpawner {
 							},spawner.delay());
 						}
 					}
-					for(Team team : arena.getTeams().values()) {
+					for(Team team : arena.getTeams()) {
 						if(team.players.size() > 0) {
 							for(MaterialSpawner spawner : team.getMaterialSpawners()) {
 								if(spawner.getMaterial().getId() == Item.IRON_INGOT) {
@@ -106,7 +106,7 @@ public class ResourceSpawner {
 							},spawner.delay());
 						}
 					}
-					for(Team team : arena.getTeams().values()) {
+					for(Team team : arena.getTeams()) {
 						if(team.players.size() > 0) {
 							for(MaterialSpawner spawner : team.getMaterialSpawners()) {
 								if(spawner.getMaterial().getId() == Item.GOLD_INGOT) {

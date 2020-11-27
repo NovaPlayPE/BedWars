@@ -104,7 +104,7 @@ public abstract class Arena implements IArena{
 	public ArrayList<Trap> traps = new ArrayList<Trap>();
 	
 	public ArenaData mapsData = null;
-	public HashMap<TeamSettings,Team> aliveTeams = new HashMap<TeamSettings,Team>();
+	public ArrayList<Team> aliveTeams = new ArrayList<Team>();
 	public HashSet<Integer> allowedBlocks = new HashSet<Integer>(Arrays.asList(24, 26, 70, 92, 30, 42, 54, 89, 121, 19, 49, 45, 130));
 	public VotingManager votingManager;
 	public ResourceSpawner spawnerManager;
@@ -112,11 +112,11 @@ public abstract class Arena implements IArena{
 	
 	public ActivableItem TEAMS_ITEM = new ActivableItem(Item.BOOK, new String[] {"&l&cTeams", "&l&cКомманды"}, pl -> {
 		SimpleFormMenu form = new SimpleFormMenu(Lang.send(pl, new String[] {"&l&cTeams", "&l&cКомманды"}), "");
-		getTeams().forEach((k,t) -> {
+		getTeams().forEach(t -> {
 			String text = t.getColor() + t.getName() + " §7(§b"+t.players.size()+"§7/§b"+t.maxMembers+"§7)";
 			form.addButton(text, new ButtonResponse() {
 				public void onResponse(Player re, Button sponse) {
-					selectTeam(re, t.getSettings());
+					selectTeam(re, t);
 				}
 			});
 		});
@@ -138,11 +138,8 @@ public abstract class Arena implements IArena{
 	
 	
 	public void reload() {
-		aliveTeams.forEach((s,t) ->{
-			t.getTeamBed().reset();
-		});
 		traps = new ArrayList<Trap>();
-		aliveTeams = new HashMap<TeamSettings,Team>();
+		aliveTeams = new ArrayList<Team>();
 		level.unload();
 		BedWars.getInstance().worldMgr.deleteWorld(map,id);
 		map = "Voting";
@@ -226,7 +223,7 @@ public abstract class Arena implements IArena{
 	
 	public void loadArenaData(ArenaData data) {
 		this.mapsData = data;
-		this.aliveTeams = new HashMap<TeamSettings,Team>(data.getTeams());
+		this.aliveTeams = new ArrayList<Team>(data.getTeams());
 	}
 	
 	
@@ -269,20 +266,18 @@ public abstract class Arena implements IArena{
 	 */
 
 	
-	public HashMap<TeamSettings,Team> getTeams(){
+	public ArrayList<Team> getTeams(){
 		return aliveTeams;
 	}
 	
 	public void joinRandomTeam(Player player) {
 		Team t = getSmallestTeam();
-		TeamSettings settings = t.getSettings();
-		selectTeam(player, settings);
+		selectTeam(player, t);
 	}
 	
-	public void selectTeam(Player player, TeamSettings settings) {
+	public void selectTeam(Player player, Team komanda) {
 		BWPlayer p = BedWars.getPlayer(player.getName());
-		if(getTeams().containsKey(settings)) {
-			Team komanda = getTeams().get(settings);
+		if(getTeams().contains(komanda)) {
 			if(komanda.players.size() >= komanda.maxMembers) {
 				player.sendMessage(Lang.send(player, new String[] {
 						BedWars.getPrefix("c")+"This team is full",
@@ -314,7 +309,7 @@ public abstract class Arena implements IArena{
 	
 	public ArrayList<Team> getAliveTeams() {
         ArrayList<Team> teams = new ArrayList<Team>();
-        for (Team team : this.getTeams().values()) {
+        for (Team team : this.getTeams()) {
         	if((team.getTeamBed().isDestroyed() && team.players.size() == 0 )|| (!team.getTeamBed().isDestroyed() && team.players.size() == 0)) {} else {
                 teams.add(team);
         	}
@@ -324,7 +319,7 @@ public abstract class Arena implements IArena{
 	
 	public Team getTeam(Player p) {
 		Team t = null;
-		for(Team team : getTeams().values()) {
+		for(Team team : getTeams()) {
 			if(team.players.containsKey(p.getName())) {
 				t = team;
 			}
@@ -335,7 +330,7 @@ public abstract class Arena implements IArena{
 	public Team getSmallestTeam() {
 		Team t = null;
 		int i = -1;
-		for(Team team : getTeams().values()) {
+		for(Team team : getTeams()) {
 			if(i == -1) {
 				t = team;
 				i = team.players.size();

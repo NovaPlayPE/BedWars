@@ -33,28 +33,28 @@ public class QuickBedWarsManager extends BedWarsManager {
 	public void registerMapsData() {
 		ArenaData ballons_bw4x4 = new ArenaData("Ballons",16) {
 			{
-				addTeam(TeamSettings.RED,new Team(TeamSettings.RED, new Vector3(78.5,112,74.5), 4) {{
+				addTeam(new Team(TeamSettings.RED, new Vector3(78.5,112,74.5), 4) {{
 					setTeamBed(new Bed(new Vector3(73,112,71), new Vector3(73,112,72)));
 					addMaterialSpawner(new MaterialSpawner(new Vector3(77,112,179), Item.get(Item.BRICK)));
 					addMaterialSpawner(new MaterialSpawner(new Vector3(95,106,103), Item.get(Item.IRON_INGOT)));
 					invPos = 0;
 					scoreboardPos = 7;
 					}});
-				addTeam(TeamSettings.BLUE,new Team(TeamSettings.BLUE, new Vector3(182.5,112,78.5), 4) {{
+				addTeam(new Team(TeamSettings.BLUE, new Vector3(182.5,112,78.5), 4) {{
 					setTeamBed(new Bed(new Vector3(184,112,73), new Vector3(185,112,73)));
 					addMaterialSpawner(new MaterialSpawner(new Vector3(179,112,77), Item.get(Item.BRICK)));
 					addMaterialSpawner(new MaterialSpawner(new Vector3(153,106,93), Item.get(Item.IRON_INGOT)));
 					invPos = 1;
 					scoreboardPos = 6;
 					}});
-				addTeam(TeamSettings.GREEN,new Team(TeamSettings.GREEN, new Vector3(178.5,112,182.5), 4) {{
+				addTeam(new Team(TeamSettings.GREEN, new Vector3(178.5,112,182.5), 4) {{
 					setTeamBed(new Bed(new Vector3(183,112,184), new Vector3(183,112,185)));
 					addMaterialSpawner(new MaterialSpawner(new Vector3(179,112,179), Item.get(Item.BRICK)));
 					addMaterialSpawner(new MaterialSpawner(new Vector3(161,106,153), Item.get(Item.IRON_INGOT)));
 					invPos = 2;
 					scoreboardPos = 5;
 					}});
-				addTeam(TeamSettings.YELLOW, new Team(TeamSettings.YELLOW, new Vector3(73.5,112,178.5),4) {{
+				addTeam(new Team(TeamSettings.YELLOW, new Vector3(73.5,112,178.5),4) {{
 					setTeamBed(new Bed(new Vector3(70,112,183), new Vector3(71,112,183)));
 					addMaterialSpawner(new MaterialSpawner(new Vector3(76,112,179), Item.get(Item.BRICK)));
 					addMaterialSpawner(new MaterialSpawner(new Vector3(102,106,161), Item.get(Item.IRON_INGOT)));
@@ -71,28 +71,28 @@ public class QuickBedWarsManager extends BedWarsManager {
 		
 		ArenaData taiga_bw4x4 = new ArenaData("Taiga",16) {
 			{
-				addTeam(TeamSettings.RED,new Team(TeamSettings.RED, new Vector3(182.5,112,129.5), 4) {{
+				addTeam(new Team(TeamSettings.RED, new Vector3(182.5,112,129.5), 4) {{
 					setTeamBed(new Bed(new Vector3(189,111,132), new Vector3(189,111,133)));
 					addMaterialSpawner(new MaterialSpawner(new Vector3(181,111,125), Item.get(Item.BRICK)));
 					addMaterialSpawner(new MaterialSpawner(new Vector3(109,110,124), Item.get(Item.IRON_INGOT)));
 					invPos = 0;
 					scoreboardPos = 7;
 					}});
-				addTeam(TeamSettings.BLUE,new Team(TeamSettings.BLUE, new Vector3(128.5,112,72.5), 4) {{
+				addTeam(new Team(TeamSettings.BLUE, new Vector3(128.5,112,72.5), 4) {{
 					setTeamBed(new Bed(new Vector3(132,111,67), new Vector3(133,111,67)));
 					addMaterialSpawner(new MaterialSpawner(new Vector3(125,111,75), Item.get(Item.BRICK)));
 					addMaterialSpawner(new MaterialSpawner(new Vector3(124,110,66), Item.get(Item.IRON_INGOT)));
 					invPos = 1;
 					scoreboardPos = 6;
 					}});
-				addTeam(TeamSettings.GREEN,new Team(TeamSettings.GREEN, new Vector3(127.5,112,182.5), 4) {{
+				addTeam(new Team(TeamSettings.GREEN, new Vector3(127.5,112,182.5), 4) {{
 					setTeamBed(new Bed(new Vector3(123,111,189), new Vector3(124,111,189)));
 					addMaterialSpawner(new MaterialSpawner(new Vector3(131,111,181), Item.get(Item.BRICK)));
 					addMaterialSpawner(new MaterialSpawner(new Vector3(132,110,190), Item.get(Item.IRON_INGOT)));
 					invPos = 2;
 					scoreboardPos = 5;
 					}});
-				addTeam(TeamSettings.YELLOW, new Team(TeamSettings.YELLOW, new Vector3(74.5,112,127.5),4) {{
+				addTeam(new Team(TeamSettings.YELLOW, new Vector3(74.5,112,127.5),4) {{
 					setTeamBed(new Bed(new Vector3(67,111,123), new Vector3(67,111,124)));
 					addMaterialSpawner(new MaterialSpawner(new Vector3(75,111,131), Item.get(Item.BRICK)));
 					addMaterialSpawner(new MaterialSpawner(new Vector3(66,110,132), Item.get(Item.IRON_INGOT)));

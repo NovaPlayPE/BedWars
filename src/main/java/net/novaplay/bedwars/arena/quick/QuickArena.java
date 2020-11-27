@@ -84,7 +84,7 @@ public class QuickArena extends Arena {
 				"&c---&2Map: &e"+this.map+" &c---",
 				"&c---&2Карта: &e"+this.map+" &c---"
 		}));
-		getTeams().forEach((k,s) -> {obj.registerScore("bw_teams_"+s.getName(), s.getQuickStatus(), s.scoreboardPos);});
+		getTeams().forEach(s -> {obj.registerScore("bw_teams_"+s.getName(), s.getQuickStatus(), s.scoreboardPos);});
 		obj.registerScore("bw_empty", " ", 3);
 		obj.registerScore("bw_kit", Lang.send(player, new String[] {"&7>> &fKit: &bNONE", "&7>> &fКласс: ОТСУТСТВУЕТ"}),2);
 		obj.registerScore("bw_empty_2", "  ",1);
@@ -94,7 +94,7 @@ public class QuickArena extends Arena {
 			String kitName = d.getGameData().hasKit() ? d.getGameData().getKit().getName() : Lang.send(player, new String[] {
 					"NONE",
 					"ОТСУТСТВУЕТ"});
-			getTeams().forEach((k,s)->{obj.setScoreText("bw_teams_"+s.getName(), s.getQuickStatus());});
+			getTeams().forEach(s->{obj.setScoreText("bw_teams_"+s.getName(), s.getQuickStatus());});
 			obj.setScoreText("bw_kit", Lang.send(player, new String[] {"&7>> &fKit: &b"+kitName, "&7>> &fКласс: &b"+kitName}));
 		});
 		
