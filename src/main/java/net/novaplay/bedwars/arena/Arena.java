@@ -126,7 +126,7 @@ public abstract class Arena implements IArena{
 	public ActivableItem VOTE_ITEM = new ActivableItem(Item.EMPTY_MAP, new String[] {"&l&2MAP VOTE","&l&2ВЫБРАТЬ КАРТУ"}, pla -> {
 		SimpleFormMenu menu = new SimpleFormMenu(Lang.send(pla, new String[] {"&l&2MAPS","&l&2КАРТЫ"}),"");
 		for(VotingMap mapka : votingManager.maps) {
-			menu.addButton("§l§aMap: " + mapka.getName() + " §7(VOTES: §b"+votingManager.getVotes(mapka)+"§7)",Button.METHOD_PATH,"textures/items/map_locked.png", new ButtonResponse() {
+			menu.addButton("§l§aMap: " + mapka.getName() + " §7(VOTES: §b"+votingManager.getVotes(mapka)+"§7)",Button.PathMethod.PATH,"textures/items/map_locked.png", new ButtonResponse() {
 				@Override
 				public void onResponse(Player player, Button button) {
 						votingManager.vote(player,mapka);

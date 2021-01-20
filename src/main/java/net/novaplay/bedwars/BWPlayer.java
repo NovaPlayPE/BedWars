@@ -11,8 +11,8 @@ import net.novaplay.bedwars.kit.KitManager;
 import net.novaplay.callback.MySQLCallback;
 import net.novaplay.core.NovaCore;
 import net.novaplay.core.lang.Lang;
-import net.novaplay.core.player.DisplayName;
 import net.novaplay.core.player.NPlayer;
+import net.novaplay.core.player.name.DisplayName;
 import ru.ragnok123.gtscoreboard.scoreboard.Scoreboard;
 import ru.ragnok123.sqlNukkitLib.utils.Pair;
 
