@@ -3,6 +3,7 @@ package net.novaplay.bedwars;
 import cn.nukkit.plugin.PluginBase;
 import cn.nukkit.scheduler.NukkitRunnable;
 import cn.nukkit.utils.Config;
+import cn.nukkit.utils.ConfigSection;
 import cn.nukkit.Player;
 import cn.nukkit.Server;
 import cn.nukkit.blockentity.BlockEntity;
@@ -113,6 +114,68 @@ public class BedWars extends PluginBase implements Listener{
 	
 	public BedWarsManager getBedWars() {
 		return this.bedWarsManager;
+	}
+	
+	public void checkConfig() {
+		Config mainCfg = new Config(getDataFolder() + "/config.yml", Config.YAML);
+		File mainCfgFile = new File(getDataFolder() + "/config.yml");
+		if(!mainCfgFile.exists()) {
+			ArrayList<String> maps = new ArrayList<String>();
+			maps.add("test1");
+			maps.add("test2");
+			mainCfg.set("arenas", maps);
+			mainCfg.save();
+			
+			Config aC = new Config(getDataFolder()+"/arenas/test1.yml", Config.YAML);
+			
+			aC.set("author", "Ragnok123");
+			aC.set("type", "4x4");
+			aC.set("maxPlayers", 16);
+			
+			ConfigSection teams = new ConfigSection();		
+			ConfigSection greenTeam = new ConfigSection();
+			greenTeam.set("maxPlayers", 4);
+			greenTeam.set("bronzGenerators",1);
+			greenTeam.set("silvergenerators", 1);
+			greenTeam.set("goldGenerators",0);
+			greenTeam.set("clockGenerators",0);
+			greenTeam.set("invPos", 2);
+			greenTeam.set("scoreboardPos",3);
+			
+			greenTeam.set("bed.1.X",0);
+			greenTeam.set("bed.1.Y",0);
+			greenTeam.set("bed.1.Z",0);
+			greenTeam.set("bed.2.X",0);
+			greenTeam.set("bed.2.Y",0);
+			greenTeam.set("bed.2.Z",0);
+			
+			greenTeam.set("bronz.1.X", 0);
+			greenTeam.set("bronz.1.Y", 0);
+			greenTeam.set("bronz.1.Z", 0);
+			greenTeam.set("silver.1.X", 0);
+			greenTeam.set("silver.1.Y", 0);
+			greenTeam.set("silver.1.Z", 0);
+			
+			teams.set("green", greenTeam);
+			
+			ConfigSection generators = new ConfigSection();
+			generators.set("goldGenerators", 1);
+			generators.set("clockGenerators",1);
+			
+			generators.set("gold.1.X",0);
+			generators.set("gold.1.Y",0);
+			generators.set("gold.1.Z",0);
+			generators.set("clock.1.X",0);
+			generators.set("clock.1.Y",0);
+			generators.set("clock.1.Z",0);
+			
+			aC.set("teams", teams);
+			aC.set("generators", generators);
+		}
+		
+		for(String map : mainCfg.getStringList("arenas")) {
+			//getBedWars().loadArena(map);
+		}
 	}
 	
 	public void checkBedWarsType() {

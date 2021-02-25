@@ -12,12 +12,10 @@ import net.novaplay.bedwars.arena.object.*;
 public class ArenaData implements IArenaData{
 	
 	public String id;
+	private String author;
 	public ArrayList<Team> teams = new ArrayList<Team>();
-	public Vector3 spawnPos;
-	public Level level;
 	public ArrayList<MaterialSpawner> spawners = new ArrayList<>();
 	public int maxPlayers;
-	public String mode;
 	public String playersMode;
 	
 	public ArenaData(String id,int maxPlayers) {
@@ -31,12 +29,12 @@ public class ArenaData implements IArenaData{
 		}
 	}
 	
-	public String getMode() {
-		return mode;
+	public void setAuthor(String author) {
+		this.author = author;
 	}
 	
-	public void setMode(String mode) {
-		this.mode = mode;
+	public String getAuthor() {
+		return this.author;
 	}
 	
 	public ArrayList<MaterialSpawner> getMaterialSpawners(){
@@ -57,13 +55,5 @@ public class ArenaData implements IArenaData{
 		return teams.size();
 	}
 	
-	public Vector3 getSpawnPosition() {
-		return spawnPos;
-		
-	}
-	
-	public void setSpawnPosition(Vector3 r) {
-		spawnPos = r;
-	}
 
 }

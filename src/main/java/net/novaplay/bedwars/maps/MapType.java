@@ -17,4 +17,13 @@ public enum MapType {
 	public String getStringMode() {
 		return this.playersMode;
 	}
+	
+	public static MapType parseType(String typeString) {
+		for(MapType type : MapType.values()) {
+			if(type.getStringMode().equals(typeString)) {
+				return type;
+			}
+		}
+		return null;
+	}
 }

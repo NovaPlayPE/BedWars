@@ -41,4 +41,13 @@ public enum TeamSettings {
 		return this.dyeColor;
 	}
 	
+	public static TeamSettings parseColor(String color) {
+		for(TeamSettings settings : TeamSettings.values()) {
+			if(settings.getName().equalsIgnoreCase(color)) {
+				return settings;
+			}
+		}
+		return null;
+	}
+	
 }
