@@ -1,0 +1,61 @@
+author: Ragnok123
+type: 2x8
+maxPlayers: 16
+teams:
+  red:
+    maxPlayers: 4
+    invPos: 0
+    scoreboardPos: 5
+    bronzGenerators: 1
+    silverGenerators: 1
+    goldGenerators: 0
+    clockGenerators: 0
+    bed:
+      1:
+        X: 0.0
+        Y: 0.0
+        Z: 0.0
+      2:
+        X: 0.0
+        Y: 0.0
+        Z: 0.0
+    bronz:
+      1:
+        X: 0.0
+        Y: 0.0
+        Z: 0.0
+    silver:
+      1:
+        X: 0.0
+        Y: 0.0
+        Z: 0.0
+  blue:
+    maxPlayers: 4
+    invPos: 0
+    scoreboardPos: 5
+    bronzGenerators: 1
+    silverGenerators: 1
+    goldGenerators: 0
+    clockGenerators: 0
+    bed:
+      1:
+        X: 0.0
+        Y: 0.0
+        Z: 0.0
+      2:
+        X: 0.0
+        Y: 0.0
+        Z: 0.0
+    bronz:
+      1:
+        X: 0.0
+        Y: 0.0
+        Z: 0.0
+    silver:
+      1:
+        X: 0.0
+        Y: 0.0
+        Z: 0.0
+generators:
+  goldGenerators: 0
+  clockGenerators: 0
