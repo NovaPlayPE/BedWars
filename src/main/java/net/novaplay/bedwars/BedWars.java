@@ -32,6 +32,7 @@ import cn.nukkit.nbt.tag.FloatTag;
 import cn.nukkit.nbt.tag.ListTag;
 import cn.nukkit.network.protocol.LevelEventPacket;
 import cn.nukkit.network.protocol.SetLocalPlayerAsInitializedPacket;
+import net.novaplay.api.minigames.Minigame;
 import net.novaplay.bedwars.arena.*;
 import net.novaplay.bedwars.arena.object.*;
 import net.novaplay.bedwars.entity.BlindingTrapBlockEntity;
@@ -47,6 +48,7 @@ import net.novaplay.bedwars.maps.ArenaData;
 import net.novaplay.bedwars.maps.MapType;
 import net.novaplay.bedwars.util.EggBuilderUtil;
 import net.novaplay.common.server.ServerType;
+import net.novaplay.common.social.Party;
 import net.novaplay.core.NovaCore;
 import net.novaplay.core.Settings;
 import net.novaplay.core.bossbar.BossBar;
@@ -76,7 +78,7 @@ import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.*;
 
-public class BedWars extends PluginBase implements Listener{
+public class BedWars extends Minigame implements Listener{
 	
 	public static BWType bwType = BWType.UNDEFINED;
 	
@@ -454,12 +456,31 @@ public class BedWars extends PluginBase implements Listener{
 				BWPlayer d = getPlayer(p.getName());
 				if(npc.getNpcId().equals("kit")) {
 					d.kitMgr.showBuyMainMenu(d);
+				} else if(npc.getNpcId().contains("bwtype")) {
+					String t = npc.getNpcId().split("_")[1];
+					MapType type = MapType.parseType(t);
+					if(NovaCore.getInstance().getPartyManager().isInParty(p)) {
+						Party party = NovaCore.getInstance().getPartyManager().getPartyByPlayer(p);
+						if(!party.isOwner(p.getName())) {
+							p.sendMessage(BedWars.getPrefix("c") + Lang.send(p, new String[] {
+									"Sorry, but only party leader can decide to join the game",
+									"Увы, но только владелец парти может присоединить к игре"
+							}));
+						} else {
+							Arena arena = this.bedWarsManager.getAvailableArena(type, party);
+							arena.addParty(party);
+						}
+					} else {
+						Arena arena = this.bedWarsManager.getAvailableArena(type);
+						arena.addPlayer(p);
+					}
 				}
 			}
-			if(event.getEntity() instanceof NPC) {
-				NPC vlg = (NPC) event.getEntity();
+			/*if(event.getEntity() instanceof BasicNPC) {
+				BasicNPC vlg = (BasicNPC) event.getEntity();
 				Player p = (Player) ((EntityDamageByEntityEvent)event).getDamager();
 				event.setCancelled();
+				
 				SimpleFormMenu simple = new SimpleFormMenu(getNpcMode(vlg.getGamemodeId()), "");
 				for(Arena arena : this.bedWarsManager.arenas) {
 					if(arena.playersMode == getTypeByString(vlg.getGamemodeId())) {
@@ -478,25 +499,21 @@ public class BedWars extends PluginBase implements Listener{
 					}
 				}
 				simple.show(p);
-			}
+			}*/
 		}
 	}
 	
 	public MapType getTypeByString(String str) {
-		if(str.equals("4x4")) {
-			return MapType.FOUR_X_FOUR;
-		} else if(str.equals("4x2")) {
-			return MapType.FOUR_X_TWO;
-		} else if(str.equals("8x1")) {
-			return MapType.EIGHT_X_ONE;
-		} else if(str.equals("2x4")) {
-			return MapType.TWO_X_FOUR;
-		} else if(str.equals("2x8")) {
-			return MapType.TWO_X_EIGHT;
-		} else if(str.equals("2x1")) {
-			return MapType.TWO_X_ONE;
+		if(str.equals("solo")) {
+			return MapType.SOLO;
+		} else if(str.equals("doubles")) {
+			return MapType.DOUBLES;
+		} else if(str.equals("trios")) {
+			return MapType.TRIOS;
+		} else if(str.equals("squads")) {
+			return MapType.SQUADS;
 		}
-		return MapType.FOUR_X_FOUR;
+		return MapType.SQUADS;
 	}
 	
 	public String getArenaStatus(Arena a) {
@@ -585,12 +602,6 @@ public class BedWars extends PluginBase implements Listener{
 						npc.setNameTagVisible();
 						npc.setNameTagAlwaysVisible();
 						npc.spawnToAll();
-					}
-				}
-			} else if(args[0].equals("join")) {
-				for(Arena a : bedWarsManager.arenas) {
-					if(a.id.equals(args[1])) {
-						a.addPlayer(player);
 					}
 				}
 			}else if(args[0].equals("leave")) {

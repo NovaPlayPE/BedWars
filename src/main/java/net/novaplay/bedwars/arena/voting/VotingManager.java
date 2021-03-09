@@ -18,7 +18,7 @@ public class VotingManager {
 		run();
 	}
 	
-	public void addMaps(String[] maps) {
+	public void addMaps(ArrayList<String> maps) {
 		for(String map : maps) {
 			VotingMap mapa = new VotingMap(map);
 			this.maps.add(mapa);

@@ -1,5 +1,7 @@
 package net.novaplay.bedwars.arena.quick;
 
+import java.util.ArrayList;
+
 import cn.nukkit.Player;
 import cn.nukkit.scheduler.Task;
 import net.novaplay.bedwars.BWLang;
@@ -18,7 +20,7 @@ import ru.ragnok123.gtscoreboard.scoreboard.ScoreboardObjective;
 
 public class QuickArena extends Arena {
 
-	public QuickArena(BedWarsManager bw, String id, MapType playersMode, String[] maps) {
+	public QuickArena(BedWarsManager bw, Integer id, MapType playersMode, ArrayList<String> maps) {
 		super(bw, id, playersMode, maps);
 	}
 
@@ -32,7 +34,7 @@ public class QuickArena extends Arena {
 	public void voteScoreboard(Player player) {
 		GTScoreboard.removeScoreboard(player);
 		Scoreboard board = new Scoreboard();
-		ScoreboardObjective obj = board.registerNewObjective(id,Criteria.DUMMY);
+		ScoreboardObjective obj = board.registerNewObjective("bw_"+id,Criteria.DUMMY);
 		obj.setDisplaySlot(DisplaySlot.SIDEBAR);
 		obj.setDisplayName("§l§e"+id);
 		obj.registerScore("wait_player_regime",Lang.send(player, new String[] {"&7>> &aMode","&7>> &aРежим"}),7);
@@ -78,7 +80,7 @@ public class QuickArena extends Arena {
 	public void teamScoreboard(Player player) {
 		GTScoreboard.removeScoreboard(player);
 		Scoreboard board = new Scoreboard();
-		ScoreboardObjective obj = board.registerNewObjective(this.id, Criteria.DUMMY);
+		ScoreboardObjective obj = board.registerNewObjective("bw_"+this.id, Criteria.DUMMY);
 		obj.setDisplaySlot(DisplaySlot.SIDEBAR);
 		obj.setDisplayName(Lang.send(player, new String[] {
 				"&c---&2Map: &e"+this.map+" &c---",
@@ -117,6 +119,12 @@ public class QuickArena extends Arena {
 	public void addSpectator(Player arg0) {
 		// TODO Auto-generated method stub
 		
+	}
+
+	@Override
+	public int getId() {
+		// TODO Auto-generated method stub
+		return 0;
 	}
 
 }

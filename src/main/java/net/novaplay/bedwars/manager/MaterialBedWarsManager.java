@@ -6,6 +6,7 @@ import cn.nukkit.Server;
 import cn.nukkit.item.Item;
 import cn.nukkit.math.Vector3;
 import net.novaplay.bedwars.BedWars;
+import net.novaplay.bedwars.arena.Arena;
 import net.novaplay.bedwars.arena.material.MaterialArena;
 import net.novaplay.bedwars.arena.object.Bed;
 import net.novaplay.bedwars.arena.object.MaterialSpawner;
@@ -19,7 +20,7 @@ public class MaterialBedWarsManager extends BedWarsManager {
 	public MaterialBedWarsManager(BedWars pl) {
 		super(pl);
 	}
-
+/*
 	@Override
 	public void registerArenas() {
 		registerArena("4x4_1", MapType.FOUR_X_FOUR, new String[] {"Ender", "Odyssey"});
@@ -111,5 +112,14 @@ public class MaterialBedWarsManager extends BedWarsManager {
 	public void registerArena(String id, MapType mode, String[] maps) {
 		arenas.add(new MaterialArena(this,id,mode,maps));
 	}
+*/
 
+	@Override
+	public Arena generateNewArena(MapType mode) {
+		MaterialArena arena = new MaterialArena(this, arenasPlayed, mode, getRandomMaps(mode));
+		arenasPlayed++;
+		getArenas().add(arena);
+		return arena;
+	}
+	
 }

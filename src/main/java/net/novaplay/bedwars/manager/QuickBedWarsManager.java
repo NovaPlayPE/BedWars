@@ -5,6 +5,7 @@ import java.util.HashMap;
 import cn.nukkit.item.Item;
 import cn.nukkit.math.Vector3;
 import net.novaplay.bedwars.BedWars;
+import net.novaplay.bedwars.arena.Arena;
 import net.novaplay.bedwars.arena.object.Bed;
 import net.novaplay.bedwars.arena.object.MaterialSpawner;
 import net.novaplay.bedwars.arena.object.Team;
@@ -19,7 +20,7 @@ public class QuickBedWarsManager extends BedWarsManager {
 		super(pl);
 		// TODO Auto-generated constructor stub
 	}
-
+/*
 	@Override
 	public void registerArenas() {
 		registerArena("4x4_1", MapType.FOUR_X_FOUR, new String[] {"Ballons","Taiga"});
@@ -117,6 +118,15 @@ public class QuickBedWarsManager extends BedWarsManager {
 	@Override
 	public void registerArena(String id, MapType mode, String[] maps) {
 		this.arenas.add(new QuickArena(this, id, mode, maps));
+	}
+	*/
+
+	@Override
+	public Arena generateNewArena(MapType mode) {
+		QuickArena arena = new QuickArena(this, arenasPlayed, mode, getRandomMaps(mode));
+		arenasPlayed++;
+		getArenas().add(arena);
+		return arena;
 	}
 
 }

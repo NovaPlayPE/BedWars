@@ -2,12 +2,15 @@ package net.novaplay.bedwars.maps;
 
 public enum MapType {
 	
-	FOUR_X_FOUR("4x4"),
-	FOUR_X_TWO("4x2"),
-	TWO_X_FOUR("2x4"),
-	TWO_X_EIGHT("2x8"),
-	EIGHT_X_ONE("8x1"),
-	TWO_X_ONE("2x1");
+	SOLO("solo"), //1x8
+	DOUBLES("doubles"), //2x9
+	TRIOS("trios"), //3x4
+	SQUADS("squads"), //4x4
+	
+	DUELS_SOLO("1v1"),
+	DUELS_DOUBLES("2v2"),
+	DUELS_SQUADS("4v4"),
+	DUELS_OCTATS("8v8");
 	
 	MapType(String playersMode){
 		this.playersMode = playersMode;
@@ -20,7 +23,7 @@ public enum MapType {
 	
 	public static MapType parseType(String typeString) {
 		for(MapType type : MapType.values()) {
-			if(type.getStringMode().equals(typeString)) {
+			if(type.getStringMode().equalsIgnoreCase(typeString)) {
 				return type;
 			}
 		}

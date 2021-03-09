@@ -7,6 +7,9 @@ import net.novaplay.bedwars.arena.object.Team;
 import net.novaplay.bedwars.arena.object.TeamSettings;
 import net.novaplay.core.Settings;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
 import java.util.Map.Entry;
 
 import cn.nukkit.item.Item;
@@ -16,7 +19,7 @@ import cn.nukkit.utils.ConfigSection;
 
 public class ArenaLoader {
 	
-	public ArenaData loadArenaData(String world) {
+	public static ArenaData loadArenaData(String world) {
 		Config config = new Config(BedWars.getInstance().getDataFolder() + "/arenas/"+Settings.SERVER_TYPE.getType()+"/" + world +".yml", Config.YAML);
 		
 		String author = config.getString("author");
@@ -25,6 +28,7 @@ public class ArenaLoader {
 		
 		ArenaData data = new ArenaData(world, maxPlayers);
 		data.setAuthor(author);
+		data.setMapType(mapType);
 		
 		ConfigSection teams = config.getSection("teams");
 		for(Entry<String, Object> map : teams.getAll().entrySet()) {

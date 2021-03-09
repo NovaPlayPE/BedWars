@@ -3,6 +3,7 @@ package net.novaplay.bedwars.entity;
 import cn.nukkit.blockentity.BlockEntity;
 import cn.nukkit.level.format.FullChunk;
 import cn.nukkit.nbt.tag.CompoundTag;
+import net.novaplay.api.minigames.IArena;
 import net.novaplay.bedwars.BedWars;
 import net.novaplay.bedwars.arena.Arena;
 import net.novaplay.bedwars.arena.object.Team;
@@ -18,9 +19,10 @@ public class BlindingTrapBlockEntity extends BlockEntity{
 		Arena a = null;
 		if(this.namedTag.contains("ArenaId")) {
 			String s = namedTag.getString("ArenaId");
-			for(Arena ar : BedWars.getInstance().bedWarsManager.arenas) {
-				if(ar.id.equals(s)) {
-					a = ar;
+			for(IArena ar : BedWars.getInstance().bedWarsManager.arenas) {
+				Arena are = (Arena)ar;
+				if(are.id.equals(s)) {
+					a = are;
 				}
 			}
 		}

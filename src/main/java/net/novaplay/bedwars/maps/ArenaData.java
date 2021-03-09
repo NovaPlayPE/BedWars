@@ -6,12 +6,17 @@ import cn.nukkit.Server;
 import cn.nukkit.level.Level;
 import cn.nukkit.level.Position;
 import cn.nukkit.math.Vector3;
+import lombok.Getter;
+import lombok.Setter;
 import net.novaplay.api.minigames.IArenaData;
 import net.novaplay.bedwars.arena.object.*;
 
 public class ArenaData implements IArenaData{
 	
 	public String id;
+	@Getter
+	@Setter
+	public MapType mapType;
 	private String author;
 	public ArrayList<Team> teams = new ArrayList<Team>();
 	public ArrayList<MaterialSpawner> spawners = new ArrayList<>();

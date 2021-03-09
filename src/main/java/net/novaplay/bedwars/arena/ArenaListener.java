@@ -200,7 +200,7 @@ public class ArenaListener  implements Listener {
 		try {
 			Arena a = d.getArena();
 			if(a.game(p)) {
-				if(a.PHASE < a.ANTI_DAMAGE) {
+				if(a.PHASE < a.GAME) {
 					e.setCancelled();
 				}
 			}
@@ -228,7 +228,7 @@ public class ArenaListener  implements Listener {
 		BWPlayer d = BedWars.getPlayer(p.getName());
 		try {
 			Arena a = d.getArena();
-			if(a.PHASE < a.ANTI_DAMAGE) {
+			if(a.PHASE < a.GAME) {
 				event.setCancelled();
 			}
 		}catch(NullPointerException e) {
@@ -242,7 +242,7 @@ public class ArenaListener  implements Listener {
 		BWPlayer d = BedWars.getPlayer(p.getName());
 		try {
 			Arena a = d.getArena();
-			if(a.PHASE >= a.ANTI_DAMAGE && a.game(p)) {
+			if(a.PHASE >= a.GAME && a.game(p)) {
 				if(p.getY()< 5) {
 					if(d.getGameData().damager == null){
 						kill(p,a,"void");		
@@ -276,7 +276,7 @@ public class ArenaListener  implements Listener {
 		BWPlayer p = BedWars.getPlayer(player.getName());
 		try {
 			Arena a = p.getArena();
-			if(a.PHASE < a.ANTI_DAMAGE) {
+			if(a.PHASE < a.GAME) {
 				event.setCancelled();
 			} else {
 				if(!a.allowedBlocks.contains(event.getBlock().getId())) {
@@ -320,7 +320,7 @@ public class ArenaListener  implements Listener {
 		BWPlayer p = BedWars.getPlayer(player.getName());
 		try {
 			Arena a = p.getArena();
-			if(a.PHASE < a.ANTI_DAMAGE && a.game(player)) {
+			if(a.PHASE < a.GAME && a.game(player)) {
 				event.setCancelled();
 			} else if(a.PHASE >=2 && a.PHASE <= 4 && a.game(player)) {
 				Item item = event.getItem();
@@ -442,7 +442,7 @@ public class ArenaListener  implements Listener {
 	    		BWPlayer p = BedWars.getPlayer(damager.getName());
 	    		try {
 	    			Arena a = p.getArena();
-	    			if(a.PHASE >= a.ANTI_DAMAGE && a.game(damager)) {
+	    			if(a.PHASE >= a.GAME && a.game(damager)) {
 	    				a.getShopManager().openShop(damager);
 	    			}
 	    		} catch(NullPointerException exception) {
@@ -456,7 +456,7 @@ public class ArenaListener  implements Listener {
 	    		BWPlayer at = BedWars.getPlayer(damager.getName());
 	    		try {
 	    			Arena a = p.getArena();
-	    			if(a.PHASE > a.ANTI_DAMAGE) {
+	    			if(a.PHASE > a.GAME) {
 	    				if(damager.getInventory().getItemInHand().getCustomName().equals("§l§7Knockback stick")) {
 	    					if(!e.isCancelled()) {
 	    						e.setKnockBack(1);

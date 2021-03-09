@@ -23,15 +23,7 @@ public class ClassicBedWarsManager extends BedWarsManager{
 		super(pl);
 	}
 
-	@Override
-	public void registerArenas() {
-		registerArena("4x4_1", MapType.FOUR_X_FOUR, new String[] {"AirShip", "Temple", "IceLand"});
-		registerArena("4x4_2", MapType.FOUR_X_FOUR, new String[] {"AirShip", "Temple", "IceLand"});
-		registerArena("4x4_3", MapType.FOUR_X_FOUR, new String[] {"AirShip", "Temple", "IceLand"});
-		registerArena("4x4_4", MapType.FOUR_X_FOUR, new String[] {"AirShip", "Temple", "IceLand"});
-		registerArena("4x4_5", MapType.FOUR_X_FOUR, new String[] {"AirShip", "Temple", "IceLand"});
-	}
-
+/*
 	@Override
 	public void registerMapsData() {
 		ArenaData temple_bw4x4 = new ArenaData("Temple",16) {
@@ -145,16 +137,19 @@ public class ClassicBedWarsManager extends BedWarsManager{
 		
 		
 		
-		this.maps.put(MapType.FOUR_X_FOUR, new HashMap<String, ArenaData>(){{
+		this.maps.put(MapType.SQUADS, new HashMap<String, ArenaData>(){{
 			put("Temple", temple_bw4x4);
 			put("AirShip", airship_bw4x4);
 			put("IceLand", iceland_bw4x4);
 		}});
 		
-	}
+	}*/
 	
-	public void registerArena(String id, MapType mode, String[] maps) {
-		arenas.add(new ClassicArena(this,id,mode, maps));
+	public Arena generateNewArena(MapType mode) {
+		ClassicArena arena = new ClassicArena(this, arenasPlayed, mode, getRandomMaps(mode));
+		arenasPlayed++;
+		getArenas().add(arena);
+		return arena;
 	}
 
 }

@@ -22,8 +22,6 @@ public class ClassicShop implements Shop{
 	
 	public ClassicShop(Arena arena) {
 		this.arena = arena;
-		
-		String id = arena.id;
 	}
 	
 	public void openShop(Player player) {

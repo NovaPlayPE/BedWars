@@ -39,6 +39,7 @@ import net.novaplay.bedwars.arena.voting.VotingMap;
 import net.novaplay.bedwars.manager.BedWarsManager;
 import net.novaplay.bedwars.maps.ArenaData;
 import net.novaplay.bedwars.maps.MapType;
+import net.novaplay.common.social.Party;
 import net.novaplay.core.NovaCore;
 import net.novaplay.core.bossbar.BossBar;
 import net.novaplay.core.lang.Lang;
@@ -71,17 +72,9 @@ import cn.nukkit.entity.*;
 import java.io.IOException;
 import java.util.*;
 
-public abstract class Arena implements IArena{
+public abstract class Arena extends IArena{
 	
-	public static int WAITING_FOR_PLAYERS = 0;
-	public static int COUNTDOWN = 1;
-	public static int ANTI_DAMAGE = 2;
-	public static int GAME = 3;
-	public static int FINAL = 4;
-	public static int POST_GAME = 5;
-	
-	public int PHASE = 0;
-	public int time;
+
 	
 	public BedWarsManager bedWars;
 	
@@ -89,10 +82,10 @@ public abstract class Arena implements IArena{
 	@Getter
 	public Shop shopManager;
 	
-	public String id;
+	public Integer id;
 	public HashMap<String, Player> players = new HashMap<String, Player>();
 	public HashMap<String,Player> spectators = new HashMap<String,Player>();
-	public String[] maps1;
+	public ArrayList<String> maps1;
 	public int maxPlayers = 16;
 	public String map = "Voting";
 	public Level level;
@@ -155,12 +148,10 @@ public abstract class Arena implements IArena{
 	public int getMaxPlayers() {
 		int i = 0;
 		switch(playersMode) {
-		case FOUR_X_FOUR: i = 16; break;
-		case FOUR_X_TWO: i = 8; break;
-		case EIGHT_X_ONE: i = 2; break;
-		case TWO_X_EIGHT: i = 16; break;
-		case TWO_X_FOUR: i = 8; break;
-		case TWO_X_ONE: i = 2; break;
+		case SQUADS: i = 16; break;
+		case TRIOS: i = 12; break;
+		case DOUBLES: i = 16; break;
+		case SOLO: i = 8; break;
 		}
 		return i;
 	}
@@ -174,7 +165,7 @@ public abstract class Arena implements IArena{
 	 * @param playersMode
 	 * @param maps
 	 */
-	public Arena(BedWarsManager bw, String id, MapType playersMode, String[] maps) {
+	public Arena(BedWarsManager bw, Integer id, MapType playersMode, ArrayList<String> maps) {
 		this.bedWars = bw;
 		this.id = id;
 		this.playersMode = playersMode;
@@ -231,8 +222,9 @@ public abstract class Arena implements IArena{
 		String map = this.votingManager.getWinner().getName();
 		this.map = map;
 		loadArenaLevel();
-		loadArenaData(bedWars.maps.get(this.playersMode).get(this.map));
+		loadArenaData((ArenaData)bedWars.maps.get(this.map));
 		this.votingManager.end();
+		this.votingManager = null;
 	}
 	
 	public void loadArenaLevel() {
@@ -348,14 +340,16 @@ public abstract class Arena implements IArena{
 	 * 
 	 */
 	
+	public void addParty(Party party) {
+		for(String members : party.getEveryone()) {
+			Player p = Server.getInstance().getPlayer(members);
+			addPlayer(p);
+		}
+	}
+	
 	@SuppressWarnings("deprecation")
 	public boolean addPlayer(Player player) {
 		BWPlayer pl = BedWars.getPlayer(player.getName());
-		if(PHASE >=2) {
-			return false;
-		} if(players.size() >= maxPlayers) {
-			return false;
-		}
 		pl.setArena(this);
 		GameData gd = new GameData(pl);
 		pl.setGameData(gd);

@@ -3,7 +3,7 @@ type: 2x8
 maxPlayers: 16
 teams:
   red:
-    maxPlayers: 4
+    maxPlayers: 8
     invPos: 0
     scoreboardPos: 5
     bronzGenerators: 1
@@ -30,9 +30,9 @@ teams:
         Y: 0.0
         Z: 0.0
   blue:
-    maxPlayers: 4
-    invPos: 0
-    scoreboardPos: 5
+    maxPlayers: 8
+    invPos: 1
+    scoreboardPos: 4
     bronzGenerators: 1
     silverGenerators: 1
     goldGenerators: 0
@@ -57,5 +57,14 @@ teams:
         Y: 0.0
         Z: 0.0
 generators:
-  goldGenerators: 0
+  goldGenerators: 2
   clockGenerators: 0
+  gold:
+    1:
+      X: 0.0
+      Y: 0.5
+      Z: 0.0
+    2:
+      X: 0.0
+      Y: 0.5
+      Z: 0.0
