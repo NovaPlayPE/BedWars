@@ -4,24 +4,16 @@ import cn.nukkit.utils.TextFormat;
 import lombok.Getter;
 import lombok.Setter;
 import net.novaplay.api.player.GamePlayer;
-import net.novaplay.bedwars.arena.Arena;
 import net.novaplay.bedwars.arena.object.GameData;
-import net.novaplay.bedwars.arena.object.Team;
 import net.novaplay.bedwars.kit.KitManager;
-import net.novaplay.callback.MySQLCallback;
 import net.novaplay.core.NovaCore;
 import net.novaplay.core.lang.Lang;
-import net.novaplay.core.player.NPlayer;
 import net.novaplay.core.player.name.DisplayName;
-import ru.ragnok123.gtscoreboard.scoreboard.Scoreboard;
 import ru.ragnok123.sqlNukkitLib.utils.Pair;
 
-import java.util.HashMap;
-
 import cn.nukkit.Player;
-import cn.nukkit.inventory.Inventory;
 
-public class BWPlayer implements GamePlayer{
+public class BWPlayer extends GamePlayer{
 	
 	
 	public static String UNRANKED = "unranked";
@@ -37,27 +29,6 @@ public class BWPlayer implements GamePlayer{
 	
 	public KitManager kitMgr = null;
 	
-	@Getter
-	public Player player = null;
-	@Setter
-	public NPlayer baseData = null;
-	
-	@Getter
-	@Setter
-	public GameData gameData = null;
-	
-	public NPlayer getBaseData() {
-		return NovaCore.getPlayer(this.getPlayer().getName());
-	}
-	
-	@Getter
-	@Setter
-	public Scoreboard mainBoard = null;
-	
-	@Getter
-	@Setter
-	public Scoreboard gameBoard = null;
-	
 	public boolean isShopping = false;
 	public boolean isRescuePlatformUsed = false;
 	
@@ -72,29 +43,15 @@ public class BWPlayer implements GamePlayer{
 	public int xp = 0;
 	public int gamesPlayed=0;
 	public int bedsBroken=0;
-	private boolean isRegistered = true;
 
 	
 	public BWPlayer(Player player) {
-		this.player = player;
-		kitMgr = new KitManager(this.player);
-		NovaCore.getDatabase().select("bw_stats", "nickname", player.getName().toLowerCase(), map -> {
-			if(!map.isEmpty()) {
-				isRegistered = true;
-				rank = (String) map.get("rank");
-				loses = (int) map.get("loses");
-				wins = (int) map.get("wins");
-				kills = (int) map.get("kills");
-				deaths = (int) map.get("deaths");
-				recordKillsPerRound = (int) map.get("maxKills");
-				gamesPlayed = (int) map.get("games");
-				bedsBroken = (int) map.get("beds");
-				xp = (int) map.get("exp");
-				kitMgr.loadData();
-			} else {
-				isRegistered = false;
-			}
-		});
+		super(player);
+
+	}
+	
+	public GameData getGameData() {
+		return (GameData)this.gameData;
 	}
 	
 	public String getRank() {
@@ -386,12 +343,28 @@ public class BWPlayer implements GamePlayer{
 		this.wins += wins;
 	}
 	
-	@Getter
-	@Setter
-	public Arena arena = null;
-	
 	public boolean isShopping() {
 		return isShopping;
+	}
+	
+	public void loadData() {
+		kitMgr = new KitManager(this.player);
+		NovaCore.getDatabase().select("bw_stats", "nickname", player.getName().toLowerCase(), map -> {
+			if(!map.isEmpty()) {
+				rank = (String) map.get("rank");
+				loses = (int) map.get("loses");
+				wins = (int) map.get("wins");
+				kills = (int) map.get("kills");
+				deaths = (int) map.get("deaths");
+				recordKillsPerRound = (int) map.get("maxKills");
+				gamesPlayed = (int) map.get("games");
+				bedsBroken = (int) map.get("beds");
+				xp = (int) map.get("exp");
+				kitMgr.loadData();
+			} else {
+				createData();
+			}
+		});
 	}
 	
 	public void createData() {
@@ -415,9 +388,5 @@ public class BWPlayer implements GamePlayer{
 		kitMgr.save();
 	}
 	
-	public boolean isRegistered()
-	{
-		return isRegistered;
-	}
 	
 }

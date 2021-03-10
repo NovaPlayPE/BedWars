@@ -16,7 +16,7 @@ public class ArenaData implements IArenaData{
 	public String id;
 	@Getter
 	@Setter
-	public MapType mapType;
+	public String mapType;
 	private String author;
 	public ArrayList<Team> teams = new ArrayList<Team>();
 	public ArrayList<MaterialSpawner> spawners = new ArrayList<>();

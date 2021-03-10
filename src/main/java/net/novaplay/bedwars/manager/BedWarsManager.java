@@ -50,46 +50,13 @@ public abstract class BedWarsManager extends ArenaManager{
 		Server.getInstance().getPluginManager().registerEvents(new ArenaListener(),BedWars.getInstance());
 	}
 	
-	public abstract Arena generateNewArena(MapType mode);
 	
-	public Arena getAvailableArena(MapType type) {
-		for(IArena aren : getArenas()) {
-			Arena arena = (Arena)aren;
-			if(arena.playersMode == type) {
-				if(arena.isJoinable()) {
-					return arena;
-				} else {
-					return generateNewArena(type);
-				}
-			}
-		}
-		return generateNewArena(type);
-	}
-	
-	public Arena getAvailableArena(MapType type, Party party) {
-		Arena arena = null;
-		int playerCount = 0;
-		for(IArena areny : getArenas()) {
-			Arena aren = (Arena)areny;
-			if(aren.playersMode == type) {
-				if(aren.isJoinable() && aren.getMaxPlayers() >= party.getEveryone().size() && playerCount <= aren.players.size()) {
-					arena = aren;
-					playerCount = aren.players.size();
-				}
-			}
-		}
-		if(arena == null) {
-			arena = generateNewArena(type);
-		}
-		return arena;
-	}
-	
-	public ArrayList<String> getRandomMaps(MapType type) {
+	public ArrayList<String> getRandomMaps(String type) {
 		HashMap<String, IArenaData> mapy = new HashMap<String, IArenaData>(maps);
 		ArrayList<String> mapicky = new ArrayList<String>();
 		for(String map : mapy.keySet()) {
 			ArenaData data = (ArenaData)maps.get(map);
-			if(data.getMapType() == type) {
+			if(data.getMapType().equals(type)) {
 				mapicky.add(map);
 			}
 		}

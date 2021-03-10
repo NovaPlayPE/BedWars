@@ -5,7 +5,7 @@ teams:
   red:
     maxPlayers: 8
     invPos: 0
-    scoreboardPos: 5
+    scoreboardPos: 6
     bronzGenerators: 1
     silverGenerators: 1
     goldGenerators: 0
@@ -32,7 +32,7 @@ teams:
   blue:
     maxPlayers: 8
     invPos: 1
-    scoreboardPos: 4
+    scoreboardPos: 5
     bronzGenerators: 1
     silverGenerators: 1
     goldGenerators: 0

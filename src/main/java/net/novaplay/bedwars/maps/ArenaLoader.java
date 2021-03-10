@@ -23,7 +23,7 @@ public class ArenaLoader {
 		Config config = new Config(BedWars.getInstance().getDataFolder() + "/arenas/"+Settings.SERVER_TYPE.getType()+"/" + world +".yml", Config.YAML);
 		
 		String author = config.getString("author");
-		MapType mapType = MapType.parseType(config.getString("type"));
+		String mapType = config.getString("type");
 		int maxPlayers = config.getInt("maxPlayers");
 		
 		ArenaData data = new ArenaData(world, maxPlayers);

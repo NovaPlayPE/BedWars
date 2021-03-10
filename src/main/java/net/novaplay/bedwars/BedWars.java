@@ -32,7 +32,11 @@ import cn.nukkit.nbt.tag.FloatTag;
 import cn.nukkit.nbt.tag.ListTag;
 import cn.nukkit.network.protocol.LevelEventPacket;
 import cn.nukkit.network.protocol.SetLocalPlayerAsInitializedPacket;
+import net.novaplay.api.minigames.IArena;
 import net.novaplay.api.minigames.Minigame;
+import net.novaplay.api.minigames.ModeRegistry;
+import net.novaplay.api.player.GameDataCreationEvent;
+import net.novaplay.api.player.GamePlayer;
 import net.novaplay.bedwars.arena.*;
 import net.novaplay.bedwars.arena.object.*;
 import net.novaplay.bedwars.entity.BlindingTrapBlockEntity;
@@ -78,22 +82,19 @@ import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.*;
 
-public class BedWars extends Minigame implements Listener{
+public class BedWars extends Minigame{
 	
 	public static BWType bwType = BWType.UNDEFINED;
 	
 	public static BedWars instance;
-	public static String prefix = "§f[§cBed§fWars§f]";
+	public String prefix = "§f[§cBed§fWars§f]";
+	public static String boardDisplay = "§l§cBED§fWARS";
 	public ArenaWorldManager worldMgr;
-	public BedWarsManager bedWarsManager;
 	public Config bwConfig = null;
-	public static BossBar mainBossbar;
 	public static HashMap<String, BWPlayer> bw_players = new HashMap<String, BWPlayer>();
 	
 	
-	
-	@Override
-	public void onEnable() {
+	public void loadMinigame() {
 		instance = this;
 		//worlds
 		worldMgr = new ArenaWorldManager();
@@ -108,14 +109,21 @@ public class BedWars extends Minigame implements Listener{
 		new EggBuilderUtil();
 	}
 	
+	public void loadModes() {
+		ModeRegistry.registerMode(Arena.MODE_SOLO, "Solo");
+		ModeRegistry.registerMode(Arena.MODE_DOUBLES, "Doubles");
+		ModeRegistry.registerMode(Arena.MODE_TRIOS, "Trioso");
+		ModeRegistry.registerMode(Arena.MODE_SQUADS, "Squads");
+	}
+	
 	public void registerEntities() {
 		Entity.registerEntity("EggBuilder",EggBuilderEntity.class);
 		Entity.registerEntity("Fireball",FireballEntity.class);
 		BlockEntity.registerBlockEntity("BlindingTrap",BlindingTrapBlockEntity.class);
 	}
 	
-	public BedWarsManager getBedWars() {
-		return this.bedWarsManager;
+	public static BWPlayer getPlayer(String nick) {
+		return (BWPlayer)players.get(nick.toLowerCase());
 	}
 	
 	public void checkConfig() {
@@ -127,56 +135,6 @@ public class BedWars extends Minigame implements Listener{
 			maps.add("test2");
 			mainCfg.set("arenas", maps);
 			mainCfg.save();
-			
-			Config aC = new Config(getDataFolder()+"/arenas/test1.yml", Config.YAML);
-			
-			aC.set("author", "Ragnok123");
-			aC.set("type", "4x4");
-			aC.set("maxPlayers", 16);
-			
-			ConfigSection teams = new ConfigSection();		
-			ConfigSection greenTeam = new ConfigSection();
-			greenTeam.set("maxPlayers", 4);
-			greenTeam.set("bronzGenerators",1);
-			greenTeam.set("silvergenerators", 1);
-			greenTeam.set("goldGenerators",0);
-			greenTeam.set("clockGenerators",0);
-			greenTeam.set("invPos", 2);
-			greenTeam.set("scoreboardPos",3);
-			
-			greenTeam.set("bed.1.X",0);
-			greenTeam.set("bed.1.Y",0);
-			greenTeam.set("bed.1.Z",0);
-			greenTeam.set("bed.2.X",0);
-			greenTeam.set("bed.2.Y",0);
-			greenTeam.set("bed.2.Z",0);
-			
-			greenTeam.set("bronz.1.X", 0);
-			greenTeam.set("bronz.1.Y", 0);
-			greenTeam.set("bronz.1.Z", 0);
-			greenTeam.set("silver.1.X", 0);
-			greenTeam.set("silver.1.Y", 0);
-			greenTeam.set("silver.1.Z", 0);
-			
-			teams.set("green", greenTeam);
-			
-			ConfigSection generators = new ConfigSection();
-			generators.set("goldGenerators", 1);
-			generators.set("clockGenerators",1);
-			
-			generators.set("gold.1.X",0);
-			generators.set("gold.1.Y",0);
-			generators.set("gold.1.Z",0);
-			generators.set("clock.1.X",0);
-			generators.set("clock.1.Y",0);
-			generators.set("clock.1.Z",0);
-			
-			aC.set("teams", teams);
-			aC.set("generators", generators);
-		}
-		
-		for(String map : mainCfg.getStringList("arenas")) {
-			//getBedWars().loadArena(map);
 		}
 	}
 	
@@ -184,63 +142,110 @@ public class BedWars extends Minigame implements Listener{
 		ServerType typ = Settings.SERVER_TYPE;
 		if(typ == ServerType.BEDWARS_CLASSIC) {
 			bwType = BWType.CLASSIC;
-			bedWarsManager = new ClassicBedWarsManager(this);
+			arenaManager = new ClassicBedWarsManager(this);
 		} else if(typ == ServerType.BEDWARS_MATERIAL) {
 			bwType = BWType.MATERIAL;
-			bedWarsManager = new MaterialBedWarsManager(this);
+			arenaManager = new MaterialBedWarsManager(this);
 		} else if(typ == ServerType.BEDWARS_QUICK) {
 			bwType = BWType.QUICK;
-			bedWarsManager = new QuickBedWarsManager(this);
+			arenaManager = new QuickBedWarsManager(this);
 		}
-	}
-	
-	public static BossBar getBossBar() {
-		return mainBossbar;
 	}
 	
 	public static BedWars getInstance() {
 		return instance;
 	}
 	
-	public static String getPrefix(String s) {
+	public String getPrefix() {
+		return prefix;
+	}
+	
+	public String getPrefix(String s) {
 		return prefix + " §" +s;
 	}
 	
-	public static BWPlayer getPlayer(String nick) {
-		return bw_players.get(nick.toLowerCase());
-	}
-	
-	public static void addPlayer(String nick, BWPlayer p) {
-		bw_players.put(nick.toLowerCase(), p);
-	}
-	
-	public void removePlayer(String nick) {
-		bw_players.remove(nick.toLowerCase());
-	}
 	
 	@EventHandler
-	public void preLogin(PlayerLoginEvent e) {
-		Player p = e.getPlayer();
-		BWPlayer data = new BWPlayer(p);
-		try {
-			new NukkitRunnable() {
-				@Override
-				public void run() {
-					data.setBaseData(NovaCore.getPlayer(p.getName()));
-					addPlayer(p.getName(), data);
-					if(!data.isRegistered()){
-						data.createData();
-					}
-				}
-			}.runTaskLater(this,10);
-			
-		} catch (NullPointerException ex) {
-			
-		}
+	public void gameDataRegistry(GameDataCreationEvent e) {
+		e.setTargetClass(BWPlayer.class);
 	}
+	
 	
 	public String getLobbyBossText() {
 		return "§a" + Settings.SERVER_TYPE + " §7| §fPlayers: §b"+String.valueOf(getServer().getOnlinePlayers().size());
+	}
+	
+	public static void sendLobbyScoreboard(Player p) {
+		BWPlayer d = (BWPlayer) getPlayer(p.getName());
+		Scoreboard board = new Scoreboard();
+		ScoreboardObjective obj = board.registerNewObjective("bw_main",Criteria.DUMMY);
+		obj.setDisplaySlot(DisplaySlot.SIDEBAR);
+		obj.setDisplayName("§l§6> §cBed§fWars §6<");
+		obj.registerScore("scoreboard_rank", Lang.send(p, new String[] {
+				"&7>> Rank: "+d.getPrefix(),
+				"&7>> Ранк: "+d.getPrefix()
+		}),8);
+		obj.registerScore("scoreboard_wins", Lang.send(p, new String[] {
+				"&7>> Wins: &f" + String.valueOf(d.getWins()),
+				"&7>> Побед: &f" + String.valueOf(d.getWins())
+		}),7);
+		obj.registerScore("scoreboard_kills", Lang.send(p, new String[] {
+				"&7>> Kills: &f"+String.valueOf(d.getKills()),
+				"&7>> Убийств: &f"+String.valueOf(d.getKills())
+		}),6);
+		obj.registerScore("scoreboard_deaths", Lang.send(p, new String[] {
+				"&7>> Deaths: &f"+String.valueOf(d.getDeaths()),
+				"&7>> Смертей: &f" + String.valueOf(d.getDeaths())
+		}),5);
+		obj.registerScore("scoreboard_games", Lang.send(p, new String[] {
+				"&7>> Games: &f" + String.valueOf(d.getGames()),
+				"&7>> Игр: &f" + String.valueOf(d.getGames())
+		}),4);
+		obj.registerScore("scoreboard_beds", Lang.send(p, new String[] {
+				"&7>> Beds: &f" + String.valueOf(d.getBeds()),
+				"&7>> Кроватей: &f" + String.valueOf(d.getBeds())
+		}),3);
+		obj.registerScore("scoreboard_progress", Lang.send(p, new String[] {
+				"&7>> Progress: " +d.getProgress(),
+				"&7>> Прогресс: " + d.getProgress()
+		}),2);
+		obj.registerScore("scoreboard_line_1", " ",1);
+		obj.registerScore("scoreboard_web", "§e  www.nova-play.eu",0);
+		board.addUpdater(b -> {
+			if(d.getBaseData().isInLobby()) {
+				obj.setScoreText("scoreboard_rank", Lang.send(p, new String[] {
+						"&7>> Rank: "+d.getPrefix(),
+						"&7>> Ранк: "+d.getPrefix()
+				}));
+				obj.setScoreText("scoreboard_wins", Lang.send(p, new String[] {
+						"&7>> Wins: &f" + String.valueOf(d.getWins()),
+						"&7>> Побед: &f" + String.valueOf(d.getWins())
+				}));
+				obj.setScoreText("scoreboard_kills", Lang.send(p, new String[] {
+						"&7>> Kills: &f"+String.valueOf(d.getKills()),
+						"&7>> Убийств: &f"+String.valueOf(d.getKills())
+				}));
+				obj.setScoreText("scoreboard_deaths", Lang.send(p, new String[] {
+						"&7>> Deaths: &f"+String.valueOf(d.getDeaths()),
+						"&7>> Смертей: &f" + String.valueOf(d.getDeaths())
+				}));
+				obj.setScoreText("scoreboard_games", Lang.send(p, new String[] {
+						"&7>> Games: &f" + String.valueOf(d.getGames()),
+						"&7>> Игр: &f" + String.valueOf(d.getGames())
+				}));
+				obj.setScoreText("scoreboard_beds", Lang.send(p, new String[] {
+						"&7>> Beds: &f" + String.valueOf(d.getBeds()),
+						"&7>> Кроватей: &f" + String.valueOf(d.getBeds())
+				}));
+				obj.setScoreText("scoreboard_progress", Lang.send(p, new String[] {
+						"&7>> Progress: " +d.getProgress(),
+						"&7>> Прогресс: " + d.getProgress()
+				}));
+				obj.setScoreText("scoreboard_line_1", " ");
+				obj.setScoreText("scoreboard_web", "§e  www.nova-play.eu");
+			}
+		});
+		GTScoreboard.sendScoreboard(p,board);
 	}
 	
 	public CompoundTag getItemNBT(MaterialSpawner spawner) {
@@ -271,117 +276,40 @@ public class BedWars extends Minigame implements Listener{
 	
 	public int mt_rand(int min, int max) {
  		return (int) (Math.random()*(max-min))+min;
- 	}
+ 	}	
 	
-	/*
-	 * 
-	 *                          LISTENER
-	 * 
-	 */
-	
-	
-	@SuppressWarnings("deprecation")
-	@EventHandler
-	public void onJoin(PlayerJoinEvent e) {
-		Player p = e.getPlayer();
+	public void handleSpawn(Player p, boolean join) {
 		BWPlayer d = getPlayer(p.getName());
+		p.setGamemode(2);
+		p.setHealth(20);
+		p.setMaxHealth(20);
+		p.setExperience(0,0);
 		p.getFoodData().setLevel(20);
-		Server.getInstance().getScheduler().scheduleDelayedTask(new Runnable() {
-			public void run() {
-				d.setupLobbyDisplayName();
-				getBossBar().addPlayer(e.getPlayer());
-				getBossBar().setText(getLobbyBossText());
-				Scoreboard board = new Scoreboard();
-				ScoreboardObjective obj = board.registerNewObjective("bw_main",Criteria.DUMMY);
-				obj.setDisplaySlot(DisplaySlot.SIDEBAR);
-				obj.setDisplayName("§l§6> §cBed§fWars §6<");
-				obj.registerScore("scoreboard_rank", Lang.send(p, new String[] {
-						"&7>> Rank: "+d.getPrefix(),
-						"&7>> Ранк: "+d.getPrefix()
-				}),8);
-				obj.registerScore("scoreboard_wins", Lang.send(p, new String[] {
-						"&7>> Wins: &f" + String.valueOf(d.getWins()),
-						"&7>> Побед: &f" + String.valueOf(d.getWins())
-				}),7);
-				obj.registerScore("scoreboard_kills", Lang.send(p, new String[] {
-						"&7>> Kills: &f"+String.valueOf(d.getKills()),
-						"&7>> Убийств: &f"+String.valueOf(d.getKills())
-				}),6);
-				obj.registerScore("scoreboard_deaths", Lang.send(p, new String[] {
-						"&7>> Deaths: &f"+String.valueOf(d.getDeaths()),
-						"&7>> Смертей: &f" + String.valueOf(d.getDeaths())
-				}),5);
-				obj.registerScore("scoreboard_games", Lang.send(p, new String[] {
-						"&7>> Games: &f" + String.valueOf(d.getGames()),
-						"&7>> Игр: &f" + String.valueOf(d.getGames())
-				}),4);
-				obj.registerScore("scoreboard_beds", Lang.send(p, new String[] {
-						"&7>> Beds: &f" + String.valueOf(d.getBeds()),
-						"&7>> Кроватей: &f" + String.valueOf(d.getBeds())
-				}),3);
-				obj.registerScore("scoreboard_progress", Lang.send(p, new String[] {
-						"&7>> Progress: " +d.getProgress(),
-						"&7>> Прогресс: " + d.getProgress()
-				}),2);
-				obj.registerScore("scoreboard_line_1", " ",1);
-				obj.registerScore("scoreboard_web", "§e  www.nova-play.eu",0);
-				board.addUpdater(b -> {
-					if(d.getBaseData().isInLobby()) {
-						obj.setScoreText("scoreboard_rank", Lang.send(p, new String[] {
-								"&7>> Rank: "+d.getPrefix(),
-								"&7>> Ранк: "+d.getPrefix()
-						}));
-						obj.setScoreText("scoreboard_wins", Lang.send(p, new String[] {
-								"&7>> Wins: &f" + String.valueOf(d.getWins()),
-								"&7>> Побед: &f" + String.valueOf(d.getWins())
-						}));
-						obj.setScoreText("scoreboard_kills", Lang.send(p, new String[] {
-								"&7>> Kills: &f"+String.valueOf(d.getKills()),
-								"&7>> Убийств: &f"+String.valueOf(d.getKills())
-						}));
-						obj.setScoreText("scoreboard_deaths", Lang.send(p, new String[] {
-								"&7>> Deaths: &f"+String.valueOf(d.getDeaths()),
-								"&7>> Смертей: &f" + String.valueOf(d.getDeaths())
-						}));
-						obj.setScoreText("scoreboard_games", Lang.send(p, new String[] {
-								"&7>> Games: &f" + String.valueOf(d.getGames()),
-								"&7>> Игр: &f" + String.valueOf(d.getGames())
-						}));
-						obj.setScoreText("scoreboard_beds", Lang.send(p, new String[] {
-								"&7>> Beds: &f" + String.valueOf(d.getBeds()),
-								"&7>> Кроватей: &f" + String.valueOf(d.getBeds())
-						}));
-						obj.setScoreText("scoreboard_progress", Lang.send(p, new String[] {
-								"&7>> Progress: " +d.getProgress(),
-								"&7>> Прогресс: " + d.getProgress()
-						}));
-						obj.setScoreText("scoreboard_line_1", " ");
-						obj.setScoreText("scoreboard_web", "§e  www.nova-play.eu");
-					}
-				});
-				GTScoreboard.sendScoreboard(p,board);
-				d.setMainBoard(board);
-
-				String[] args = {"§eKill, win and have fun ;P", "§aBeds are better than treasures","Be pro, or you will hear your death", "§dCrates incoming"};
-				String message = args[new Random().nextInt(args.length)];
-				LevelEventPacket pk = new LevelEventPacket();
-				pk.evid = LevelEventPacket.EVENT_GUARDIAN_CURSE;
-				pk.data = 0;
-				pk.x = (float) p.x;
-				pk.y = (float) p.y;
-				pk.z = (float) p.z;
-				p.dataPacket(pk);
-				p.sendTitle("§l§cBed§fWars",message);
-				p.getInventory().clearAll();
-				giveItems(p);
-				
-			}
-		},20);
+		p.getInventory().clearAll();
+		
+		d.setupLobbyDisplayName();
+		getBossBar().addPlayer(p);
+		getBossBar().setText(getLobbyBossText());
+		
+		sendLobbyScoreboard(p);
+		giveItems(p);
+		if(join) {
+			String[] args = {"§eKill, win and have fun ;P", "§aBeds are better than treasures","Be pro, or you will hear your death", "§dCrates incoming"};
+			String message = args[new Random().nextInt(args.length)];
+			LevelEventPacket pk = new LevelEventPacket();
+			pk.evid = LevelEventPacket.EVENT_GUARDIAN_CURSE;
+			pk.data = 0;
+			pk.x = (float) p.x;
+			pk.y = (float) p.y;
+			pk.z = (float) p.z;
+			p.dataPacket(pk);
+			p.sendTitle("§l§cBed§fWars",message);
+		}
 	}
 	
 	public static void giveItems(Player p) {
 		p.getInventory().setItem(0, new ActivableItem(Item.BOOK, new String[] {"&bSTATS","&bСТАТИСТИКИ"}, pl ->{
-			BWPlayer d = BedWars.getPlayer(p.getName());
+			BWPlayer d = (BWPlayer) getPlayer(p.getName());
 			
 			String currentRank = d.getPrefix();
 			String rankToUpdate = String.valueOf(d.getExp()) + "/"+String.valueOf(d.getRequiredExp(d.getRank()));
@@ -416,35 +344,11 @@ public class BedWars extends Minigame implements Listener{
 		}));
 	}
 	
-	@EventHandler
-	public void antiRain(WeatherChangeEvent e) {
-		if(e.toWeatherState()) {
-			e.setCancelled();
-		}
+	
+	public BedWarsManager getArenaManager() {
+		return (BedWarsManager)arenaManager;
 	}
 	
-	@EventHandler
-	public void antiThunder(ThunderChangeEvent e) {
-		if(e.toThunderState()) {
-			e.setCancelled();
-		}
-	}
-	
-	@EventHandler
-	public void quit(PlayerQuitEvent e) {
-		getBossBar().removePlayer(e.getPlayer());
-		if(getPlayer(e.getPlayer().getName()) != null) {
-			BWPlayer data = getPlayer(e.getPlayer().getName());
-			try {
-				Arena a = data.getArena();
-				if(a != null) {
-					a.leave(e.getPlayer(),"quit");
-				}
-			}catch(NullPointerException ex) {}
-			data.save();
-			removePlayer(e.getPlayer().getName());
-		}
-	}
 	
 	@EventHandler
 	public void joinToArena(EntityDamageEvent event) {
@@ -453,25 +357,24 @@ public class BedWars extends Minigame implements Listener{
 				event.setCancelled();
 				BasicNPC npc = (BasicNPC)event.getEntity();
 				Player p = (Player) ((EntityDamageByEntityEvent)event).getDamager();
-				BWPlayer d = getPlayer(p.getName());
+				BWPlayer d = (BWPlayer) getPlayer(p.getName());
 				if(npc.getNpcId().equals("kit")) {
 					d.kitMgr.showBuyMainMenu(d);
 				} else if(npc.getNpcId().contains("bwtype")) {
-					String t = npc.getNpcId().split("_")[1];
-					MapType type = MapType.parseType(t);
+					String type = npc.getNpcId().split("_")[1];
 					if(NovaCore.getInstance().getPartyManager().isInParty(p)) {
 						Party party = NovaCore.getInstance().getPartyManager().getPartyByPlayer(p);
 						if(!party.isOwner(p.getName())) {
-							p.sendMessage(BedWars.getPrefix("c") + Lang.send(p, new String[] {
+							p.sendMessage(BedWars.get().getPrefix("c") + Lang.send(p, new String[] {
 									"Sorry, but only party leader can decide to join the game",
 									"Увы, но только владелец парти может присоединить к игре"
 							}));
 						} else {
-							Arena arena = this.bedWarsManager.getAvailableArena(type, party);
+							IArena arena = this.getArenaManager().getAvailableArena(type, party);
 							arena.addParty(party);
 						}
 					} else {
-						Arena arena = this.bedWarsManager.getAvailableArena(type);
+						IArena arena = this.getArenaManager().getAvailableArena(type);
 						arena.addPlayer(p);
 					}
 				}
@@ -576,57 +479,12 @@ public class BedWars extends Minigame implements Listener{
 				.putBoolean("Sneak", pos.isSneaking());
 		return nbt;
 	}
-	
-	public boolean onCommand(CommandSender sender, Command cmd, String label, String[] args) {
-		switch(cmd.getName()) {
-		case "hub":
-			Player pl = (Player)sender;
-			NPlayer np = NovaCore.getPlayer(pl.getName());
-			BWPlayer da= getPlayer(pl.getName());
-			try {
-				Arena ar = da.getArena();
-				ar.leave(pl,"lobby");
-			} catch(NullPointerException e) {}
-			break;
-		case "bw":
-			Player player = (Player)sender;
-			NPlayer p = NovaCore.getPlayer(player.getName());
-			BWPlayer data = getPlayer(player.getName());
-			if(player.hasPermission("novaplay.admin")) {
-			if(args[0].equals("npc")) {
-				if(args.length == 2) {
-					String mode = args[1];
-					if(mode.equals("4x4") || mode.equals("4x2") || mode.equals("8x1") || mode.equals("2x8") || mode.equals("2x4") || mode.equals("2x1")) {
-						NPC npc = new NPC(player.chunk, getPlayerNBT(player,new Vector3(0,0,0),"LobbyBedWarsNPC_"+mode, mode));
-						npc.setNameTag(getNpcMode(mode));
-						npc.setNameTagVisible();
-						npc.setNameTagAlwaysVisible();
-						npc.spawnToAll();
-					}
-				}
-			}else if(args[0].equals("leave")) {
-				try {
-					Arena a = data.getArena();
-					if(a.game(player)) {
-						a.leave(player,"lobby");
-					}
-				} catch (NullPointerException ex) {}
-			} else if(args[0].equals("start")){
-				try {
-					Arena a = data.getArena();
-					if(a.game(player)) {
-						if(a.PHASE == 1) {
-							a.time = 31;
-						}
-					}
-				} catch(NullPointerException e) {
-					
-				}
-			}
-			break;
-			}
-		}
-		return false;
+
+	@Override
+	public String getMinigameCommand() {
+		return "bw";
 	}
+	
+	
 
 }

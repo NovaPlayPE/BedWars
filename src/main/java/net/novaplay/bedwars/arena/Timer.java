@@ -11,6 +11,8 @@ import cn.nukkit.level.Position;
 import cn.nukkit.level.Sound;
 import cn.nukkit.math.Vector3;
 import cn.nukkit.scheduler.Task;
+import net.novaplay.api.minigames.ArenaTimer;
+import net.novaplay.api.minigames.IArena;
 import net.novaplay.bedwars.BWPlayer;
 import net.novaplay.bedwars.BWType;
 import net.novaplay.bedwars.BedWars;
@@ -23,22 +25,18 @@ import ru.ragnok123.menuAPI.form.impl.SimpleFormMenu;
 import ru.ragnok123.menuAPI.form.impl.elements.Button;
 import ru.ragnok123.menuAPI.form.impl.response.ButtonResponse;
 
-public class Timer extends Task{
-	public Arena arena;
+public class Timer extends ArenaTimer{
+
+	public Timer(IArena arena) {
+		super(arena);
+	}
+
 	public int drop = 0;
 	
-	public Timer(Arena a) {
-		arena = a;
-	}
-	public int totalTime = 60*30;
-	
-	@Override
-	public void onRun(int currentTick) {
-		this.gameTimer();
-	}
+
 	
 	public void gameTimer() {
-		this.sendBossBar();
+		//this.sendBossBar();
 		if(this.arena.PHASE == 0) {
 			if(this.arena.players.size() >= 2) {
 				this.arena.PHASE = 1;
@@ -52,189 +50,7 @@ public class Timer extends Task{
 				this.arena.time = 0;
 			} else {
 				switch(this.arena.time) {
-				case 0:
-					this.arena.PHASE = 2;
-					this.arena.time = 1;
-					for(Player p : this.arena.players.values()) {
-						if(this.arena.getTeam(p) == null) {
-							this.arena.leave(p,"lobby");
-							return;
-						}
-						Vector3 v = this.arena.getTeam(p).getTeamSpawn();
-						p.teleport(new Position(v.x,v.y,v.z,this.arena.level));
-						this.arena.level.setTime(6000);
-						this.arena.level.checkTime();
-						this.arena.level.stopTime();
-						this.arena.level.checkTime();
-						p.getInventory().clearAll();
-						BedWars.getPlayer(p.getName()).addGames(1);
-						p.sendTitle(Lang.send(p, new String[] {
-								"&aGAME STARTED",
-								"&aИГРА НАЧАЛАСЬ"
-						}), Lang.send(p, new String[] {
-								"&7> Good luck",
-								"&7> Удачи"
-						}));
-						if(BedWars.getPlayer(p.getName()).getGameData().hasKit()) {
-							BedWars.getPlayer(p.getName()).getGameData().getKit().giveKit(p);
-							p.sendMessage(Lang.send(p, new String[] {
-									BedWars.getPrefix("a") + "Given kit &b"+ BedWars.getPlayer(p.getName()).getGameData().getKit().getName(),
-									BedWars.getPrefix("a") + "Выдан класс &b"+ BedWars.getPlayer(p.getName()).getGameData().getKit().getName()
-							}));
-						}
-					}
-					break;
-				case 1:
-					for(Player p : this.arena.players.values()) {
-						p.sendPopup(Lang.send(p, new String[] {
-								"&aGame starts in &c"+String.valueOf(this.arena.time),
-								"&aИгра начинается через &c"+String.valueOf(this.arena.time)
-						}));
-						p.sendTitle("§a1");
-						p.getLevel().addSound(p, Sound.NOTE_HARP);
-					}
-					break;
-				case 2:
-					for(Player p : this.arena.players.values()) {
-						p.sendPopup(Lang.send(p, new String[] {
-								"&aGame starts in &c"+String.valueOf(this.arena.time),
-								"&aИгра начинается через &c"+String.valueOf(this.arena.time)
-						}));
-						p.sendTitle("§e2");
-						p.getLevel().addSound(p, Sound.NOTE_HARP);
-					}
-					break;
-				case 3:
-					for(Player p : this.arena.players.values()) {
-						p.sendPopup(Lang.send(p, new String[] {
-								"&aGame starts in &c"+String.valueOf(this.arena.time),
-								"&aИгра начинается через &c"+String.valueOf(this.arena.time)
-						}));
-						p.sendTitle("§63");
-						p.getLevel().addSound(p, Sound.NOTE_HARP);
-					}
-					break;
-				case 4:
-					for(Player p : this.arena.players.values()) {
-						p.sendPopup(Lang.send(p, new String[] {
-								"&aGame starts in &c"+String.valueOf(this.arena.time),
-								"&aИгра начинается через &c"+String.valueOf(this.arena.time)
-						}));
-						p.sendTitle("§c4");
-						p.getLevel().addSound(p, Sound.NOTE_HARP);
-					}
-					break;
-				case 5:
-					for(Player p : this.arena.players.values()) {
-						p.sendPopup(Lang.send(p, new String[] {
-								"&aGame starts in &c"+String.valueOf(this.arena.time),
-								"&aИгра начинается через &c"+String.valueOf(this.arena.time)
-						}));
-						p.sendTitle("§45");
-						p.getLevel().addSound(p, Sound.NOTE_HARP);
-						if(this.arena.getTeam(p) == null) {
-							this.arena.joinRandomTeam(p);
-						}
-					}
-					this.arena.level = Server.getInstance().getLevelByName(arena.map + "_" + arena.id);
-					break;
-				case 6:
-				case 7:
-				case 8:
-				case 9:
-				case 10:
-				case 11:
-				case 12:
-				case 13:
-				case 14:
-				case 15:
-				case 16:
-				case 17:
-				case 18:
-				case 19:
-				case 20:
-				case 21:
-				case 22:
-				case 23:
-				case 24:
-				case 25:
-				case 26:
-				case 27:
-				case 28:
-				case 29:
-					try {
-						for(Player p : this.arena.players.values()) {
-							p.sendPopup(Lang.send(p, new String[] {
-									"&aGame starts in &b"+String.valueOf(this.arena.time),
-									"&aИгра начинается через &b"+String.valueOf(this.arena.time)
-							}));
-						}
-						} catch(NullPointerException e) {}
-				break;
-				case 30:
-					this.arena.selectLevel();
-					ActivableItem teamItem = new ActivableItem(Item.BOOK, new String[] {"&l&cTeams", "&l&cКомманды"}, pl -> {
-						SimpleFormMenu form = new SimpleFormMenu(Lang.send(pl, new String[] {"&l&cTeams", "&l&cКомманды"}), "");
-						this.arena.getTeams().forEach(t -> {
-							String text = t.getColor() + t.getName() + " §7(§b"+t.players.size()+"§7/§b"+t.maxMembers+"§7)";
-							form.addButton(text, new ButtonResponse() {
-								public void onResponse(Player re, Button sponse) {
-									arena.selectTeam(re, t);
-								}
-							});
-						});
-						form.show(pl);
-					});
-					for(Player p : this.arena.players.values()) {
-						p.getInventory().setItem(0, teamItem);
-						this.arena.teamScoreboard(p);
-						p.sendMessage(Lang.send(p, new String[] {
-								BedWars.getPrefix("a") + "Selected map &e"+this.arena.map,
-								BedWars.getPrefix("a") + "Выбрана карта &e"+this.arena.map
-						}));
-					}
-					break;
-				case 31:
-				case 32:
-				case 33:
-				case 34:
-				case 35:
-				case 36:
-				case 37:
-				case 38:
-				case 39:
-				case 40:
-				case 41:
-				case 42:
-				case 43:
-				case 44:
-				case 45:
-				case 46:
-				case 47:
-				case 48:
-				case 49:
-				case 50:
-				case 51:
-				case 52:
-				case 53:
-				case 54:
-				case 55:
-				case 56:
-				case 57:
-				case 58:
-				case 59:
-				case 60:
-					try {
-					for(Player p : this.arena.players.values()) {
-						p.sendPopup(Lang.send(p, new String[] {
-								"&aGame starts in &b"+String.valueOf(this.arena.time),
-								"&aИгра начинается через &b"+String.valueOf(this.arena.time)
-						}));
-						p.setAttribute(Attribute.getAttribute(Attribute.EXPERIENCE).setValue(this.arena.time/120));
-						p.setAttribute(Attribute.getAttribute(Attribute.EXPERIENCE_LEVEL).setValue(this.arena.time/120));
-					}
-					} catch(NullPointerException e) {}
-					break;
+				
 				}
 			}
 		}
@@ -381,7 +197,7 @@ public class Timer extends Task{
 		}
 		return list;
 	}
-	
+	/*
 	public void sendBossBar() {
 		if(this.arena.players.size() > 0) {
 			for(Player player : this.arena.players.values()) {
@@ -449,7 +265,7 @@ public class Timer extends Task{
 				}
 			}
 		}
-	}
+	}*/
 	
 	public void checkAlive() {
 		for(Player p : this.arena.players.values()) {
@@ -488,6 +304,138 @@ public class Timer extends Task{
 				}
 			}
 		}
+	}
+
+	@Override
+	public void tickCountdown(int second) {
+		Arena arena = (Arena)getArena();
+		for(Player p : arena.players.values()) {
+			p.sendPopup(Lang.send(p, new String[] {
+					"&aGame starts in &c"+String.valueOf(second),
+					"&aИгра начинается через &c"+String.valueOf(second)
+			}));
+			p.setExperience(0, second);
+		}
+		switch(second) {
+		case 0:
+			for(Player p : arena.players.values()) {
+				if(arena.getTeam(p) == null) {
+					arena.leave(p,"lobby");
+					return;
+				}
+				Vector3 v = arena.getTeam(p).getTeamSpawn();
+				p.teleport(new Position(v.x,v.y,v.z,arena.level));
+				arena.level.setTime(6000);
+				arena.level.checkTime();
+				arena.level.stopTime();
+				arena.level.checkTime();
+				p.getInventory().clearAll();
+				BedWars.getPlayer(p.getName()).addGames(1);
+				p.sendTitle(Lang.send(p, new String[] {
+						"&aGAME STARTED",
+						"&aИГРА НАЧАЛАСЬ"
+				}), Lang.send(p, new String[] {
+						"&7> Good luck",
+						"&7> Удачи"
+				}));
+				if(BedWars.getPlayer(p.getName()).getGameData().hasKit()) {
+					BedWars.getPlayer(p.getName()).getGameData().getKit().giveKit(p);
+					p.sendMessage(Lang.send(p, new String[] {
+							BedWars.getPrefix("a") + "Given kit &b"+ BedWars.getPlayer(p.getName()).getGameData().getKit().getName(),
+							BedWars.getPrefix("a") + "Выдан класс &b"+ BedWars.getPlayer(p.getName()).getGameData().getKit().getName()
+					}));
+				}
+			}
+			break;
+		case 1:
+			for(Player p : arena.players.values()) {
+				p.sendTitle("§a1");
+				p.getLevel().addSound(p, Sound.NOTE_HARP);
+			}
+			break;
+		case 2:
+			for(Player p : arena.players.values()) {
+				p.sendTitle("§e2");
+				p.getLevel().addSound(p, Sound.NOTE_HARP);
+			}
+			break;
+		case 3:
+			for(Player p : arena.players.values()) {
+				p.sendTitle("§63");
+				p.getLevel().addSound(p, Sound.NOTE_HARP);
+			}
+			break;
+		case 4:
+			for(Player p : arena.players.values()) {
+				p.sendTitle("§c4");
+				p.getLevel().addSound(p, Sound.NOTE_HARP);
+			}
+			break;
+		case 5:
+			for(Player p : arena.players.values()) {
+				p.sendTitle("§45");
+				p.getLevel().addSound(p, Sound.NOTE_HARP);
+				if(arena.getTeam(p) == null) {
+					arena.joinRandomTeam(p);
+				}
+			}
+			arena.level = Server.getInstance().getLevelByName(arena.map + "_" + arena.getId());
+			break;
+		case 6:
+		case 7:
+		case 8:
+		case 9:
+		case 10:
+		case 11:
+		case 12:
+		case 13:
+		case 14:
+		case 15:
+		case 16:
+		case 17:
+		case 18:
+		case 19:
+		case 20:
+		case 21:
+		case 22:
+		case 23:
+		case 24:
+		case 25:
+		case 26:
+		case 27:
+		case 28:
+		case 29:
+			BedWars.getInstance().getLogger().debug("lol...");
+		case 30:
+			arena.selectLevel();
+			for(Player p : arena.players.values()) {
+				p.getInventory().setItem(0, Item.get(Item.AIR));
+				p.sendMessage(Lang.send(p, new String[] {
+						BedWars.getPrefix("a") + "Selected map &e"+arena.map,
+						BedWars.getPrefix("a") + "Выбрана карта &e"+arena.map
+				}));
+			}
+			break;
+
+		}
+		
+	}
+
+	@Override
+	public void tickGame(int second) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public int getGameTime() {
+		return 60*30;
+	}
+
+	@Override
+	public void onEnd() {
+		// TODO Auto-generated method stub
+		
 	}
 
 }

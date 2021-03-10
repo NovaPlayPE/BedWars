@@ -9,42 +9,29 @@ import cn.nukkit.math.Vector3;
 import cn.nukkit.utils.TextFormat;
 import lombok.Getter;
 import lombok.Setter;
+import net.novaplay.api.minigames.TeamSettings;
 import net.novaplay.bedwars.BWPlayer;
 import net.novaplay.bedwars.BedWars;
 
-public class Team {
+public class Team extends net.novaplay.api.minigames.Team{
 	
-	@Getter
-	@Setter
-	public TeamSettings settings;
-	
-	public Vector3 spawnPos;
-	
+
 	@Getter
 	@Setter
 	public Bed teamBed = null;
 	public ArrayList<MaterialSpawner> spawners = new ArrayList<>();
 
 	public boolean canRespawn = true;
-	
-	public int maxMembers;
-	public HashMap<String, Player> players = new HashMap<String, Player>();
+
 	
 	public int invPos = 0;
 	public int scoreboardPos = 0;
 	
 	
 	public Team(TeamSettings settings, Vector3 pos, int maxPlayers) {
-		this.settings = settings;
-		this.spawnPos = pos;
-		this.maxMembers = maxPlayers;
+		super(settings, pos, maxPlayers);
 	}
-	
-	
-	
-	public Vector3 getTeamSpawn() {
-		return spawnPos;
-	}
+
 	
 	public void addMaterialSpawner(MaterialSpawner spawner) {
 		if(!spawners.contains(spawner)) {
@@ -56,23 +43,34 @@ public class Team {
 		return spawners;
 	}
 	
-	public void setMaxMembers(int members) {
-		maxMembers = members;
+	public String getFirstLetter() {
+		String letter = "";
+		switch(getSettings()) {
+		case RED: letter = TextFormat.RED + "R"; break;
+		case BLUE: letter = TextFormat.BLUE + "B"; break;
+		case GREEN: letter = TextFormat.GREEN + "G"; break;
+		case YELLOW: letter = TextFormat.YELLOW + "Y"; break;
+		case BLACK: letter = TextFormat.BLACK + "H"; break;
+		case WHITE: letter = TextFormat.WHITE + "W"; break;
+		case GRAY: letter = TextFormat.GRAY + "S"; break;
+		case PINK: letter = TextFormat.LIGHT_PURPLE + "P"; break;
+		case AQUA: letter = TextFormat.AQUA + "A"; break;
+		}
+		return letter;
 	}
 	
-	public void addPlayer(Player player) {
-		if(!players.containsKey(player.getName())) {
-			if(players.size() < maxMembers) {
-				players.put(player.getName(), player);
+	public String getScoreStatus() {
+		String bed = "";
+		if(this.getTeamBed().isDestroyed()){
+			if(this.players.size() > 0) {
+				bed = TextFormat.GREEN + String.valueOf(players.size());
+			} else {
+				bed = TextFormat.RED+"✘";
 			}
-			
+		} else {
+			bed = TextFormat.GREEN+"♥";
 		}
-	}
-	
-	public void removePlayer(Player player) {
-		if(players.containsKey(player.getName())) {
-			players.remove(player.getName());
-		}
+		return getName() + ": " + bed;
 	}
 	
 	public String getStatus() {
@@ -97,6 +95,10 @@ public class Team {
 		String team = " " + getColor() + getName() + ": " + players.size();
 		String status = bed + team + "      ";
 		return status;
+	}
+	
+	public String getTimeScore() {
+		return this.getColoredStatus(this.getTeamBed().time);
 	}
 	
 	private String getColoredStatus(int seconds) {
@@ -126,10 +128,5 @@ public class Team {
 	public String getName() {
 		return getSettings().getName();
 	}
-	
-	public TextFormat getColor() {
-		return getSettings().getColor();
-	}
-	
 	
 }
