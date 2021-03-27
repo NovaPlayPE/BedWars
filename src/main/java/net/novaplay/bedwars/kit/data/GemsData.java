@@ -32,17 +32,17 @@ public class GemsData implements KitData {
 			d.getBaseData().addGems(-gems);
 			((BWPlayer)d).kitMgr.buyKit(id);
 			p.sendMessage(Lang.send(p, new String[] {
-					BedWars.getPrefix("a") + "You successfully bought this kit",
-					BedWars.getPrefix("a") + "Ты успешно купил этот класс"
+					BedWars.get().getPrefix("a") + "You successfully bought this kit",
+					BedWars.get().getPrefix("a") + "Ты успешно купил этот класс"
 			}));
 		} else {
 			p.sendMessage(Lang.send(p, new String[] {
-					BedWars.getPrefix("c") + "Sorry, but you have no enough gems\n"+BedWars.getPrefix("c")+"This kit costs &b"+String.valueOf(gems) +
+					BedWars.get().getPrefix("c") + "Sorry, but you have no enough gems\n"+BedWars.get().getPrefix("c")+"This kit costs &b"+String.valueOf(gems) +
 					" &agems&c, but you have &b"+String.valueOf(d.getBaseData().getGems()) + " &agems\n"+
-					BedWars.getPrefix("c")+"Earn &b"+String.valueOf(gems - d.getBaseData().getGems()) + " &agems",
-					BedWars.getPrefix("c") + "Извините, но у вас недостаточно гемов\n"+BedWars.getPrefix("c")+"Этот класс стоит &b"+String.valueOf(gems) +
+					BedWars.get().getPrefix("c")+"Earn &b"+String.valueOf(gems - d.getBaseData().getGems()) + " &agems",
+					BedWars.get().getPrefix("c") + "Извините, но у вас недостаточно гемов\n"+BedWars.get().getPrefix("c")+"Этот класс стоит &b"+String.valueOf(gems) +
 					" &aгемов&c, но у вас только &b"+String.valueOf(d.getBaseData().getGems()) + " &aгемов\n"+
-					BedWars.getPrefix("c")+"Заработайте еще &b"+String.valueOf(gems - d.getBaseData().getGems()) + " &aгемов"
+					BedWars.get().getPrefix("c")+"Заработайте еще &b"+String.valueOf(gems - d.getBaseData().getGems()) + " &aгемов"
 			}));
 		}
 	}

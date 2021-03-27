@@ -1,10 +1,10 @@
 package net.novaplay.bedwars.maps;
 
+import net.novaplay.api.minigames.TeamSettings;
 import net.novaplay.bedwars.BedWars;
 import net.novaplay.bedwars.arena.object.Bed;
 import net.novaplay.bedwars.arena.object.MaterialSpawner;
-import net.novaplay.bedwars.arena.object.Team;
-import net.novaplay.bedwars.arena.object.TeamSettings;
+import net.novaplay.bedwars.arena.object.BWTeam;
 import net.novaplay.core.Settings;
 
 import java.util.ArrayList;
@@ -45,7 +45,7 @@ public class ArenaLoader {
 			int scoreboardPos = teamData.getInt("scoreboardPos");
 			
 			Vector3 spawn = new Vector3(teamData.getInt("spawnX"), teamData.getInt("spawnY"), teamData.getInt("spawnZ"));
-			Team team = new Team(settings,spawn,maxTeamPlayers);
+			BWTeam team = new BWTeam(settings,spawn,maxTeamPlayers);
 			team.invPos = inventoryPos;
 			team.scoreboardPos = scoreboardPos;
 			

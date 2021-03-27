@@ -5,7 +5,6 @@ import cn.nukkit.block.Block;
 import cn.nukkit.potion.Effect;
 import lombok.Getter;
 import lombok.Setter;
-import net.novaplay.bedwars.BWLang;
 import net.novaplay.core.lang.Lang;
 
 public class Trap {
@@ -15,9 +14,9 @@ public class Trap {
 	public Block trap;
 	@Getter
 	@Setter
-	public Team team;
+	public BWTeam team;
 	
-	public Trap(Block trap,Team team) {this.team = team;this.trap = trap;}
+	public Trap(Block trap,BWTeam team) {this.team = team;this.trap = trap;}
 	
 	public void activate(Player p) {
 		Effect blindness = Effect.getEffect(Effect.BLINDNESS);

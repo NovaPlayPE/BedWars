@@ -4,7 +4,6 @@ import java.util.*;
 
 import cn.nukkit.Player;
 import net.novaplay.api.kits.BaseKitManager;
-import net.novaplay.bedwars.BWLang;
 import net.novaplay.bedwars.BWPlayer;
 import net.novaplay.bedwars.BedWars;
 import net.novaplay.bedwars.kit.data.*;
@@ -32,7 +31,7 @@ public class KitManager extends BaseKitManager {
 
 	@Override
 	public String getPrefix(String c) {
-		return BedWars.getPrefix(c);
+		return BedWars.get().getPrefix(c);
 	}
 
 	@Override

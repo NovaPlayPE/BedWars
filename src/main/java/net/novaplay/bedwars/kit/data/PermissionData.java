@@ -43,13 +43,13 @@ public class PermissionData implements KitData {
 		if(p.hasPermission("novaplay."+this.perm)) {
 			((BWPlayer)d).kitMgr.buyKit(id);
 			p.sendMessage(Lang.send(p, new String[] {
-					BedWars.getPrefix("a") + "You successfully bought this kit",
-					BedWars.getPrefix("a") + "Ты успешно купил этот класс"
+					BedWars.get().getPrefix("a") + "You successfully bought this kit",
+					BedWars.get().getPrefix("a") + "Ты успешно купил этот класс"
 			}));
 		} else {
 			p.sendMessage(Lang.send(p, new String[] {
-					BedWars.getPrefix("c") + "Sorry, but this kit is available only for " + getColorfulPerm() + "&cor above",
-					BedWars.getPrefix("c") + "Извините, но данный класс домтупел только для " + getColorfulPerm() +"&cили выше"
+					BedWars.get().getPrefix("c") + "Sorry, but this kit is available only for " + getColorfulPerm() + "&cor above",
+					BedWars.get().getPrefix("c") + "Извините, но данный класс домтупел только для " + getColorfulPerm() +"&cили выше"
 			}));
 		}
 	}

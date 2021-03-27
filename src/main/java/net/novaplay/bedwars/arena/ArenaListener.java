@@ -63,7 +63,7 @@ public class ArenaListener  implements Listener {
 		Block block = event.getBlock();
 		BWPlayer pl = BedWars.getPlayer(player.getName());
 		try {
-		Arena a = pl.getArena();
+		Arena a = (Arena) pl.getArena();
 		if(a != null) {
 			if(a.PHASE < 2) {
 				if(event.getAction() == PlayerInteractEvent.Action.PHYSICAL) {
@@ -84,14 +84,14 @@ public class ArenaListener  implements Listener {
 								Utils.reduceItem(player, item);
 								team.getTeamBed().time += 10;
 								player.sendMessage(Lang.send(player, new String[] {
-										BedWars.getPrefix("a") + "You've added &b+10 &aseconds to your bed",
-										BedWars.getPrefix("a") + "Ты добавил &b+10 &aсекунд своей кровати"
+										BedWars.get().getPrefix("a") + "You've added &b+10 &aseconds to your bed",
+										BedWars.get().getPrefix("a") + "Ты добавил &b+10 &aсекунд своей кровати"
 								}));
 							} else {
 								event.setCancelled();
 								player.sendMessage(Lang.send(player, new String[] {
-										BedWars.getPrefix("c") + "Are you crazy helping to enemy team??",
-										BedWars.getPrefix("c") + "Ты совсем поехал, помогая своим врагам??"
+										BedWars.get().getPrefix("c") + "Are you crazy helping to enemy team??",
+										BedWars.get().getPrefix("c") + "Ты совсем поехал, помогая своим врагам??"
 								}));
 							}
 						}
@@ -276,7 +276,7 @@ public class ArenaListener  implements Listener {
 		BWPlayer p = BedWars.getPlayer(player.getName());
 		try {
 			Arena a = p.getArena();
-			if(a.PHASE < a.GAME) {
+			if(a.PHASE < Arena.GAME) {
 				event.setCancelled();
 			} else {
 				if(!a.allowedBlocks.contains(event.getBlock().getId())) {
@@ -298,8 +298,8 @@ public class ArenaListener  implements Listener {
 							a.players.forEach((s,pla) -> {
 								pla.getLevel().addSound(pla, Sound.MOB_ENDERDRAGON_DEATH);
 								pla.sendMessage(Lang.send(pla, new String[] {
-										BedWars.getPrefix("f")+"BED OF TEAM "+ team.getColor()+team.getName() + " &fWAS DESTROYED BY "+p.getGameNick(),
-										BedWars.getPrefix("f")+"КРОВАТЬ КОМАНДЫ "+ team.getColor()+team.getName() + " &fБЫЛА УНИЧТОЖЕНА " + p.getGameNick()
+										BedWars.get().getPrefix("f")+"BED OF TEAM "+ team.getColor()+team.getName() + " &fWAS DESTROYED BY "+p.getGameNick(),
+										BedWars.get().getPrefix("f")+"КРОВАТЬ КОМАНДЫ "+ team.getColor()+team.getName() + " &fБЫЛА УНИЧТОЖЕНА " + p.getGameNick()
 								}));
 							});
 						} else {
@@ -320,7 +320,7 @@ public class ArenaListener  implements Listener {
 		BWPlayer p = BedWars.getPlayer(player.getName());
 		try {
 			Arena a = p.getArena();
-			if(a.PHASE < a.GAME && a.game(player)) {
+			if(a.PHASE < Arena.GAME && a.game(player)) {
 				event.setCancelled();
 			} else if(a.PHASE >=2 && a.PHASE <= 4 && a.game(player)) {
 				Item item = event.getItem();
@@ -442,7 +442,7 @@ public class ArenaListener  implements Listener {
 	    		BWPlayer p = BedWars.getPlayer(damager.getName());
 	    		try {
 	    			Arena a = p.getArena();
-	    			if(a.PHASE >= a.GAME && a.game(damager)) {
+	    			if(a.PHASE >= Arena.GAME && a.game(damager)) {
 	    				a.getShopManager().openShop(damager);
 	    			}
 	    		} catch(NullPointerException exception) {
@@ -456,7 +456,7 @@ public class ArenaListener  implements Listener {
 	    		BWPlayer at = BedWars.getPlayer(damager.getName());
 	    		try {
 	    			Arena a = p.getArena();
-	    			if(a.PHASE > a.GAME) {
+	    			if(a.PHASE > Arena.GAME) {
 	    				if(damager.getInventory().getItemInHand().getCustomName().equals("§l§7Knockback stick")) {
 	    					if(!e.isCancelled()) {
 	    						e.setKnockBack(1);
@@ -545,8 +545,8 @@ public class ArenaListener  implements Listener {
 			if(reason.equals("kill")) {
 				a.players.forEach((s,p) -> {
 					p.sendMessage(Lang.send(p, new String[] {
-						BedWars.getPrefix("a")+"Player "+attacker.getGameNick() + " &asmashed player " + targeter.getGameNick() + " &ainto cocktail",	
-						BedWars.getPrefix("a")+"Игрок "+attacker.getGameNick() + " &aраздавил игрока " + targeter.getGameNick() + " &aв хороший коктейль"
+							BedWars.get().getPrefix("a")+"Player "+attacker.getGameNick() + " &asmashed player " + targeter.getGameNick() + " &ainto cocktail",	
+							BedWars.get().getPrefix("a")+"Игрок "+attacker.getGameNick() + " &aраздавил игрока " + targeter.getGameNick() + " &aв хороший коктейль"
 					}));
 				});
 				if(attacker.getGameData().hasKit()) {
@@ -566,8 +566,8 @@ public class ArenaListener  implements Listener {
 		if(reason.equals("void")) {
 			a.players.forEach((s,p) -> {
 				p.sendMessage(Lang.send(p, new String[] {
-						BedWars.getPrefix("a") + "Player "+ player.getGameNick() + " &ajust died, continue fight",
-						BedWars.getPrefix("a") + "Игрок "+ player.getGameNick() + " &aчто-то приуныл, продолжайте драться"
+						BedWars.get().getPrefix("a") + "Player "+ player.getGameNick() + " &ajust died, continue fight",
+						BedWars.get().getPrefix("a") + "Игрок "+ player.getGameNick() + " &aчто-то приуныл, продолжайте драться"
 				}));
 			});
 		}

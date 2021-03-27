@@ -4,6 +4,7 @@ import cn.nukkit.utils.TextFormat;
 import lombok.Getter;
 import lombok.Setter;
 import net.novaplay.api.player.GamePlayer;
+import net.novaplay.bedwars.arena.Arena;
 import net.novaplay.bedwars.arena.object.GameData;
 import net.novaplay.bedwars.kit.KitManager;
 import net.novaplay.core.NovaCore;
@@ -48,6 +49,10 @@ public class BWPlayer extends GamePlayer{
 	public BWPlayer(Player player) {
 		super(player);
 
+	}
+	
+	public Arena getArena() {
+		return (Arena)getArena();
 	}
 	
 	public GameData getGameData() {
@@ -212,8 +217,8 @@ public class BWPlayer extends GamePlayer{
 		}
 		//getPlayer().sendTitle(BWLang.t("rank_up",getPlayer()),BWLang.t("rank_new",getPlayer(),getPrefix()));
 		getPlayer().sendMessage(Lang.send(getPlayer(), new String[] {
-			BedWars.getPrefix("a")+"Congratulations, you become " + getPrefix(),
-			BedWars.getPrefix("a")+"Поздравляем, ты достиг уровня " + getPrefix()
+			BedWars.get().getPrefix("a")+"Congratulations, you become " + getPrefix(),
+			BedWars.get().getPrefix("a")+"Поздравляем, ты достиг уровня " + getPrefix()
 		}));
 	}
 	
@@ -256,8 +261,8 @@ public class BWPlayer extends GamePlayer{
 			break;
 		}
 		getPlayer().sendMessage(Lang.send(getPlayer(), new String[] {
-				BedWars.getPrefix("a")+"We do not ongratulate, you dismised to " + getPrefix(),
-				BedWars.getPrefix("a")+"Мы не поздравляем, ты понижен до " + getPrefix()
+				BedWars.get().getPrefix("a")+"We do not ongratulate, you dismised to " + getPrefix(),
+				BedWars.get().getPrefix("a")+"Мы не поздравляем, ты понижен до " + getPrefix()
 			}));
 	}
 	

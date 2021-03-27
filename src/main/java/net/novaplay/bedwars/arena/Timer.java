@@ -11,12 +11,12 @@ import cn.nukkit.level.Position;
 import cn.nukkit.level.Sound;
 import cn.nukkit.math.Vector3;
 import cn.nukkit.scheduler.Task;
-import net.novaplay.api.minigames.ArenaTimer;
-import net.novaplay.api.minigames.IArena;
+import net.novaplay.api.minigames.arena.ArenaTimer;
+import net.novaplay.api.minigames.arena.IArena;
 import net.novaplay.bedwars.BWPlayer;
 import net.novaplay.bedwars.BWType;
 import net.novaplay.bedwars.BedWars;
-import net.novaplay.bedwars.arena.object.Team;
+import net.novaplay.bedwars.arena.object.BWTeam;
 import net.novaplay.bedwars.arena.quick.QuickArena;
 import net.novaplay.core.lang.Lang;
 import net.novaplay.core.player.NPlayer;
@@ -92,9 +92,9 @@ public class Timer extends ArenaTimer{
 			case 0:
 				try {
 					for(Player p : this.arena.players.values()) {
-						ArrayList<Team> live = this.arena.getAliveTeams();
+						ArrayList<BWTeam> live = this.arena.getAliveTeams();
 						if(live.size() > 1) {
-							for(Team team : live) {
+							for(BWTeam team : live) {
 								BWPlayer dat = BedWars.getPlayer(p.getName());
 								dat.getBaseData().addExperience(20);
 								dat.getBaseData().addMoney(20);
@@ -269,9 +269,9 @@ public class Timer extends ArenaTimer{
 	
 	public void checkAlive() {
 		for(Player p : this.arena.players.values()) {
-			ArrayList<Team> live = this.arena.getAliveTeams();
+			ArrayList<BWTeam> live = this.arena.getAliveTeams();
 			if(live.size() == 1) {
-				for(Team team : live) {
+				for(BWTeam team : live) {
 					team.players.forEach((s,komanda) -> {
 						BWPlayer pl = BedWars.getPlayer(komanda.getName());
 						NPlayer d = pl.getBaseData();

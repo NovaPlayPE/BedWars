@@ -32,9 +32,9 @@ import cn.nukkit.nbt.tag.FloatTag;
 import cn.nukkit.nbt.tag.ListTag;
 import cn.nukkit.network.protocol.LevelEventPacket;
 import cn.nukkit.network.protocol.SetLocalPlayerAsInitializedPacket;
-import net.novaplay.api.minigames.IArena;
 import net.novaplay.api.minigames.Minigame;
 import net.novaplay.api.minigames.ModeRegistry;
+import net.novaplay.api.minigames.arena.IArena;
 import net.novaplay.api.player.GameDataCreationEvent;
 import net.novaplay.api.player.GamePlayer;
 import net.novaplay.bedwars.arena.*;
@@ -45,9 +45,6 @@ import net.novaplay.bedwars.entity.FireballEntity;
 import net.novaplay.bedwars.kit.KitManager;
 import net.novaplay.bedwars.manager.ArenaWorldManager;
 import net.novaplay.bedwars.manager.BedWarsManager;
-import net.novaplay.bedwars.manager.ClassicBedWarsManager;
-import net.novaplay.bedwars.manager.MaterialBedWarsManager;
-import net.novaplay.bedwars.manager.QuickBedWarsManager;
 import net.novaplay.bedwars.maps.ArenaData;
 import net.novaplay.bedwars.maps.MapType;
 import net.novaplay.bedwars.util.EggBuilderUtil;
@@ -103,6 +100,7 @@ public class BedWars extends Minigame{
 		getServer().getPluginManager().registerEvents(this,this);
 
 		checkBedWarsType();
+		arenaManager = new BedWarsManager(this);
 		
 		mainBossbar = new BossBar();
 		Entity.registerEntity("NPC",NPC.class);
@@ -142,13 +140,10 @@ public class BedWars extends Minigame{
 		ServerType typ = Settings.SERVER_TYPE;
 		if(typ == ServerType.BEDWARS_CLASSIC) {
 			bwType = BWType.CLASSIC;
-			arenaManager = new ClassicBedWarsManager(this);
 		} else if(typ == ServerType.BEDWARS_MATERIAL) {
 			bwType = BWType.MATERIAL;
-			arenaManager = new MaterialBedWarsManager(this);
 		} else if(typ == ServerType.BEDWARS_QUICK) {
 			bwType = BWType.QUICK;
-			arenaManager = new QuickBedWarsManager(this);
 		}
 	}
 	

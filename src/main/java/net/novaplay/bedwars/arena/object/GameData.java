@@ -57,13 +57,13 @@ public class GameData implements IGameData{
 		if(v) {
 			kit = getPlayer().kitMgr.getKit(id);
 			getPlayer().getPlayer().sendMessage(Lang.send(getPlayer().getPlayer(), new String[] {
-					BedWars.getPrefix("a")+"You chose kit &b" + id,
-					BedWars.getPrefix("a")+"Ты выюрал класс &b" + id
+					BedWars.get().getPrefix("a")+"You chose kit &b" + id,
+					BedWars.get().getPrefix("a")+"Ты выюрал класс &b" + id
 				}));
 		} else {
 			getPlayer().getPlayer().sendMessage(Lang.send(getPlayer().getPlayer(), new String[] {
-					BedWars.getPrefix("a")+"Sorry, but you don't have bought this kit",
-					BedWars.getPrefix("a")+"Извините, но у вас не куплен данный класс"
+					BedWars.get().getPrefix("a")+"Sorry, but you don't have bought this kit",
+					BedWars.get().getPrefix("a")+"Извините, но у вас не куплен данный класс"
 				}));
 		}
 	}

@@ -3,16 +3,17 @@ package net.novaplay.bedwars.arena;
 import cn.nukkit.item.Item;
 import cn.nukkit.level.Level;
 import lombok.Getter;
-import net.novaplay.api.minigames.ArenaManager;
-import net.novaplay.api.minigames.IArena;
+import net.novaplay.api.minigames.arena.ArenaManager;
+import net.novaplay.api.minigames.arena.IArena;
+import net.novaplay.api.minigames.arena.ITeamArena;
+import net.novaplay.api.player.GamePlayer;
 import net.novaplay.bedwars.BWPlayer;
+import net.novaplay.bedwars.BWType;
 import net.novaplay.bedwars.BedWars;
-import net.novaplay.bedwars.arena.material.MaterialArena;
 import net.novaplay.bedwars.arena.object.GameData;
 import net.novaplay.bedwars.arena.object.SpecialItems;
-import net.novaplay.bedwars.arena.object.Team;
+import net.novaplay.bedwars.arena.object.BWTeam;
 import net.novaplay.bedwars.arena.object.Trap;
-import net.novaplay.bedwars.arena.quick.QuickArena;
 import net.novaplay.bedwars.arena.shop.Shop;
 import net.novaplay.bedwars.arena.voting.VotingManager;
 import net.novaplay.bedwars.arena.voting.VotingMap;
@@ -37,7 +38,7 @@ import cn.nukkit.scheduler.Task;
 import java.io.IOException;
 import java.util.*;
 
-public abstract class Arena extends IArena{
+public class Arena extends ITeamArena<BWTeam>{
 	
 	public static String MODE_SOLO = "solo";
 	public static String MODE_DOUBLES = "doubles";
@@ -59,8 +60,6 @@ public abstract class Arena extends IArena{
 	public ArrayList<Trap> traps = new ArrayList<Trap>();
 	
 	public ArenaData mapsData = null;
-	public ArrayList<Team> aliveTeams = new ArrayList<Team>();
-	public ArrayList<Party> queuingParties = new ArrayList<Party>();
 	public HashSet<Integer> allowedBlocks = new HashSet<Integer>(Arrays.asList(24, 26, 70, 92, 30, 42, 54, 89, 121, 19, 49, 45, 130));
 	public VotingManager votingManager;
 	public ResourceSpawner spawnerManager;
@@ -83,7 +82,7 @@ public abstract class Arena extends IArena{
 	
 	public void reload() {
 		traps = new ArrayList<Trap>();
-		aliveTeams = new ArrayList<Team>();
+		aliveTeams = new ArrayList<BWTeam>();
 		level.unload();
 		BedWars.getInstance().worldMgr.deleteWorld(map,id);
 		map = "Voting";
@@ -113,7 +112,7 @@ public abstract class Arena extends IArena{
 		this.bossBar = new BossBar();
 		this.votingManager = new VotingManager(this);
 		
-		loadShopManager();
+		//loadShopManager();
 		
 		this.maps1 = maps;
 		try {
@@ -142,8 +141,6 @@ public abstract class Arena extends IArena{
 		this.timer = new Timer(this);
 	}
 	
-	
-	public abstract void loadShopManager();
 	/*
 	 *       BEDWARS
 	 *   Players: 0/16
@@ -188,7 +185,7 @@ public abstract class Arena extends IArena{
 	 *  GREEN: ✘
 	 *  YELLOW: ✘
 	 *  
-	 *  TIME
+	 *  TIME|
 	 *  Kit: NONE
 	 *  
 	 *    www.nova-play.eu
@@ -200,7 +197,7 @@ public abstract class Arena extends IArena{
 		obj.setDisplaySlot(DisplaySlot.SIDEBAR);
 		obj.setDisplayName(BedWars.boardDisplay);
 		int teamScoreBegin = 5;
-		for(Team team : getTeams()) {
+		for(BWTeam team : getTeams()) {
 			String status = "";
 			if(team == getTeam(player)) {
 				status = team.getColor() + team.getScoreStatus();
@@ -210,9 +207,9 @@ public abstract class Arena extends IArena{
 			teamScoreBegin++;
 		}
 		obj.registerScore("4", "  ", 4);
-		if(this instanceof QuickArena) {
+		if(BedWars.bwType == BWType.QUICK) {
 			obj.registerScore("3", Lang.send(player, new String[] {"&fBed time: %0", "&fВремя кровати: %0"}, new String[] {this.getTeam(player).getTimeScore()}), 3);
-		} else if(this instanceof MaterialArena){
+		} else if(BedWars.bwType == BWType.MATERIAL){
 			obj.registerScore("3", Lang.send(player, new String[] {"&fMaterials: &a0", "&fМатериалов: &a0"}), 3);
 		}
 		obj.registerScore("2", Lang.send(player, new String[] {"&fKit: &eNONE", "&fКласс: &eОТСУТСТВУЕТ"}), 2);
@@ -229,9 +226,9 @@ public abstract class Arena extends IArena{
 				status = team.getScoreStatus();
 				obj.setScoreText("teams_"+team.getName(), status);
 			});
-			if(this instanceof QuickArena) {
+			if(BedWars.bwType == BWType.QUICK) {
 				obj.setScoreText("3", Lang.send(player, new String[] {"&fBed time: %0", "&fВремя кровати: %0"}, new String[] {this.getTeam(player).getTimeScore()}));
-			} else if(this instanceof MaterialArena){
+			} else if(BedWars.bwType == BWType.MATERIAL){
 				obj.setScoreText("3", Lang.send(player, new String[] {"&fMaterials: &a0", "&fМатериалов: &a0"}));
 			}
 			obj.setScoreText("2", Lang.send(player, new String[] {"&eKit: &a", "&eКласс: &a"}) + kitName);
@@ -247,7 +244,7 @@ public abstract class Arena extends IArena{
 	
 	public void loadArenaData(ArenaData data) {
 		this.mapsData = data;
-		this.aliveTeams = new ArrayList<Team>(data.getTeams());
+		this.aliveTeams = new ArrayList<BWTeam>(data.getTeams());
 	}
 	
 	
@@ -284,103 +281,16 @@ public abstract class Arena extends IArena{
 	}
 	
 	
-	/**
-	 * 
-	 * TEAMS
-	 * 
-	 */
-
-	
-	public ArrayList<Team> getTeams(){
-		return aliveTeams;
-	}
-	
-	public void joinRandomTeam(Player player) {
-		Team t = getSmallestTeam();
-		selectTeam(player, t);
-	}
-	
-	public void joinTeams() {
-		for(Party parties :queuingParties) {
-			Team t = getSmallestTeam();
-			for(String members : parties.getEveryone()) {
-				Player p = Server.getInstance().getPlayer(members);
-				selectTeam(p, t);
-			}
-		}
-		for(Player p : players.values()) {
-			if(getTeam(p) == null) {
-				joinRandomTeam(p);
-			}
-		}
-	}
-	
-	public void selectTeam(Player player, Team komanda) {
-		BWPlayer p = BedWars.getPlayer(player.getName());
-		if(getTeams().contains(komanda)) {
-			if(komanda.players.size() >= komanda.maxMembers) {
-				player.sendMessage(Lang.send(player, new String[] {
-						BedWars.getPrefix("c")+"This team is full",
-						BedWars.getPrefix("c")+"Эта комманда уже полная"
-				}));
-				return;
-			}
-			if(komanda.players.containsKey(p.getPlayer().getName())) {
-				Team currentTeam = getTeam(player);
-				player.sendMessage(Lang.send(player, new String[] {
-						BedWars.getPrefix("c")+"You are already in team "+currentTeam.getColor()+currentTeam.getName(),
-						BedWars.getPrefix("c")+"Ты уже в комманде "+currentTeam.getColor() + currentTeam.getName()
-				}));
-				return;
-			}
-			if(getTeam(player) != null) {
-				getTeam(player).players.remove(p.getPlayer().getName());
-			}
-			komanda.players.put(player.getName(),player);
-			p.setupTeamDisplayName(getTeam(player).getColor());
-			/*player.sendMessage(Lang.send(player, new String[] {
-					BedWars.getPrefix("a")+"You have chooose team "+komanda.getColor()+komanda.getName(),
-					BedWars.getPrefix("a")+"Ты выбрал команду"+komanda.getColor() + komanda.getName()
-			}));*/
-		}
-	}
-	
-	
-	
-	public ArrayList<Team> getAliveTeams() {
-        ArrayList<Team> teams = new ArrayList<Team>();
-        for (Team team : this.getTeams()) {
+	public ArrayList<BWTeam> getAliveTeams() {
+        ArrayList<BWTeam> teams = new ArrayList<BWTeam>();
+        for (BWTeam team : this.getTeams()) {
         	if((team.getTeamBed().isDestroyed() && team.players.size() == 0 )|| (!team.getTeamBed().isDestroyed() && team.players.size() == 0)) {} else {
                 teams.add(team);
         	}
         }
         return teams;
     }
-	
-	public Team getTeam(Player p) {
-		Team t = null;
-		for(Team team : getTeams()) {
-			if(team.players.containsKey(p.getName())) {
-				t = team;
-			}
-		}
-		return t;
-	}
-	
-	public Team getSmallestTeam() {
-		Team t = null;
-		int i = -1;
-		for(Team team : getTeams()) {
-			if(i == -1) {
-				t = team;
-				i = team.players.size();
-			} else if(team.players.size() < i) {
-				t = team;
-				i = team.players.size();
-			}
-		}
-		return t;
-	}
+
 	
 	/**
 	 * 
@@ -388,83 +298,47 @@ public abstract class Arena extends IArena{
 	 * 
 	 */
 	
-	public void addParty(Party party) {
-		for(String members : party.getEveryone()) {
-			Player p = Server.getInstance().getPlayer(members);
-			addPlayer(p);
+	public void initGameData(GamePlayer pla){
+		BWPlayer player = (BWPlayer)pla;
+		GameData data = new GameData(player);
+		player.setGameData(data);
+	}
+	
+	public void processSpawn(Player player, GamePlayer play) {
+		BWPlayer pl = (BWPlayer) play;
+		player.removeAllEffects();
+		player.teleport(Server.getInstance().getLevelByName(waitLobby + "_" + id).getSafeSpawn().add(0,3,0));
+		Server.getInstance().getLevelByName(waitLobby + "_" + id).setTime(6000);
+		Server.getInstance().getLevelByName(waitLobby + "_" + id).stopTime();
+		Server.getInstance().getLevelByName(waitLobby + "_" + id).setRaining(false);
+		bossBar.addPlayer(player);
+		player.setGamemode(0);
+		player.getInventory().clearAll();
+		player.setHealth(20);
+		player.getFoodData().setLevel(20);
+		players.forEach((id,pla) -> {pla.sendTip(Lang.send(pla, new String[] {
+				"&a>> &e"+player.getName()+" &ajoined &b["+String.valueOf(players.size())+"/"+String.valueOf(maxPlayers)+"]",
+				"&a>> &e"+player.getName()+" &aприсоединился &b["+String.valueOf(players.size())+"/"+String.valueOf(maxPlayers)+"]"}));
+		});
+		ActivableItem kitItem = new ActivableItem(Item.IRON_SWORD, new String[]{"&l&dKITS", "&l&dКЛАССЫ"}, pla -> {
+			pl.kitMgr.showAllKits(pl);
+		});
+		ActivableItem leaveItem = new ActivableItem(Item.CLOCK, new String[] {"&l&eLEAVE","&l&eВЫЙТИ"}, pla -> {
+			leave(player,"lobby");
+		});
+		//if it's voting time
+		waitScoreboard(player);
+		if(PHASE == 0 || PHASE == 1 && time > 30) {
+			player.getInventory().setItem(0,VOTE_ITEM);
+			player.getInventory().setItem(4,kitItem);
+			player.getInventory().setItem(8,leaveItem);
+		} else if( PHASE == 1 && time <= 30 && time > 0) { //there is no voting now
+			
+			player.getInventory().setItem(4,kitItem);
+			player.getInventory().setItem(8,leaveItem);
 		}
-		queuingParties.add(party);
 	}
-	
-	@SuppressWarnings("deprecation")
-	public boolean addPlayer(Player player) {
-		BWPlayer pl = BedWars.getPlayer(player.getName());
-		pl.setArena(this);
-		GameData gd = new GameData(pl);
-		pl.setGameData(gd);
-		
-		player.sendMessage(Lang.send(player, new String[] {
-				BedWars.getPrefix("a")+"You have joined to " +this.id,
-				BedWars.getPrefix("a")+"Ты присоединился к " +this.id
-		}));
-		NovaCore.getPlayer(player.getName()).setLobby(false);
-		players.put(player.getName(), player);
-		
-		BedWars.getBossBar().removePlayer(player);
-		Server.getInstance().getScheduler().scheduleDelayedTask(new Runnable() {
-			@Override
-			public void run() {
-				GTScoreboard.removeScoreboard(player);
-				player.removeAllEffects();
-				player.teleport(Server.getInstance().getLevelByName(waitLobby + "_" + id).getSafeSpawn().add(0,3,0));
-				Server.getInstance().getLevelByName(waitLobby + "_" + id).setTime(6000);
-				Server.getInstance().getLevelByName(waitLobby + "_" + id).stopTime();
-				Server.getInstance().getLevelByName(waitLobby + "_" + id).setRaining(false);
-				bossBar.addPlayer(player);
-				player.setGamemode(0);
-				player.getInventory().clearAll();
-				player.setHealth(20);
-				player.getFoodData().setLevel(20);
-				players.forEach((id,pla) -> {pla.sendTip(Lang.send(pla, new String[] {
-						"&a>> &e"+player.getName()+" &ajoined &b["+String.valueOf(players.size())+"/"+String.valueOf(maxPlayers)+"]",
-						"&a>> &e"+player.getName()+" &aприсоединился &b["+String.valueOf(players.size())+"/"+String.valueOf(maxPlayers)+"]"}));
-				});
-				ActivableItem kitItem = new ActivableItem(Item.IRON_SWORD, new String[]{"&l&dKITS", "&l&dКЛАССЫ"}, pla -> {
-					pl.kitMgr.showAllKits(pl);
-				});
-				ActivableItem leaveItem = new ActivableItem(Item.CLOCK, new String[] {"&l&eLEAVE","&l&eВЫЙТИ"}, pla -> {
-					leave(player,"lobby");
-				});
-				//if it's voting time
-				waitScoreboard(player);
-				if(PHASE == 0 || PHASE == 1 && time > 30) {
-					player.getInventory().setItem(0,VOTE_ITEM);
-					player.getInventory().setItem(4,kitItem);
-					player.getInventory().setItem(8,leaveItem);
-				} else if( PHASE == 1 && time <= 30 && time > 0) { //there is no voting now
-					
-					player.getInventory().setItem(4,kitItem);
-					player.getInventory().setItem(8,leaveItem);
-				}
-			}
-		},20);
-		return true;
-	}
-	
-	public void leaveArena(Player player) {
-		BWPlayer pl = BedWars.getPlayer(player.getName());
-		if(getTeam(player) != null) {
-			getTeam(player).players.remove(player.getName());
-		}
-		players.remove(player.getName());
-		pl.getGameData().save();
-		pl.setGameData(null);
-		pl.setArena(null);
-	}
-	
-	public boolean game(Player player) {
-		return players.containsKey(player.getName());
-	}
+
 	
 	public void leave(Player player, String cause) {
 		BWPlayer p = BedWars.getPlayer(player.getName());
@@ -512,6 +386,7 @@ public abstract class Arena extends IArena{
 	
 
 	public int totalTime = 60*30;
+
 	
 
 }

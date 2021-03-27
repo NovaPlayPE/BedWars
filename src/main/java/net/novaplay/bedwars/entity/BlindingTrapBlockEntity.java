@@ -3,10 +3,10 @@ package net.novaplay.bedwars.entity;
 import cn.nukkit.blockentity.BlockEntity;
 import cn.nukkit.level.format.FullChunk;
 import cn.nukkit.nbt.tag.CompoundTag;
-import net.novaplay.api.minigames.IArena;
+import net.novaplay.api.minigames.arena.IArena;
 import net.novaplay.bedwars.BedWars;
 import net.novaplay.bedwars.arena.Arena;
-import net.novaplay.bedwars.arena.object.Team;
+import net.novaplay.bedwars.arena.object.BWTeam;
 
 public class BlindingTrapBlockEntity extends BlockEntity{
 
@@ -29,11 +29,11 @@ public class BlindingTrapBlockEntity extends BlockEntity{
 		return a;
 	}
 	
-	public Team getTeam() {
-		Team team = null;
+	public BWTeam getTeam() {
+		BWTeam team = null;
 		if(this.namedTag.contains("Team")) {
 			String teamId = this.namedTag.getString("TeamId");
-			for(Team teams : getArena().getTeams()) {
+			for(BWTeam teams : getArena().getTeams()) {
 				if(teams.getName().contains(teamId)) {
 					team = teams;
 				}

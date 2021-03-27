@@ -13,7 +13,7 @@ import net.novaplay.api.minigames.TeamSettings;
 import net.novaplay.bedwars.BWPlayer;
 import net.novaplay.bedwars.BedWars;
 
-public class Team extends net.novaplay.api.minigames.Team{
+public class BWTeam extends net.novaplay.api.minigames.Team{
 	
 
 	@Getter
@@ -28,7 +28,7 @@ public class Team extends net.novaplay.api.minigames.Team{
 	public int scoreboardPos = 0;
 	
 	
-	public Team(TeamSettings settings, Vector3 pos, int maxPlayers) {
+	public BWTeam(TeamSettings settings, Vector3 pos, int maxPlayers) {
 		super(settings, pos, maxPlayers);
 	}
 

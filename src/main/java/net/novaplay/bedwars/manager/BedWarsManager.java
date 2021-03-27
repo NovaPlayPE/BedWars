@@ -11,10 +11,10 @@ import java.util.Set;
 
 import cn.nukkit.Server;
 import cn.nukkit.utils.Config;
-import net.novaplay.api.minigames.ArenaManager;
-import net.novaplay.api.minigames.IArena;
 import net.novaplay.api.minigames.IArenaData;
 import net.novaplay.api.minigames.Minigame;
+import net.novaplay.api.minigames.arena.ArenaManager;
+import net.novaplay.api.minigames.arena.IArena;
 import net.novaplay.bedwars.BedWars;
 import net.novaplay.bedwars.arena.Arena;
 import net.novaplay.bedwars.arena.ArenaListener;
@@ -23,7 +23,7 @@ import net.novaplay.bedwars.maps.ArenaLoader;
 import net.novaplay.bedwars.maps.MapType;
 import net.novaplay.common.social.Party;
 
-public abstract class BedWarsManager extends ArenaManager{
+public class BedWarsManager extends ArenaManager{
 	
 	public BedWarsManager(Minigame plugin) {
 		super(plugin);
@@ -50,6 +50,12 @@ public abstract class BedWarsManager extends ArenaManager{
 		Server.getInstance().getPluginManager().registerEvents(new ArenaListener(),BedWars.getInstance());
 	}
 	
+	public Arena generateNewArena(String mode) {
+		Arena arena = new Arena(this, mode, arenasPlayed, getRandomMaps(mode));
+		arenasPlayed++;
+		getArenas().add(arena);
+		return arena;
+	}
 	
 	public ArrayList<String> getRandomMaps(String type) {
 		HashMap<String, IArenaData> mapy = new HashMap<String, IArenaData>(maps);
@@ -65,6 +71,7 @@ public abstract class BedWarsManager extends ArenaManager{
 		return mapicky;
 		
 	}
+
 	
 
 }

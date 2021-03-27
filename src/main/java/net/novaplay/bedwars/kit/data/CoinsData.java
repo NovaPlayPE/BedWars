@@ -3,7 +3,6 @@ package net.novaplay.bedwars.kit.data;
 import cn.nukkit.Player;
 import net.novaplay.api.kits.KitData;
 import net.novaplay.api.player.GamePlayer;
-import net.novaplay.bedwars.BWLang;
 import net.novaplay.bedwars.BWPlayer;
 import net.novaplay.bedwars.BedWars;
 import net.novaplay.core.lang.Lang;
@@ -33,17 +32,17 @@ public class CoinsData implements KitData {
 			d.getBaseData().addMoney(-money);
 			((BWPlayer)d).kitMgr.buyKit(id);
 			p.sendMessage(Lang.send(p, new String[] {
-					BedWars.getPrefix("a") + "You successfully bought this kit",
-					BedWars.getPrefix("a") + "Ты успешно купил этот класс"
+					BedWars.get().getPrefix("a") + "You successfully bought this kit",
+					BedWars.get().getPrefix("a") + "Ты успешно купил этот класс"
 			}));
 		} else {
 			p.sendMessage(Lang.send(p, new String[] {
-					BedWars.getPrefix("c") + "Sorry, but you have no enough money\n"+BedWars.getPrefix("c")+"This kit costs &b"+String.valueOf(money) +
+					BedWars.get().getPrefix("c") + "Sorry, but you have no enough money\n"+BedWars.get().getPrefix("c")+"This kit costs &b"+String.valueOf(money) +
 					" &ecoins&c, but you have &b"+String.valueOf(d.getBaseData().getMoney()) + " &ecoins\n"+
-					BedWars.getPrefix("c")+"Earn &b"+String.valueOf(money - d.getBaseData().getMoney()) + " &ecoins",
-					BedWars.getPrefix("c") + "Извините, но у вас недостаточно монет\n"+BedWars.getPrefix("c")+"Этот класс стоит &b"+String.valueOf(money) +
+					BedWars.get().getPrefix("c")+"Earn &b"+String.valueOf(money - d.getBaseData().getMoney()) + " &ecoins",
+					BedWars.get().getPrefix("c") + "Извините, но у вас недостаточно монет\n"+BedWars.get().getPrefix("c")+"Этот класс стоит &b"+String.valueOf(money) +
 					" &eмонет&c, но у вас только &b"+String.valueOf(d.getBaseData().getMoney()) + " &eмонет\n"+
-					BedWars.getPrefix("c")+"Заработайте еще &b"+String.valueOf(money - d.getBaseData().getMoney()) + " &eмонет"
+					BedWars.get().getPrefix("c")+"Заработайте еще &b"+String.valueOf(money - d.getBaseData().getMoney()) + " &eмонет"
 			}));
 		}
 	}

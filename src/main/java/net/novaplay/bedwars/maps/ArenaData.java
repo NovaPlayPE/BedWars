@@ -18,7 +18,7 @@ public class ArenaData implements IArenaData{
 	@Setter
 	public String mapType;
 	private String author;
-	public ArrayList<Team> teams = new ArrayList<Team>();
+	public ArrayList<BWTeam> teams = new ArrayList<BWTeam>();
 	public ArrayList<MaterialSpawner> spawners = new ArrayList<>();
 	public int maxPlayers;
 	public String playersMode;
@@ -46,13 +46,13 @@ public class ArenaData implements IArenaData{
 		return spawners;
 	}
 	
-	public void addTeam(Team team) {
+	public void addTeam(BWTeam team) {
 		if(!teams.contains(team)) {
 			teams.add(team);
 		}
 	}
 	
-	public ArrayList<Team> getTeams(){
+	public ArrayList<BWTeam> getTeams(){
 		return teams;
 	}
 	
