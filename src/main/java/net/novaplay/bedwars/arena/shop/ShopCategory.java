@@ -19,7 +19,7 @@ public abstract class ShopCategory {
 	public static int SPECIAL_ITEMS = 9;
 	
 	public BWShop shop;
-	private int categoryId;
+	protected int categoryId;
 	
 	public ShopCategory(BWShop shop, int categoryId) {
 		this.shop = shop;

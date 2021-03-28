@@ -2,6 +2,7 @@ package net.novaplay.bedwars.arena.shop.inventory;
 
 import net.novaplay.bedwars.BedWars;
 import net.novaplay.bedwars.arena.shop.*;
+import net.novaplay.bedwars.arena.shop.ShopPrice.PriceItem;
 import net.novaplay.core.lang.Lang;
 import ru.ragnok123.menuAPI.inventory.InventoryCategory;
 import ru.ragnok123.menuAPI.inventory.InventoryMenu;
@@ -15,15 +16,31 @@ public class InventoryShop extends BWShop {
 
 	@Override
 	public void loadCategories() {
-
-
+		InventoryShopCategory blocks = new InventoryShopCategory(this, InventoryShopCategory.BLOCK);
+		blocks.setItem(Item.get(Item.SANDSTONE));
+		blocks.setTranslations(new String[] {"&l&eBLOCKS", "&l&eБЛОКИ"});
+		blocks.addShopItem(new ShopItem(Item.get(Item.SANDSTONE, 0, 2), new ShopPrice(PriceItem.BRONZ, 1, 3)));
+		blocks.addShopItem(new ShopItem(Item.get(Item.SANDSTONE, 0, 16), new ShopPrice(PriceItem.BRONZ, 8, 24)));
+		categories[ShopCategory.BLOCK] = blocks;
+		
 	}
 	
 	public void onOpen(Player player) {
 		InventoryMenu menu = new InventoryMenu();
 		menu.setName(Lang.send(player, new String[] {"&l&eSHOP", "&l&eМАГАЗИН"}));
 		menu.setOnlyRead(true);
-		for(int i = 1; i <= 9; i++) {
+		menu.setMainCategory(new InventoryCategory() {{
+			for(int it = 0; it <= 8; it++) {
+				InventoryShopCategory category = (InventoryShopCategory) categories[it];
+				addElement(it, category.getItemData(player), new ItemClick() {
+					@Override
+					public void onClick(Player player, Item item) {
+						category.openCategory(player);
+					}
+				});
+			}
+		}});
+		for(int i = 0; i <= 8; i++) {
 			InventoryShopCategory ctg = (InventoryShopCategory) categories[i];
 			menu.addCategory(String.valueOf(i), convert(player, menu, ctg));
 		}
@@ -49,7 +66,11 @@ public class InventoryShop extends BWShop {
 						if(inv.contains(priceItem)) {
 							inv.removeItem(priceItem);
 							inv.addItem(item);
+							return;
 						}
+						player.sendMessage(BedWars.get().getPrefix("c") + Lang.send(player, new String[] {
+								"You don't have enough ", "У тебя недостаточно"	
+						}) + price.getPriceData().getTranslated(player));
 					}
 				});
 				i++;
@@ -75,6 +96,9 @@ public class InventoryShop extends BWShop {
 							BedWars.getPlayer(player.getName()).getGameData().resources -= price.getMaterialPrice();
 							return;	
 						}
+						player.sendMessage(BedWars.get().getPrefix("c") + Lang.send(player, new String[] {
+								"You don't have enough materials", "У тебя недостаточно материалов"	
+						}));
 					}
 				});
 				i2++;
