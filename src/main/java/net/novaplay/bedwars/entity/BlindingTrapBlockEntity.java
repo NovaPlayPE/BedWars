@@ -18,10 +18,10 @@ public class BlindingTrapBlockEntity extends BlockEntity{
 	public Arena getArena() {
 		Arena a = null;
 		if(this.namedTag.contains("ArenaId")) {
-			String s = namedTag.getString("ArenaId");
-			for(IArena ar : BedWars.getInstance().bedWarsManager.arenas) {
+			int s = namedTag.getInt("ArenaId");
+			for(IArena ar : BedWars.get().arenaManager.getArenas()) {
 				Arena are = (Arena)ar;
-				if(are.id.equals(s)) {
+				if(are.getId() == s) {
 					a = are;
 				}
 			}

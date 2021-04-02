@@ -1,6 +1,8 @@
 package net.novaplay.bedwars.arena.shop;
 
 import cn.nukkit.Player;
+import cn.nukkit.item.Item;
+import net.novaplay.bedwars.arena.shop.ShopPrice.PriceItem;
 
 public abstract class BWShop {
 	
@@ -10,11 +12,13 @@ public abstract class BWShop {
 		loadCategories();
 	}
 	
-	public abstract void loadCategories();
-	
-	public void addCategory(ShopCategory category) {
-		
+	public void loadCategories() {
+		ShopCategory blocks = new ShopCategory(this, ShopCategory.BLOCK);
+		blocks.addShopItem(new ShopItem(Item.get(Item.SANDSTONE, 0, 2), new ShopPrice(PriceItem.BRONZ, 1, 3)));
+		blocks.addShopItem(new ShopItem(Item.get(Item.SANDSTONE, 0, 16), new ShopPrice(PriceItem.BRONZ, 8, 24)));
+		categories[ShopCategory.BLOCK]  = blocks;
 	}
 	
+	public abstract void onOpen(Player player);
 	
 }

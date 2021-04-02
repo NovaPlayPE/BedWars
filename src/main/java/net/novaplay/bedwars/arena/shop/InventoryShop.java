@@ -1,11 +1,11 @@
-package net.novaplay.bedwars.arena.shop.inventory;
+package net.novaplay.bedwars.arena.shop;
 
 import net.novaplay.bedwars.BedWars;
-import net.novaplay.bedwars.arena.shop.*;
 import net.novaplay.bedwars.arena.shop.ShopPrice.PriceItem;
 import net.novaplay.core.lang.Lang;
 import ru.ragnok123.menuAPI.inventory.InventoryCategory;
 import ru.ragnok123.menuAPI.inventory.InventoryMenu;
+import ru.ragnok123.menuAPI.inventory.InventoryMenuHandler;
 import ru.ragnok123.menuAPI.inventory.item.ItemClick;
 import ru.ragnok123.menuAPI.inventory.item.ItemData;
 import cn.nukkit.Player;
@@ -13,17 +13,6 @@ import cn.nukkit.inventory.Inventory;
 import cn.nukkit.item.Item;
 
 public class InventoryShop extends BWShop {
-
-	@Override
-	public void loadCategories() {
-		InventoryShopCategory blocks = new InventoryShopCategory(this, InventoryShopCategory.BLOCK);
-		blocks.setItem(Item.get(Item.SANDSTONE));
-		blocks.setTranslations(new String[] {"&l&eBLOCKS", "&l&eБЛОКИ"});
-		blocks.addShopItem(new ShopItem(Item.get(Item.SANDSTONE, 0, 2), new ShopPrice(PriceItem.BRONZ, 1, 3)));
-		blocks.addShopItem(new ShopItem(Item.get(Item.SANDSTONE, 0, 16), new ShopPrice(PriceItem.BRONZ, 8, 24)));
-		categories[ShopCategory.BLOCK] = blocks;
-		
-	}
 	
 	public void onOpen(Player player) {
 		InventoryMenu menu = new InventoryMenu();
@@ -31,24 +20,29 @@ public class InventoryShop extends BWShop {
 		menu.setOnlyRead(true);
 		menu.setMainCategory(new InventoryCategory() {{
 			for(int it = 0; it <= 8; it++) {
-				InventoryShopCategory category = (InventoryShopCategory) categories[it];
-				addElement(it, category.getItemData(player), new ItemClick() {
+				ShopCategory category = categories[it];
+				addElement(it, ItemData.fromItem(category.getInventoryIcon(player)), new ItemClick() {
 					@Override
 					public void onClick(Player player, Item item) {
-						category.openCategory(player);
+						openInventoryCategory(player, category);
 					}
 				});
 			}
 		}});
 		for(int i = 0; i <= 8; i++) {
-			InventoryShopCategory ctg = (InventoryShopCategory) categories[i];
+			ShopCategory ctg = categories[i];
 			menu.addCategory(String.valueOf(i), convert(player, menu, ctg));
 		}
 		menu.show(player);
 		
 	}
 	
-	private InventoryCategory convert(Player player, InventoryMenu menu, InventoryShopCategory ctg) {
+	private void openInventoryCategory(Player player, ShopCategory ctg) {
+		InventoryMenu menu = InventoryMenuHandler.getMenuByPlayer(player.getUniqueId());
+		menu.openCategory(String.valueOf(ctg.getCategoryId()), player);
+	}
+	
+	private InventoryCategory convert(Player player, InventoryMenu menu, ShopCategory ctg) {
 		InventoryCategory category = new InventoryCategory();
 		switch(BedWars.bwType) {
 		case CLASSIC:

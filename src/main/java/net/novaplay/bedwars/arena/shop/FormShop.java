@@ -1,13 +1,9 @@
-package net.novaplay.bedwars.arena.shop.form;
+package net.novaplay.bedwars.arena.shop;
 
 import cn.nukkit.Player;
 import cn.nukkit.inventory.Inventory;
 import cn.nukkit.item.Item;
 import net.novaplay.bedwars.BedWars;
-import net.novaplay.bedwars.arena.shop.BWShop;
-import net.novaplay.bedwars.arena.shop.ShopCategory;
-import net.novaplay.bedwars.arena.shop.ShopItem;
-import net.novaplay.bedwars.arena.shop.ShopPrice;
 import net.novaplay.bedwars.arena.shop.ShopPrice.PriceItem;
 import net.novaplay.core.lang.Lang;
 import ru.ragnok123.menuAPI.form.impl.SimpleFormMenu;
@@ -16,21 +12,12 @@ import ru.ragnok123.menuAPI.form.impl.response.ButtonResponse;
 
 public class FormShop extends BWShop {
 
-	@Override
-	public void loadCategories() {
-		FormShopCategory blocks = new FormShopCategory(this, FormShopCategory.BLOCK);
-		blocks.setTranslations(new String[] {"&l&eBLOCKS", "&l&eБЛОКИ"});
-		blocks.addShopItem(new ShopItem(Item.get(Item.SANDSTONE, 0, 2), new ShopPrice(PriceItem.BRONZ, 1, 3)));
-		blocks.addShopItem(new ShopItem(Item.get(Item.SANDSTONE, 0, 16), new ShopPrice(PriceItem.BRONZ, 8, 24)));
-		categories[ShopCategory.BLOCK] = blocks;
-		
-	}
 	
 	public void onOpen(Player player) {
 		SimpleFormMenu menu = new SimpleFormMenu(Lang.send(player, new String[] {"&l&eSHOP", "&l&eМАГАЗИН"}), "");
 		for(int i = 0; i <=8; i++) {
-			FormShopCategory category = (FormShopCategory)categories[i];
-			menu.addButton(category.getMessage(player), new ButtonResponse() {
+			ShopCategory category = categories[i];
+			menu.addButton(Lang.send(player, category.getTranslations()), new ButtonResponse() {
 				@Override
 				public void onResponse(Player player, Button button) {
 					convert(player, category).show(player);
@@ -41,8 +28,8 @@ public class FormShop extends BWShop {
 		menu.show(player);
 	}
 	
-	private SimpleFormMenu convert(Player player, FormShopCategory ctg) {
-		SimpleFormMenu menu = new SimpleFormMenu(ctg.getMessage(player), "");
+	private SimpleFormMenu convert(Player player, ShopCategory ctg) {
+		SimpleFormMenu menu = new SimpleFormMenu(Lang.send(player, ctg.getTranslations()), "");
 		switch(BedWars.bwType) {
 		case CLASSIC:
 		case QUICK:
