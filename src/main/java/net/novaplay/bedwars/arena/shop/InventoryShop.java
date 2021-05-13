@@ -14,10 +14,20 @@ import cn.nukkit.item.Item;
 
 public class InventoryShop extends BWShop {
 	
+	/*
+	*	xxxxxxxxx
+	*	         
+	*	xxxxxxxxx
+	*	xxxxxxxxx
+	*	xxxxxxxxx
+	*	    x
+	*/
+	
 	public void onOpen(Player player) {
 		InventoryMenu menu = new InventoryMenu();
 		menu.setName(Lang.send(player, new String[] {"&l&eSHOP", "&l&eМАГАЗИН"}));
 		menu.setOnlyRead(true);
+		menu.setDoubleChest();
 		menu.setMainCategory(new InventoryCategory() {{
 			for(int it = 0; it <= 8; it++) {
 				ShopCategory category = categories[it];
@@ -47,7 +57,7 @@ public class InventoryShop extends BWShop {
 		switch(BedWars.bwType) {
 		case CLASSIC:
 		case QUICK:
-			int i = 0;
+			int i = 18;
 			for(ShopItem items : ctg.items) {
 				Item item = items.getItem();
 				ShopPrice price = items.getPrice();
@@ -76,7 +86,7 @@ public class InventoryShop extends BWShop {
 			});
 			return category;
 		case MATERIAL:
-			int i2 = 0;
+			int i2 = 18;
 			for(ShopItem items : ctg.items) {
 				Item item = items.getItem();
 				ShopPrice price = items.getPrice();

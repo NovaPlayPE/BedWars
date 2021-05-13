@@ -80,14 +80,13 @@ public class Arena extends ITeamArena<BWTeam>{
 	});
 	
 	
-	public void reload() {
+	public void destroyCompletely() {
 		traps = new ArrayList<Trap>();
 		aliveTeams = new ArrayList<BWTeam>();
 		level.unload();
 		BedWars.getInstance().worldMgr.deleteWorld(map,id);
 		map = "Voting";
 		level = null;
-		this.votingManager.run();
 	}
 	
 	public int getMinPlayers() {
