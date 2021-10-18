@@ -56,6 +56,7 @@ import net.novaplay.core.bossbar.BossBar;
 import net.novaplay.core.entity.BasicNPC;
 import net.novaplay.core.lang.Lang;
 import net.novaplay.core.player.NPlayer;
+import net.novaplay.core.social.PartyManager;
 import net.novaplay.core.utils.ActivableItem;
 import ru.ragnok123.gtscoreboard.GTScoreboard;
 import ru.ragnok123.gtscoreboard.scoreboard.Criteria;
@@ -357,8 +358,8 @@ public class BedWars extends Minigame{
 					d.kitMgr.showBuyMainMenu(d);
 				} else if(npc.getNpcId().contains("bwtype")) {
 					String type = npc.getNpcId().split("_")[1];
-					if(NovaCore.getInstance().getPartyManager().isInParty(p)) {
-						Party party = NovaCore.getInstance().getPartyManager().getPartyByPlayer(p);
+					if(PartyManager.isInParty(p)) {
+						Party party = PartyManager.getPartyByPlayer(p);
 						if(!party.isOwner(p.getName())) {
 							p.sendMessage(BedWars.get().getPrefix("c") + Lang.send(p, new String[] {
 									"Sorry, but only party leader can decide to join the game",

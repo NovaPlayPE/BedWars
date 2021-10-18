@@ -22,6 +22,7 @@ import net.novaplay.common.social.Party;
 import net.novaplay.core.NovaCore;
 import net.novaplay.core.bossbar.BossBar;
 import net.novaplay.core.lang.Lang;
+import net.novaplay.core.social.PartyManager;
 import net.novaplay.core.utils.ActivableItem;
 import ru.ragnok123.gtscoreboard.GTScoreboard;
 import ru.ragnok123.gtscoreboard.scoreboard.Criteria;
@@ -345,8 +346,8 @@ public class Arena extends ITeamArena<BWTeam>{
 		GTScoreboard.removeScoreboard(player);
 		leaveArena(player);
 		if(cause.equals("lobby")) {
-			if(NovaCore.getInstance().getPartyManager().isInParty(player)) {
-				Party party = NovaCore.getInstance().getPartyManager().getPartyByPlayer(player);
+			if(PartyManager.isInParty(player)) {
+				Party party = PartyManager.getPartyByPlayer(player);
 				if(party.isOwner(player.getName())) {
 					for(String members : party.getEveryone()) {
 						Player pla = Server.getInstance().getPlayer(members);
