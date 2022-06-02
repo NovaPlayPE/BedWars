@@ -54,6 +54,7 @@ import net.novaplay.core.NovaCore;
 import net.novaplay.core.Settings;
 import net.novaplay.core.bossbar.BossBar;
 import net.novaplay.core.entity.BasicNPC;
+import net.novaplay.core.event.NPCClickEvent;
 import net.novaplay.core.lang.Lang;
 import net.novaplay.core.player.NPlayer;
 import net.novaplay.core.social.PartyManager;
@@ -345,6 +346,17 @@ public class BedWars extends Minigame{
 		return (BedWarsManager)arenaManager;
 	}
 	
+	@EventHandler
+	public void handleNPC(NPCClickEvent ev) {
+		Player p = ev.getPlayer();
+		BWPlayer d = (BWPlayer) getPlayer(p.getName());
+		net.novaplay.core.entity.NPC npc = ev.getNPC();
+		if(npc.getNpcId().equals("kit")) {
+			d.kitMgr.showBuyMainMenu(d);
+		} else if(npc.getNpcId().contains("bw_type")) {
+			String type = npc.getNpcId().split("_")[1];
+		}
+	}
 	
 	@EventHandler
 	public void joinToArena(EntityDamageEvent event) {

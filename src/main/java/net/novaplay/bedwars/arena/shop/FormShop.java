@@ -54,6 +54,12 @@ public class FormShop extends BWShop {
 					}
 				});
 			}
+			menu.addButton(Lang.send(player, new String[] {"&cBack", "&cНазад"}), new ButtonResponse() {
+				@Override
+				public void onResponse(Player player, Button button) {
+					onOpen(player);
+				}
+			});
 			return menu;
 		case MATERIAL:
 			for(ShopItem items : ctg.items) {
@@ -77,6 +83,12 @@ public class FormShop extends BWShop {
 					}
 				});
 			}
+			menu.addButton(Lang.send(player, new String[] {"&cBack", "&cНазад"}), new ButtonResponse() {
+				@Override
+				public void onResponse(Player player, Button button) {
+					onOpen(player);
+				}
+			});
 			return menu;
 		}
 		return null;

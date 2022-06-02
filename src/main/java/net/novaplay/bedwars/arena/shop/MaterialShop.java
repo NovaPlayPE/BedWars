@@ -6,7 +6,7 @@ import cn.nukkit.item.Item;
 import cn.nukkit.item.ItemPotion;
 import cn.nukkit.item.enchantment.Enchantment;
 import net.novaplay.bedwars.BedWars;
-import net.novaplay.bedwars.arena.material.MaterialArena;
+import net.novaplay.bedwars.arena.Arena;
 import net.novaplay.core.lang.Lang;
 import ru.ragnok123.menuAPI.form.impl.SimpleFormMenu;
 import ru.ragnok123.menuAPI.form.impl.elements.Button;
@@ -14,9 +14,9 @@ import ru.ragnok123.menuAPI.form.impl.response.ButtonResponse;
 
 public class MaterialShop implements Shop {
 	
-	public MaterialArena arena;
+	public Arena arena;
 	
-	public MaterialShop(MaterialArena arena) {
+	public MaterialShop(Arena arena) {
 		this.arena = arena;
 	}
 	
