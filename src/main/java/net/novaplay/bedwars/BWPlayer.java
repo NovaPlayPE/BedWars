@@ -26,6 +26,10 @@ public class BWPlayer extends GamePlayer{
 	public static String CHALLENGER = "challenger";
 	public static String MASTER = "master";
 	public static String CHAMPION = "champion";
+	
+	public static String SHOP_CLASSIC = "classic";
+	public static String SHOP_FORM = "form";
+	
 	//public static String 
 	
 	public KitManager kitMgr = null;
@@ -44,6 +48,7 @@ public class BWPlayer extends GamePlayer{
 	public int xp = 0;
 	public int gamesPlayed=0;
 	public int bedsBroken=0;
+	public String shopSystem = "classic";
 
 	
 	public BWPlayer(Player player) {
@@ -366,6 +371,7 @@ public class BWPlayer extends GamePlayer{
 				bedsBroken = (int) map.get("beds");
 				xp = (int) map.get("exp");
 				kitMgr.loadData();
+				shopSystem = (String) map.get("shop");
 			} else {
 				createData();
 			}
@@ -388,7 +394,8 @@ public class BWPlayer extends GamePlayer{
 			new Pair("maxKills", recordKillsPerRound),
 			new Pair("games", gamesPlayed),
 			new Pair("beds", bedsBroken),
-			new Pair("exp", xp)
+			new Pair("exp", xp),
+			new Pair("shop", shopSystem)
 		});
 		kitMgr.save();
 	}

@@ -14,8 +14,8 @@ public abstract class BWShop {
 	
 	public void loadCategories() {
 		ShopCategory blocks = new ShopCategory(this, ShopCategory.BLOCK);
-		blocks.addShopItem(new ShopItem(Item.get(Item.SANDSTONE, 0, 2), new ShopPrice(PriceItem.BRONZ, 1, 3)));
-		blocks.addShopItem(new ShopItem(Item.get(Item.SANDSTONE, 0, 16), new ShopPrice(PriceItem.BRONZ, 8, 24)));
+		blocks.addShopItem(new ShopItem(Item.get(Item.SANDSTONE, 0, 2), new ShopPrice(PriceItem.BRONZ, 1, 3)).addNBT("playerBuild", true));
+		blocks.addShopItem(new ShopItem(Item.get(Item.SANDSTONE, 0, 16), new ShopPrice(PriceItem.BRONZ, 8, 24)).addNBT("playerBuild", true));
 		categories[ShopCategory.BLOCK]  = blocks;
 	}
 	

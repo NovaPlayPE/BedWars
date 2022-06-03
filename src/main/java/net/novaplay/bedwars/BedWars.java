@@ -275,7 +275,7 @@ public class BedWars extends Minigame{
  		return (int) (Math.random()*(max-min))+min;
  	}	
 	
-	public void handleSpawn(Player p, boolean join) {
+	public void handleSpawn(Player p, SpawnReason join) {
 		BWPlayer d = getPlayer(p.getName());
 		p.setGamemode(2);
 		p.setHealth(20);
@@ -290,7 +290,7 @@ public class BedWars extends Minigame{
 		
 		sendLobbyScoreboard(p);
 		giveItems(p);
-		if(join) {
+		if(join == SpawnReason.JOIN) {
 			String[] args = {"§eKill, win and have fun ;P", "§aBeds are better than treasures","Be pro, or you will hear your death", "§dCrates incoming"};
 			String message = args[new Random().nextInt(args.length)];
 			LevelEventPacket pk = new LevelEventPacket();

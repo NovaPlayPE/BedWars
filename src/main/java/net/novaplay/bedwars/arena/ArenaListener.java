@@ -228,7 +228,7 @@ public class ArenaListener  implements Listener {
 		BWPlayer d = BedWars.getPlayer(p.getName());
 		try {
 			Arena a = d.getArena();
-			if(a.PHASE < a.GAME) {
+			if(a.PHASE < Arena.GAME) {
 				event.setCancelled();
 			}
 		}catch(NullPointerException e) {
@@ -242,7 +242,7 @@ public class ArenaListener  implements Listener {
 		BWPlayer d = BedWars.getPlayer(p.getName());
 		try {
 			Arena a = d.getArena();
-			if(a.PHASE >= a.GAME && a.game(p)) {
+			if(a.PHASE >= Arena.GAME && a.game(p)) {
 				if(p.getY()< 5) {
 					if(d.getGameData().damager == null){
 						kill(p,a,"void");		
@@ -359,7 +359,6 @@ public class ArenaListener  implements Listener {
 	
 	@EventHandler
 	public void handleExplosion(EntityExplodeEvent e) {
-		
 	}
 	
 	@EventHandler
