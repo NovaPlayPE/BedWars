@@ -20,15 +20,19 @@ import cn.nukkit.utils.ConfigSection;
 public class ArenaLoader {
 	
 	public static ArenaData loadArenaData(String world) {
-		Config config = new Config(BedWars.getInstance().getDataFolder() + "/arenas/"+Settings.SERVER_TYPE.getType()+"/" + world +".yml", Config.YAML);
+		Config config = new Config(BedWars.getInstance().getDataFolder() + "/arenas/" + world +".yml", Config.YAML);
 		
 		String author = config.getString("author");
 		String mapType = config.getString("type");
+		String regime = config.getString("regime");
+		String islandsType = config.getString("islands");
 		int maxPlayers = config.getInt("maxPlayers");
 		
 		ArenaData data = new ArenaData(world, maxPlayers);
 		data.setAuthor(author);
 		data.setMapType(mapType);
+		data.setRegime(regime);
+		data.setIslandsType(islandsType);
 		
 		ConfigSection teams = config.getSection("teams");
 		for(Entry<String, Object> map : teams.getAll().entrySet()) {

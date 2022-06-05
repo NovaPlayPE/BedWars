@@ -1,5 +1,7 @@
 author: Ragnok123
-type: 2x8
+type: octets
+regime: normal
+islands: 2
 maxPlayers: 16
 teams:
   red:

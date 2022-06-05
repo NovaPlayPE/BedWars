@@ -97,7 +97,8 @@ public class Arena extends ITeamArena<BWTeam>{
 	
 	public int getMaxPlayers() {
 		int i = 0;
-		switch(getModeId()) {
+		switch( ((BWParams)getParameters()).getPlayerMode().getStringMode() ) {
+		case "octets": i = 16; break;
 		case "squads": i = 16; break;
 		case "trios": i = 12; break;
 		case "doubles": i = 16; break;
@@ -107,8 +108,8 @@ public class Arena extends ITeamArena<BWTeam>{
 	}
 	
 
-	public Arena(ArenaManager bw, String modeId, Integer id, ArrayList<String> maps) {
-		super(bw, modeId, id);
+	public Arena(ArenaManager bw, BWParams params, Integer id, ArrayList<String> maps) {
+		super(bw, params, id);
 		this.bossBar = new BossBar();
 		this.votingManager = new VotingManager(this);
 		
@@ -156,12 +157,12 @@ public class Arena extends ITeamArena<BWTeam>{
 	public void waitScoreboard(Player player) {
 		GTScoreboard.removeScoreboard(player);
 		Scoreboard board = new Scoreboard();
-		ScoreboardObjective obj = board.registerNewObjective("bw_"+getModeId()+"_"+getId(), Criteria.DUMMY);
+		ScoreboardObjective obj = board.registerNewObjective("bw_"+getId(), Criteria.DUMMY);
 		obj.setDisplaySlot(DisplaySlot.SIDEBAR);
 		obj.setDisplayName(BedWars.boardDisplay);
 		obj.registerScore("8", Lang.send(player, new String[] {"&fPlayers: &a0/%0", "&fИгроков: &a0/%0"}, new String[] {String.valueOf(getMaxPlayers())}),8);
 		obj.registerScore("7", "    ", 7);
-		obj.registerScore("6", Lang.send(player, new String[] {"&fMode: &a%0", "&fMode: &a%0"}, new String[] {getModeId()}),6);
+		obj.registerScore("6", Lang.send(player, new String[] {"&fMode: &a%0", "&fРежим: &a%0"}, new String[] {getParameters().paramsToString()}),6);
 		obj.registerScore("5", "   ", 5);
 		obj.registerScore("4", Lang.send(player, new String[] {"&fStarting in &a60s", "&fНачало через &a60с"}), 4);
 		obj.registerScore("3", "  ", 3);
@@ -193,7 +194,7 @@ public class Arena extends ITeamArena<BWTeam>{
 	public void gameScoreboard(Player player) {
 		GTScoreboard.removeScoreboard(player);
 		Scoreboard board = new Scoreboard();
-		ScoreboardObjective obj = board.registerNewObjective("bw_"+getModeId()+"_"+getId(), Criteria.DUMMY);
+		ScoreboardObjective obj = board.registerNewObjective("bw_"+getId(), Criteria.DUMMY);
 		obj.setDisplaySlot(DisplaySlot.SIDEBAR);
 		obj.setDisplayName(BedWars.boardDisplay);
 		int teamScoreBegin = 5;
@@ -207,9 +208,9 @@ public class Arena extends ITeamArena<BWTeam>{
 			teamScoreBegin++;
 		}
 		obj.registerScore("4", "  ", 4);
-		if(BedWars.bwType == BWType.QUICK) {
+		if(((BWParams)getParameters()).getBwType() == BWType.QUICK) {
 			obj.registerScore("3", Lang.send(player, new String[] {"&fBed time: %0", "&fВремя кровати: %0"}, new String[] {this.getTeam(player).getTimeScore()}), 3);
-		} else if(BedWars.bwType == BWType.MATERIAL){
+		} else if(((BWParams)getParameters()).getBwType() == BWType.MATERIAL){
 			obj.registerScore("3", Lang.send(player, new String[] {"&fMaterials: &a0", "&fМатериалов: &a0"}), 3);
 		}
 		obj.registerScore("2", Lang.send(player, new String[] {"&fKit: &eNONE", "&fКласс: &eОТСУТСТВУЕТ"}), 2);
@@ -226,9 +227,9 @@ public class Arena extends ITeamArena<BWTeam>{
 				status = team.getScoreStatus();
 				obj.setScoreText("teams_"+team.getName(), status);
 			});
-			if(BedWars.bwType == BWType.QUICK) {
+			if(((BWParams)getParameters()).getBwType() == BWType.QUICK) {
 				obj.setScoreText("3", Lang.send(player, new String[] {"&fBed time: %0", "&fВремя кровати: %0"}, new String[] {this.getTeam(player).getTimeScore()}));
-			} else if(BedWars.bwType == BWType.MATERIAL){
+			} else if(((BWParams)getParameters()).getBwType() == BWType.MATERIAL){
 				obj.setScoreText("3", Lang.send(player, new String[] {"&fMaterials: &a0", "&fМатериалов: &a0"}));
 			}
 			obj.setScoreText("2", Lang.send(player, new String[] {"&eKit: &a", "&eКласс: &a"}) + kitName);

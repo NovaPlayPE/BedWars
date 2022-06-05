@@ -125,7 +125,7 @@ public class ResourceSpawner {
 			}
 			}
 		}, 600);
-		if(BedWars.bwType == BWType.QUICK) {
+		if(((BWParams)arena.getParameters()).getBwType() == BWType.QUICK) {
 			Server.getInstance().getScheduler().scheduleRepeatingTask(new Runnable() {
 				public void run() {
 					if (arena.PHASE >= 2 && arena.PHASE <= 4) {

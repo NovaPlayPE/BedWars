@@ -2,6 +2,7 @@ package net.novaplay.bedwars.arena.shop;
 
 import cn.nukkit.Player;
 import cn.nukkit.item.Item;
+import net.novaplay.bedwars.arena.Arena;
 import net.novaplay.bedwars.arena.shop.ShopPrice.PriceItem;
 
 public abstract class BWShop {
@@ -19,6 +20,6 @@ public abstract class BWShop {
 		categories[ShopCategory.BLOCK]  = blocks;
 	}
 	
-	public abstract void onOpen(Player player);
+	public abstract void onOpen(Player player, Arena a);
 	
 }

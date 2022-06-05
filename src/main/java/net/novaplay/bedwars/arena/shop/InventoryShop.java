@@ -1,6 +1,8 @@
 package net.novaplay.bedwars.arena.shop;
 
 import net.novaplay.bedwars.BedWars;
+import net.novaplay.bedwars.arena.Arena;
+import net.novaplay.bedwars.arena.BWParams;
 import net.novaplay.bedwars.arena.shop.ShopPrice.PriceItem;
 import net.novaplay.core.lang.Lang;
 import ru.ragnok123.menuAPI.inventory.InventoryCategory;
@@ -23,7 +25,7 @@ public class InventoryShop extends BWShop {
 	*	    x
 	*/
 	
-	public void onOpen(Player player) {
+	public void onOpen(Player player, Arena a) {
 		InventoryMenu menu = new InventoryMenu();
 		menu.setName(Lang.send(player, new String[] {"&l&eSHOP", "&l&eМАГАЗИН"}));
 		menu.setOnlyRead(true);
@@ -41,7 +43,7 @@ public class InventoryShop extends BWShop {
 		}});
 		for(int i = 0; i <= 8; i++) {
 			ShopCategory ctg = categories[i];
-			menu.addCategory(String.valueOf(i), convert(player, menu, ctg));
+			menu.addCategory(String.valueOf(i), convert(player, menu, ctg, a));
 		}
 		menu.show(player);
 		
@@ -52,9 +54,9 @@ public class InventoryShop extends BWShop {
 		menu.openCategory(String.valueOf(ctg.getCategoryId()), player);
 	}
 	
-	private InventoryCategory convert(Player player, InventoryMenu menu, ShopCategory ctg) {
+	private InventoryCategory convert(Player player, InventoryMenu menu, ShopCategory ctg, Arena a) {
 		InventoryCategory category = new InventoryCategory();
-		switch(BedWars.bwType) {
+		switch(((BWParams)a.getParameters()).getBwType()) {
 		case CLASSIC:
 		case QUICK:
 			int i = 18;

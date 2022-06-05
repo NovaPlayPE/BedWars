@@ -14,10 +14,12 @@ import cn.nukkit.utils.Config;
 import net.novaplay.api.minigames.IArenaData;
 import net.novaplay.api.minigames.Minigame;
 import net.novaplay.api.minigames.arena.ArenaManager;
+import net.novaplay.api.minigames.arena.ArenaParameters;
 import net.novaplay.api.minigames.arena.IArena;
 import net.novaplay.bedwars.BedWars;
 import net.novaplay.bedwars.arena.Arena;
 import net.novaplay.bedwars.arena.ArenaListener;
+import net.novaplay.bedwars.arena.BWParams;
 import net.novaplay.bedwars.maps.ArenaData;
 import net.novaplay.bedwars.maps.ArenaLoader;
 import net.novaplay.bedwars.maps.MapType;
@@ -50,21 +52,27 @@ public class BedWarsManager extends ArenaManager{
 		Server.getInstance().getPluginManager().registerEvents(new ArenaListener(),BedWars.getInstance());
 	}
 	
-	public Arena generateNewArena(String mode) {
-		Arena arena = new Arena(this, mode, arenasPlayed, getRandomMaps(mode));
+	public Arena generateNewArena(ArenaParameters mode) {
+		Arena arena = new Arena(this, (BWParams)mode, arenasPlayed, getRandomMaps(mode));
 		arenasPlayed++;
 		getArenas().add(arena);
 		return arena;
 	}
 	
-	public ArrayList<String> getRandomMaps(String type) {
+	public ArrayList<String> getRandomMaps(ArenaParameters type) {
 		HashMap<String, IArenaData> mapy = new HashMap<String, IArenaData>(maps);
 		ArrayList<String> mapicky = new ArrayList<String>();
 		for(String map : mapy.keySet()) {
 			ArenaData data = (ArenaData)maps.get(map);
-			if(data.getMapType().equals(type)) {
+			if(data.getRegime().equals(MapType.bwTypeToRegime( ((BWParams)type).getBwType() ))
+					&& data.getMapType().equals( ((BWParams)type).getPlayerMode().getStringMode() )
+					) {
 				mapicky.add(map);
 			}
+			/*
+			if(data.getMapType().equals(type)) {
+				mapicky.add(map);
+			}*/
 		}
 		Collections.shuffle(mapicky);
 		

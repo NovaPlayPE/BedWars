@@ -259,7 +259,7 @@ public class Timer extends ArenaTimer<Arena>{
 
 	@Override
 	public void tickGame(int second) {
-		if(BedWars.bwType == BWType.QUICK) {
+		if(((BWParams)this.arena.getParameters()).getBwType() == BWType.QUICK) {
 			this.arena.getTeams().forEach(teams -> {
 				if(teams.getTeamBed().time > 0) {
 					teams.getTeamBed().time--;

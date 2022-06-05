@@ -83,8 +83,6 @@ import java.util.*;
 
 public class BedWars extends Minigame{
 	
-	public static BWType bwType = BWType.UNDEFINED;
-	
 	public static BedWars instance;
 	public String prefix = "§f[§cBed§fWars§f]";
 	public static String boardDisplay = "§l§cBED§fWARS";
@@ -101,7 +99,6 @@ public class BedWars extends Minigame{
 		new File(getServer().getDataPath() + "arenas/").mkdirs();
 		getServer().getPluginManager().registerEvents(this,this);
 
-		checkBedWarsType();
 		arenaManager = new BedWarsManager(this);
 		
 		mainBossbar = new BossBar();
@@ -135,17 +132,6 @@ public class BedWars extends Minigame{
 			maps.add("test2");
 			mainCfg.set("arenas", maps);
 			mainCfg.save();
-		}
-	}
-	
-	public void checkBedWarsType() {
-		ServerType typ = Settings.SERVER_TYPE;
-		if(typ == ServerType.BEDWARS_CLASSIC) {
-			bwType = BWType.CLASSIC;
-		} else if(typ == ServerType.BEDWARS_MATERIAL) {
-			bwType = BWType.MATERIAL;
-		} else if(typ == ServerType.BEDWARS_QUICK) {
-			bwType = BWType.QUICK;
 		}
 	}
 	
@@ -354,10 +340,27 @@ public class BedWars extends Minigame{
 		if(npc.getNpcId().equals("kit")) {
 			d.kitMgr.showBuyMainMenu(d);
 		} else if(npc.getNpcId().contains("bw_type")) {
-			String type = npc.getNpcId().split("_")[1];
+			String type = npc.getNpcId();
+			if(PartyManager.isInParty(p)) {
+				Party party = PartyManager.getPartyByPlayer(p);
+				if(!party.isOwner(p.getName())) {
+					p.sendMessage(BedWars.get().getPrefix("c") + Lang.send(p, new String[] {
+							"Sorry, but only party leader can decide to join the game",
+							"Увы, но только владелец парти может присоединить к игре"
+					}));
+				} else {
+					BWType typ = BWType.searchType(type);
+					SimpleFormMenu switcher = new SimpleFormMenu(typ.getFormTitle(), Lang.send(
+							p,
+							typ.getTranslations(),
+							new String[] {}));
+					
+					switcher.show(p);
+				}
+			}
 		}
 	}
-	
+	/*
 	@EventHandler
 	public void joinToArena(EntityDamageEvent event) {
 		if(event instanceof EntityDamageByEntityEvent) {
@@ -410,9 +413,9 @@ public class BedWars extends Minigame{
 					}
 				}
 				simple.show(p);
-			}*/
+			}
 		}
-	}
+	}*/
 	
 	public MapType getTypeByString(String str) {
 		if(str.equals("solo")) {

@@ -76,7 +76,7 @@ public class ArenaListener  implements Listener {
 				if(pl.getGameData().hasKit()) {
 					pl.getGameData().getKit().useItem(event);
 				}
-				if(BedWars.bwType == BWType.QUICK) {
+				if(((BWParams)a.getParameters()).getBwType() == BWType.QUICK) {
 					a.getTeams().forEach(team -> {
 						if((block.equals(team.getTeamBed().getPos1()) || block.equals(team.getTeamBed().getPos2())) && player.getInventory().getItemInHand().getId() == Item.CLOCK) {
 							if(team == a.getTeam(player)) {
@@ -387,20 +387,25 @@ public class ArenaListener  implements Listener {
 		if(e.getInventory().getHolder() instanceof Player) {
 			Player p = (Player)e.getInventory().getHolder();
 			BWPlayer d = BedWars.getPlayer(p.getName());
-			if(BedWars.bwType == BWType.MATERIAL) {
-				if(item.getId() == Item.BRICK) {
-					e.setCancelled();
-					itemEntity.close();
-					d.getGameData().resources +=3;
-				} else if(item.getId() == Item.IRON_INGOT) {
-					d.getGameData().resources += 10;
-					itemEntity.close();
-					e.setCancelled();
-				} else if(item.getId() == Item.GOLD_INGOT) {
-					d.getGameData().resources += 20;
-					itemEntity.close();
-					e.setCancelled();
+			try {
+				Arena a = d.getArena();
+				if(((BWParams)a.getParameters()).getBwType() == BWType.MATERIAL) {
+					if(item.getId() == Item.BRICK) {
+						e.setCancelled();
+						itemEntity.close();
+						d.getGameData().resources +=3;
+					} else if(item.getId() == Item.IRON_INGOT) {
+						d.getGameData().resources += 10;
+						itemEntity.close();
+						e.setCancelled();
+					} else if(item.getId() == Item.GOLD_INGOT) {
+						d.getGameData().resources += 20;
+						itemEntity.close();
+						e.setCancelled();
+					}
 				}
+			} catch(NullPointerException ex) {
+				
 			}
 		}
 	}
@@ -442,7 +447,8 @@ public class ArenaListener  implements Listener {
 	    		try {
 	    			Arena a = p.getArena();
 	    			if(a.PHASE >= Arena.GAME && a.game(damager)) {
-	    				a.getShopManager().openShop(damager);
+	    				p.getGameData().getShop().onOpen(damager, a);
+	    				//a.getShopManager().openShop(damager);
 	    			}
 	    		} catch(NullPointerException exception) {
 	    			

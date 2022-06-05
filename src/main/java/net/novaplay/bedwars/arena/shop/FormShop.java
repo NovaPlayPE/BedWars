@@ -4,6 +4,8 @@ import cn.nukkit.Player;
 import cn.nukkit.inventory.Inventory;
 import cn.nukkit.item.Item;
 import net.novaplay.bedwars.BedWars;
+import net.novaplay.bedwars.arena.Arena;
+import net.novaplay.bedwars.arena.BWParams;
 import net.novaplay.bedwars.arena.shop.ShopPrice.PriceItem;
 import net.novaplay.core.lang.Lang;
 import ru.ragnok123.menuAPI.form.impl.SimpleFormMenu;
@@ -13,14 +15,14 @@ import ru.ragnok123.menuAPI.form.impl.response.ButtonResponse;
 public class FormShop extends BWShop {
 
 	
-	public void onOpen(Player player) {
+	public void onOpen(Player player, Arena a) {
 		SimpleFormMenu menu = new SimpleFormMenu(Lang.send(player, new String[] {"&l&eSHOP", "&l&eМАГАЗИН"}), "");
 		for(int i = 0; i <=8; i++) {
 			ShopCategory category = categories[i];
 			menu.addButton(Lang.send(player, category.getTranslations()), new ButtonResponse() {
 				@Override
 				public void onResponse(Player player, Button button) {
-					convert(player, category).show(player);
+					convert(player, category, a).show(player);
 				}
 				
 			});
@@ -28,9 +30,9 @@ public class FormShop extends BWShop {
 		menu.show(player);
 	}
 	
-	private SimpleFormMenu convert(Player player, ShopCategory ctg) {
+	private SimpleFormMenu convert(Player player, ShopCategory ctg, Arena a) {
 		SimpleFormMenu menu = new SimpleFormMenu(Lang.send(player, ctg.getTranslations()), "");
-		switch(BedWars.bwType) {
+		switch(((BWParams)a.getParameters()).getBwType()) {
 		case CLASSIC:
 		case QUICK:
 			for(ShopItem items : ctg.items) {
@@ -57,7 +59,7 @@ public class FormShop extends BWShop {
 			menu.addButton(Lang.send(player, new String[] {"&cBack", "&cНазад"}), new ButtonResponse() {
 				@Override
 				public void onResponse(Player player, Button button) {
-					onOpen(player);
+					onOpen(player, a);
 				}
 			});
 			return menu;
@@ -86,7 +88,7 @@ public class FormShop extends BWShop {
 			menu.addButton(Lang.send(player, new String[] {"&cBack", "&cНазад"}), new ButtonResponse() {
 				@Override
 				public void onResponse(Player player, Button button) {
-					onOpen(player);
+					onOpen(player, a);
 				}
 			});
 			return menu;

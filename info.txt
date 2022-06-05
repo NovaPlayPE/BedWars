@@ -1,0 +1,10 @@
+npc: classic, material and more
+
+team modes: solo(8/12 x 1), doubles(8/12 x 2), trio (4 x 3), sqquads (4 x 4), octet (2 x 8)
+
+click -> classic
+
+
+folders: normal, quick, hypixel??
+
+Every map has its own name...

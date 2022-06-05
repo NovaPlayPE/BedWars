@@ -357,6 +357,10 @@ public class BWPlayer extends GamePlayer{
 		return isShopping;
 	}
 	
+	public String getShopSystem() {
+		return shopSystem;
+	}
+	
 	public void loadData() {
 		kitMgr = new KitManager(this.player);
 		NovaCore.getDatabase().select("bw_stats", "nickname", player.getName().toLowerCase(), map -> {

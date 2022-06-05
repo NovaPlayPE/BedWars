@@ -13,10 +13,23 @@ import net.novaplay.bedwars.arena.object.*;
 
 public class ArenaData implements IArenaData{
 	
+	public static String ISLANDS_TYPE_8 = "8";
+	public static String ISLANDS_TYPE_4 = "4";
+	public static String ISLANDS_TYPE_2 = "2";
+	
+	public static String REGIME_NORMAL = "normal";
+	public static String REGIME_QUICK = "quick";
+	
 	public String id;
 	@Getter
 	@Setter
 	public String mapType;
+	@Getter
+	@Setter
+	public String regime;
+	@Getter
+	@Setter
+	public String islandsType;
 	private String author;
 	public ArrayList<BWTeam> teams = new ArrayList<BWTeam>();
 	public ArrayList<MaterialSpawner> spawners = new ArrayList<>();
