@@ -23,10 +23,10 @@ public class ArenaLoader {
 		Config config = new Config(BedWars.getInstance().getDataFolder() + "/arenas/" + world +".yml", Config.YAML);
 		
 		String author = config.getString("author");
-		String mapType = config.getString("type");
-		String regime = config.getString("regime");
-		String islandsType = config.getString("islands");
-		int maxPlayers = config.getInt("maxPlayers");
+		String mapType = config.getString("type"); // solo, doubles, trios, squads, octets
+		String regime = config.getString("regime"); //classic, material, quick
+		String islandsType = config.getString("islands"); //8, 4, 2
+		int maxPlayers = config.getInt("maxPlayers"); //16, 8 etc
 		
 		ArenaData data = new ArenaData(world, maxPlayers);
 		data.setAuthor(author);
