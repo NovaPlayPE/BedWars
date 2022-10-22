@@ -7,6 +7,7 @@ import cn.nukkit.Server;
 import cn.nukkit.block.Block;
 import cn.nukkit.block.BlockPressurePlateBase;
 import cn.nukkit.entity.Entity;
+import cn.nukkit.entity.data.EntityMetadata;
 import cn.nukkit.entity.item.EntityItem;
 import cn.nukkit.entity.passive.EntityVillager;
 import cn.nukkit.event.EventHandler;
@@ -279,9 +280,20 @@ public class ArenaListener  implements Listener {
 			if(a.PHASE < Arena.GAME) {
 				event.setCancelled();
 			} else {
+				/*
+				 * OLD
+				 * 
 				if(!a.allowedBlocks.contains(event.getBlock().getId())) {
 					event.setCancelled();
+				}*/
+				
+				/*
+				 * NEW
+				 */
+				if(!a.placedBlocks.contains(event.getBlock().asBlockVector3().asVector3())) {
+					event.setCancelled();
 				}
+				
 				a.getTeams().forEach(team -> {
 					if(event.getBlock().equals(team.getTeamBed().getPos1()) || event.getBlock().equals(team.getTeamBed().getPos2())) {
 						if(team.getName() != a.getTeam(player).getName()) {
@@ -323,6 +335,9 @@ public class ArenaListener  implements Listener {
 			if(a.PHASE < Arena.GAME && a.game(player)) {
 				event.setCancelled();
 			} else if(a.PHASE >=2 && a.PHASE <= 4 && a.game(player)) {
+				
+				a.placedBlocks.add(event.getBlock().asBlockVector3().asVector3());
+				
 				Item item = event.getItem();
 				if(item.getCustomName().equals("§eBlinding Trap")) {
 					Trap trap = new Trap(event.getBlock(),a.getTeam(player));
@@ -389,21 +404,7 @@ public class ArenaListener  implements Listener {
 			BWPlayer d = BedWars.getPlayer(p.getName());
 			try {
 				Arena a = d.getArena();
-				if(((BWParams)a.getParameters()).getBwType() == BWType.MATERIAL) {
-					if(item.getId() == Item.BRICK) {
-						e.setCancelled();
-						itemEntity.close();
-						d.getGameData().resources +=3;
-					} else if(item.getId() == Item.IRON_INGOT) {
-						d.getGameData().resources += 10;
-						itemEntity.close();
-						e.setCancelled();
-					} else if(item.getId() == Item.GOLD_INGOT) {
-						d.getGameData().resources += 20;
-						itemEntity.close();
-						e.setCancelled();
-					}
-				}
+
 			} catch(NullPointerException ex) {
 				
 			}

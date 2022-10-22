@@ -1,6 +1,7 @@
-package net.novaplay.bedwars.arena;
+package net.novaplay.bedwars.arena.shop.old;
 
 import net.novaplay.bedwars.*;
+import net.novaplay.bedwars.arena.Arena;
 import net.novaplay.core.*;
 import net.novaplay.core.lang.Lang;
 import net.novaplay.core.player.NPlayer;

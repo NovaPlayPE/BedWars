@@ -38,7 +38,7 @@ public enum MapType {
 	}
 	
 	public static String bwTypeToRegime(BWType type) {
-		if(type == BWType.CLASSIC || type == BWType.MATERIAL) {
+		if(type == BWType.CLASSIC) {
 			return "normal";
 		} else if (type == BWType.QUICK) {
 			return "quick";

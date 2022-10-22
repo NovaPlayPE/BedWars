@@ -22,7 +22,6 @@ public class BWParams extends ArenaParameters {
 		String type = "";
 		switch(bwType) {
 		case CLASSIC -> type = "classic";
-		case MATERIAL -> type = "material";
 		case QUICK -> type = "quick";
 		default -> type = "undefined";
 		}

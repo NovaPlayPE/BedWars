@@ -22,10 +22,6 @@ public class BWTeam extends net.novaplay.api.minigames.Team{
 	public ArrayList<MaterialSpawner> spawners = new ArrayList<>();
 
 	public boolean canRespawn = true;
-
-	
-	public int invPos = 0;
-	public int scoreboardPos = 0;
 	
 	
 	public BWTeam(TeamSettings settings, Vector3 pos, int maxPlayers) {

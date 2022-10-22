@@ -246,6 +246,9 @@ public class Timer extends ArenaTimer<Arena>{
 			arena.selectLevel();
 			for(Player p : arena.players.values()) {
 				p.getInventory().setItem(0, Item.get(Item.AIR));
+				if(p.hasPermission("novaplay.mvp")) {
+					//ActivableItem vote_item = new ActivableItem();
+				}
 				p.sendMessage(Lang.send(p, new String[] {
 						BedWars.get().getPrefix("a") + "Selected map &e"+arena.map,
 						BedWars.get().getPrefix("a") + "Выбрана карта &e"+arena.map

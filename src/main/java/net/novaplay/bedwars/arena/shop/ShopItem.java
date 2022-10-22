@@ -6,10 +6,16 @@ public class ShopItem {
 	
 	private Item item;
 	private ShopPrice price;
+	private Item[] give;
 	
 	public ShopItem(Item item, ShopPrice price) {
+		this(item, price, new Item[] {item});
+	}
+	
+	public ShopItem(Item item, ShopPrice price, Item[] give) {
 		this.item = item;
 		this.price = price;
+		this.give = give;
 	}
 	
 	public ShopItem addNBT(String key, Object value) {
@@ -34,6 +40,10 @@ public class ShopItem {
 	
 	public ShopPrice getPrice() {
 		return this.price;
+	}
+	
+	public Item[] getReveiceValues() {
+		return this.give;
 	}
 	
 }

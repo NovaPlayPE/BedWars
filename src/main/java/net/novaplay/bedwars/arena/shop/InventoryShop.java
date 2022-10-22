@@ -41,7 +41,7 @@ public class InventoryShop extends BWShop {
 				});
 			}
 		}});
-		for(int i = 0; i <= 8; i++) {
+		for(int i = 0; i <= 7; i++) {
 			ShopCategory ctg = categories[i];
 			menu.addCategory(String.valueOf(i), convert(player, menu, ctg, a));
 		}
@@ -71,7 +71,7 @@ public class InventoryShop extends BWShop {
 						Inventory inv = player.getInventory();
 						if(inv.contains(priceItem)) {
 							inv.removeItem(priceItem);
-							inv.addItem(item);
+							inv.addItem(items.getReveiceValues());
 							return;
 						}
 						player.sendMessage(BedWars.get().getPrefix("c") + Lang.send(player, new String[] {
@@ -80,34 +80,6 @@ public class InventoryShop extends BWShop {
 					}
 				});
 				i++;
-			}
-			category.addElement(20, new ItemData(Item.WOOL,14,1,Lang.send(player, new String[] {"&cBACK","&cНАЗАД"})), new ItemClick() {
-				public void onClick(Player player, Item it) {
-					menu.openMainCategory(player);
-				}
-			});
-			return category;
-		case MATERIAL:
-			int i2 = 18;
-			for(ShopItem items : ctg.items) {
-				Item item = items.getItem();
-				ShopPrice price = items.getPrice();
-				String stringPrice = Lang.send(player, new String[] {"Price: %0 materials", "Цена: &0 материалов"}, new String[] {String.valueOf(price.getMaterialPrice())});
-				category.addElement(i2, new ItemData(item.getId(), item.getDamage(), item.getCount(), stringPrice, item.getLore()), new ItemClick() {
-					@Override
-					public void onClick(Player player, Item item) {
-						Inventory inv = player.getInventory();
-						if(BedWars.getPlayer(player.getName()).getGameData().resources >= price.getMaterialPrice()) {
-							inv.addItem(item);
-							BedWars.getPlayer(player.getName()).getGameData().resources -= price.getMaterialPrice();
-							return;	
-						}
-						player.sendMessage(BedWars.get().getPrefix("c") + Lang.send(player, new String[] {
-								"You don't have enough materials", "У тебя недостаточно материалов"	
-						}));
-					}
-				});
-				i2++;
 			}
 			category.addElement(20, new ItemData(Item.WOOL,14,1,Lang.send(player, new String[] {"&cBACK","&cНАЗАД"})), new ItemClick() {
 				public void onClick(Player player, Item it) {

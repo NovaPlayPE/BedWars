@@ -41,56 +41,63 @@ public class ArenaLoader {
 			ConfigSection teamData = (ConfigSection) map.getValue();
 			
 			int maxTeamPlayers = teamData.getInt("maxPlayers");
-			int bronzGenerators = teamData.getInt("bronzGenerators");
-			int silverGenerators = teamData.getInt("silverGenerators");
-			int goldGenerators = teamData.getInt("goldGenerators");
-			int clockGenerators = teamData.getInt("clockGenerators");
-			int inventoryPos = teamData.getInt("invPos");
-			int scoreboardPos = teamData.getInt("scoreboardPos");
 			
 			Vector3 spawn = new Vector3(teamData.getInt("spawnX"), teamData.getInt("spawnY"), teamData.getInt("spawnZ"));
 			BWTeam team = new BWTeam(settings,spawn,maxTeamPlayers);
-			team.invPos = inventoryPos;
-			team.scoreboardPos = scoreboardPos;
 			
-			Bed bed = new Bed(new Vector3(teamData.getInt("bed.1.X"), teamData.getInt("bed.1.Y"), teamData.getInt("bed.1.Z")),
-					new Vector3(teamData.getInt("bed.2.X"), teamData.getInt("bed.2.Y"), teamData.getInt("bed.2.Z")));
+			String[] bed1String= teamData.getString("bed1").split(";");
+			String[] bed2String= teamData.getString("bed2").split(";");
+			Vector3 bed1 = new Vector3(Integer.valueOf(bed1String[0]), Integer.valueOf(bed1String[1]), Integer.valueOf(bed1String[2]));
+			Vector3 bed2 = new Vector3(Integer.valueOf(bed2String[0]), Integer.valueOf(bed2String[1]), Integer.valueOf(bed2String[2]));
+			Bed bed = new Bed(bed1, bed2);
 			team.setTeamBed(bed);
 			
+			List<String> spawners = teamData.getList("spawners");
+			for(String spawner : spawners) {
+				String[] spawnerData = spawner.split(";");
+				String spawnerType = spawnerData[0];
+				int spawnerX = Integer.valueOf(spawnerData[1]);
+				int spawnerY = Integer.valueOf(spawnerData[2]);
+				int spawnerZ = Integer.valueOf(spawnerData[3]);
+				
+				Item it;
+				if(spawnerType.equals("b")) {
+					it = Item.get(Item.BRICK);
+				} else if(spawnerType.equals("s")) {
+					it = Item.get(Item.IRON_INGOT);
+				} else if(spawnerType.equals("g")) {
+					it = Item.get(Item.GOLD_INGOT);
+				}
+				MaterialSpawner s = new MaterialSpawner(new Vector3(spawnerX, spawnerY, spawnerZ), it);
+				team.addMaterialSpawner(s);
+			}
 			
-			if(bronzGenerators > 1) {
-				for(int bronz = 1; bronz <= bronzGenerators; bronz++) {
-					MaterialSpawner spawner = new MaterialSpawner(new Vector3(teamData.getInt("bronz."+bronz+".X"), 
-							teamData.getInt("bronz."+bronz+".Y"), teamData.getInt("bronz."+bronz+".Z")), Item.get(Item.BRICK));
-					team.addMaterialSpawner(spawner);
-				}
-			} 
-			if(silverGenerators >= 1) {
-				for(int bronz = 1; bronz <= silverGenerators; bronz++) {
-					MaterialSpawner spawner = new MaterialSpawner(new Vector3(teamData.getInt("silver."+bronz+".X"), 
-							teamData.getInt("silver."+bronz+".Y"), teamData.getInt("silver."+bronz+".Z")), Item.get(Item.IRON_INGOT));
-					team.addMaterialSpawner(spawner);
-				}
-			} 
-			if(goldGenerators >= 1) {
-				for(int bronz = 1; bronz <= goldGenerators; bronz++) {
-					MaterialSpawner spawner = new MaterialSpawner(new Vector3(teamData.getInt("gold."+bronz+".X"), 
-							teamData.getInt("gold."+bronz+".Y"), teamData.getInt("gold."+bronz+".Z")), Item.get(Item.GOLD_INGOT));
-					team.addMaterialSpawner(spawner);
-				}
-			} 
-			if(clockGenerators >= 1) {
-				for(int bronz = 1; bronz <= clockGenerators; bronz++) {
-					MaterialSpawner spawner = new MaterialSpawner(new Vector3(teamData.getInt("clock."+bronz+".X"), 
-							teamData.getInt("clock."+bronz+".Y"), teamData.getInt("clock."+bronz+".Z")), Item.get(Item.CLOCK));
-					team.addMaterialSpawner(spawner);
-				}
-			} 
+			
 			
 			data.addTeam(team);
 		}
 		
 		ConfigSection generators = config.getSection("generators");
+		for(String spawner : generators.) {
+			String[] spawnerData = spawner.split(";");
+			String spawnerType = spawnerData[0];
+			int spawnerX = Integer.valueOf(spawnerData[1]);
+			int spawnerY = Integer.valueOf(spawnerData[2]);
+			int spawnerZ = Integer.valueOf(spawnerData[3]);
+			
+			Item it;
+			if(spawnerType.equals("b")) {
+				it = Item.get(Item.BRICK);
+			} else if(spawnerType.equals("s")) {
+				it = Item.get(Item.IRON_INGOT);
+			} else if(spawnerType.equals("g")) {
+				it = Item.get(Item.GOLD_INGOT);
+			} else if(spawnerType.equals("c")) {
+				it = Item.get(Item.CLOCK);
+			}
+			MaterialSpawner s = new MaterialSpawner(new Vector3(spawnerX, spawnerY, spawnerZ), it);
+			data.addMaterialSpawner(s);
+		}
 		int goldGenerators = generators.getInt("goldGenerators");
 		int clockGenerators = generators.getInt("clockGenerators");
 		if(goldGenerators >= 1) {

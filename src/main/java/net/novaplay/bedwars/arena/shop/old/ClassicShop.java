@@ -1,4 +1,4 @@
-package net.novaplay.bedwars.arena.shop;
+package net.novaplay.bedwars.arena.shop.old;
 
 import cn.nukkit.Player;
 import cn.nukkit.inventory.Inventory;

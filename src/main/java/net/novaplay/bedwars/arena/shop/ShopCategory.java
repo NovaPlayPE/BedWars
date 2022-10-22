@@ -15,10 +15,9 @@ public class ShopCategory {
 	public static int ARMOR = 2;
 	public static int BOWS = 3;
 	public static int PICKAXES = 4;
-	public static int FOOD = 5;
-	public static int POTIONS = 6;
-	public static int CHESTS = 7;
-	public static int SPECIAL_ITEMS = 8;
+	public static int POTIONS = 5;
+	public static int CHESTS = 6;
+	public static int SPECIAL_ITEMS = 7;
 	
 	public BWShop shop;
 	protected int categoryId;
@@ -45,12 +44,10 @@ public class ShopCategory {
 		case 4:
 			return new String[] {"&l&dPICKAXES", "&l&dКИРКИ"};
 		case 5:
-			return new String[] {"&l&6FOOD", "&l&6ЕДА"};
-		case 6:
 			return new String[] {"&l&fPOTIONS", "&l&fЗЕЛЬЯ"};
-		case 7:
+		case 6:
 			return new String[] {"&l&aCHESTS", "&l&aСУНДУКИ"};
-		case 8:
+		case 7:
 			return new String[] {"&l&bSPECIAL ITEMS", "&l&bСПЕЦИАЛЬНЫЕ ВЕШИ"};
 		}
 		return null;
@@ -71,10 +68,8 @@ public class ShopCategory {
 		case 5:
 			return Item.get(Item.STEAK).setCustomName(Lang.send(p, getTranslations()));
 		case 6:
-			return Item.get(Item.POTION).setCustomName(Lang.send(p, getTranslations()));
-		case 7:
 			return Item.get(Item.CHEST).setCustomName(Lang.send(p, getTranslations()));
-		case 8:
+		case 7:
 			return Item.get(Item.TNT).setCustomName(Lang.send(p, getTranslations()));
 		}
 		return null;

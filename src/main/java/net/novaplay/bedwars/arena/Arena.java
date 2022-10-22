@@ -2,6 +2,7 @@ package net.novaplay.bedwars.arena;
 
 import cn.nukkit.item.Item;
 import cn.nukkit.level.Level;
+import cn.nukkit.math.Vector3;
 import lombok.Getter;
 import net.novaplay.api.minigames.arena.ArenaManager;
 import net.novaplay.api.minigames.arena.IArena;
@@ -14,7 +15,7 @@ import net.novaplay.bedwars.arena.object.GameData;
 import net.novaplay.bedwars.arena.object.SpecialItems;
 import net.novaplay.bedwars.arena.object.BWTeam;
 import net.novaplay.bedwars.arena.object.Trap;
-import net.novaplay.bedwars.arena.shop.Shop;
+import net.novaplay.bedwars.arena.shop.old.Shop;
 import net.novaplay.bedwars.arena.voting.VotingManager;
 import net.novaplay.bedwars.arena.voting.VotingMap;
 import net.novaplay.bedwars.maps.ArenaData;
@@ -61,6 +62,7 @@ public class Arena extends ITeamArena<BWTeam>{
 	public ArrayList<Trap> traps = new ArrayList<Trap>();
 	
 	public ArenaData mapsData = null;
+	public ArrayList<Vector3> placedBlocks = new ArrayList<Vector3>();
 	public HashSet<Integer> allowedBlocks = new HashSet<Integer>(Arrays.asList(24, 26, 70, 92, 30, 42, 54, 89, 121, 19, 49, 45, 130));
 	public VotingManager votingManager;
 	public ResourceSpawner spawnerManager;
@@ -210,9 +212,7 @@ public class Arena extends ITeamArena<BWTeam>{
 		obj.registerScore("4", "  ", 4);
 		if(((BWParams)getParameters()).getBwType() == BWType.QUICK) {
 			obj.registerScore("3", Lang.send(player, new String[] {"&fBed time: %0", "&fВремя кровати: %0"}, new String[] {this.getTeam(player).getTimeScore()}), 3);
-		} else if(((BWParams)getParameters()).getBwType() == BWType.MATERIAL){
-			obj.registerScore("3", Lang.send(player, new String[] {"&fMaterials: &a0", "&fМатериалов: &a0"}), 3);
-		}
+		} 
 		obj.registerScore("2", Lang.send(player, new String[] {"&fKit: &eNONE", "&fКласс: &eОТСУТСТВУЕТ"}), 2);
 		obj.registerScore("1", " ", 1);
 		obj.registerScore("0", NovaCore.webScore, 0);
@@ -229,9 +229,7 @@ public class Arena extends ITeamArena<BWTeam>{
 			});
 			if(((BWParams)getParameters()).getBwType() == BWType.QUICK) {
 				obj.setScoreText("3", Lang.send(player, new String[] {"&fBed time: %0", "&fВремя кровати: %0"}, new String[] {this.getTeam(player).getTimeScore()}));
-			} else if(((BWParams)getParameters()).getBwType() == BWType.MATERIAL){
-				obj.setScoreText("3", Lang.send(player, new String[] {"&fMaterials: &a0", "&fМатериалов: &a0"}));
-			}
+			} 
 			obj.setScoreText("2", Lang.send(player, new String[] {"&eKit: &a", "&eКласс: &a"}) + kitName);
 		});
 		GTScoreboard.sendScoreboard(player, board);

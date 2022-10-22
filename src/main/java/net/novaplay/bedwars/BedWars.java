@@ -72,7 +72,6 @@ import ru.ragnok123.menuAPI.inventory.InventoryCategory;
 import ru.ragnok123.menuAPI.inventory.InventoryMenu;
 import ru.ragnok123.menuAPI.inventory.InventoryMenuHandler;
 import ru.ragnok123.menuAPI.inventory.item.ItemClick;
-import ru.ragnok123.menuAPI.inventory.item.ItemData;
 
 import java.io.File;
 import java.io.IOException;

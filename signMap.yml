@@ -1,0 +1,37 @@
+author
+1 [AUTHOR]
+2 ragnok123
+3
+4
+
+settings1
+1 [SETTINGS]
+2 solo/double/trios/squads/octets ; <num of islands>
+3 normal/quick
+4 maxplayers
+
+settings2
+1 [TEAMS]
+2
+3
+4
+
+team positions
+
+0 red
+1 <max players>
+2 <inventory pos>
+3 <scoreboard pos>
+
+generators
+0 bronz/silver/diamond/gold/clock
+1 (red)
+2
+3
+
+beds
+0 bed
+1 1/2
+2 red
+3
+

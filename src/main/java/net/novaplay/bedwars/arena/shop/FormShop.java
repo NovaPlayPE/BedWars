@@ -63,35 +63,6 @@ public class FormShop extends BWShop {
 				}
 			});
 			return menu;
-		case MATERIAL:
-			for(ShopItem items : ctg.items) {
-				Item item = items.getItem();
-				ShopPrice price = items.getPrice();
-				String itemName = item.getCustomName().toUpperCase() + " x" + String.valueOf(item.getCount());
-				String stringPrice = Lang.send(player, new String[] {"Price: %0 materials", "Цена: &0 материалов"}, new String[] {String.valueOf(price.getMaterialPrice())});
-				String finalItem = itemName + " | " + stringPrice;
-				menu.addButton(finalItem, new ButtonResponse() {
-					public void onResponse(Player player, Button button) {
-						Inventory inv = player.getInventory();
-						if(BedWars.getPlayer(player.getName()).getGameData().resources >= price.getMaterialPrice()) {
-							inv.addItem(item);
-							BedWars.getPlayer(player.getName()).getGameData().resources -= price.getMaterialPrice();
-							menu.show(player);
-							return;	
-						}
-						player.sendMessage(BedWars.get().getPrefix("c") + Lang.send(player, new String[] {
-								"You don't have enough materials", "У тебя недостаточно материалов"	
-						}));
-					}
-				});
-			}
-			menu.addButton(Lang.send(player, new String[] {"&cBack", "&cНазад"}), new ButtonResponse() {
-				@Override
-				public void onResponse(Player player, Button button) {
-					onOpen(player, a);
-				}
-			});
-			return menu;
 		}
 		return null;
 	}

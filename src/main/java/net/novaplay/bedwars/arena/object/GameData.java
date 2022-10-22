@@ -33,8 +33,6 @@ public class GameData implements IGameData{
 	public Player damager = null;
 	public Player target = null;
 	
-	public int resources = 0;
-	
 	
 	public Kit kit = null;
 	
