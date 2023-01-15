@@ -8,6 +8,7 @@ import net.novaplay.bedwars.BWType;
 import net.novaplay.bedwars.BedWars;
 import net.novaplay.bedwars.arena.object.MaterialSpawner;
 import net.novaplay.bedwars.arena.object.BWTeam;
+import net.novaplay.bedwars.arena.object.Material;
 
 public class ResourceSpawner {
 	
@@ -24,7 +25,7 @@ public class ResourceSpawner {
 			public void run() {
 				if(arena.PHASE >= 2 && arena.PHASE <= 4) {
 					for(MaterialSpawner spawner : arena.getData().getMaterialSpawners()) {
-						if(spawner.getMaterial().getId() == Item.BRICK) {
+						if(spawner.getMaterial().tier == Material.TIER_BASIC) {
 							CompoundTag nbt = BedWars.getInstance().getItemNBT(spawner);
 							EntityItem item = new EntityItem(arena.level.getChunk((int)spawner.getMaterializer().x >> 4,(int)spawner.getMaterializer().z >> 4), nbt);
 							item.spawnToAll();
@@ -38,7 +39,7 @@ public class ResourceSpawner {
 					for(BWTeam team : arena.getTeams()) {
 						if(team.players.size() > 0) {
 							for(MaterialSpawner spawner : team.getMaterialSpawners()) {
-								if(spawner.getMaterial().getId() == Item.BRICK) {
+								if(spawner.getMaterial().tier == Material.TIER_BASIC) {
 									CompoundTag nbt = BedWars.getInstance().getItemNBT(spawner);
 									EntityItem item = new EntityItem(arena.level.getChunk((int)spawner.getMaterializer().x >> 4,(int)spawner.getMaterializer().z >> 4), nbt);
 									item.spawnToAll();
@@ -59,7 +60,7 @@ public class ResourceSpawner {
 			public void run() {
 				if(arena.PHASE >= 2 && arena.PHASE <= 4) {
 					for(MaterialSpawner spawner : arena.getData().getMaterialSpawners()) {
-						if(spawner.getMaterial().getId() == Item.IRON_INGOT) {
+						if(spawner.getMaterial().tier == Material.TIER_BETTER) {
 							CompoundTag nbt = BedWars.getInstance().getItemNBT(spawner);
 							EntityItem item = new EntityItem(arena.level.getChunk((int)spawner.getMaterializer().x >> 4,(int)spawner.getMaterializer().z >> 4), nbt);
 							item.spawnToAll();
@@ -73,7 +74,7 @@ public class ResourceSpawner {
 					for(BWTeam team : arena.getTeams()) {
 						if(team.players.size() > 0) {
 							for(MaterialSpawner spawner : team.getMaterialSpawners()) {
-								if(spawner.getMaterial().getId() == Item.IRON_INGOT) {
+								if(spawner.getMaterial().tier == Material.TIER_BETTER) {
 									CompoundTag nbt = BedWars.getInstance().getItemNBT(spawner);
 									EntityItem item = new EntityItem(arena.level.getChunk((int)spawner.getMaterializer().x >> 4,(int)spawner.getMaterializer().z >> 4), nbt);
 									item.spawnToAll();
@@ -95,7 +96,7 @@ public class ResourceSpawner {
 			public void run() {
 				if(arena.PHASE >= 2 && arena.PHASE <= 4) {
 					for(MaterialSpawner spawner : arena.getData().getMaterialSpawners()) {
-						if(spawner.getMaterial().getId() == Item.GOLD_INGOT) {
+						if(spawner.getMaterial().tier == Material.TIER_EXTRA) {
 							CompoundTag nbt = BedWars.getInstance().getItemNBT(spawner);
 							EntityItem item = new EntityItem(arena.level.getChunk((int)spawner.getMaterializer().x >> 4,(int)spawner.getMaterializer().z >> 4), nbt);
 							item.spawnToAll();
@@ -109,7 +110,7 @@ public class ResourceSpawner {
 					for(BWTeam team : arena.getTeams()) {
 						if(team.players.size() > 0) {
 							for(MaterialSpawner spawner : team.getMaterialSpawners()) {
-								if(spawner.getMaterial().getId() == Item.GOLD_INGOT) {
+								if(spawner.getMaterial().tier == Material.TIER_EXTRA) {
 									CompoundTag nbt = BedWars.getInstance().getItemNBT(spawner);
 									EntityItem item = new EntityItem(arena.level.getChunk((int)spawner.getMaterializer().x >> 4,(int)spawner.getMaterializer().z >> 4), nbt);
 									item.spawnToAll();
@@ -130,7 +131,7 @@ public class ResourceSpawner {
 				public void run() {
 					if (arena.PHASE >= 2 && arena.PHASE <= 4) {
 						for (MaterialSpawner spawner : arena.getData().getMaterialSpawners()) {
-							if (spawner.getMaterial().getId() == Item.CLOCK) {
+							if (spawner.getMaterial().tier == Material.CLOCK) {
 								CompoundTag nbt = BedWars.getInstance().getItemNBT(spawner);
 								EntityItem item = new EntityItem(
 										arena.level.getChunk((int) spawner.getMaterializer().x >> 4,

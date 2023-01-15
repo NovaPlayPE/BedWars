@@ -23,10 +23,6 @@ public class GameData implements IGameData{
 	private int killStreak = 0;
 	private int highKillStreak;
 	
-	@Getter
-	@Setter
-	private BWShop shop;
-	
 	public boolean dead = false;
 	
 	
@@ -38,11 +34,6 @@ public class GameData implements IGameData{
 	
 	public GameData(BWPlayer pla) {
 		this.player = pla;
-		if(pla.getShopSystem().equals(BWPlayer.SHOP_CLASSIC)) {
-			this.shop = new InventoryShop();
-		} else {
-			this.shop = new FormShop();
-		}
 	}
 	
 	public boolean isDead() {

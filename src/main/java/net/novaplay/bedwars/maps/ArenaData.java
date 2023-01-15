@@ -10,6 +10,7 @@ import lombok.Getter;
 import lombok.Setter;
 import net.novaplay.api.minigames.IArenaData;
 import net.novaplay.bedwars.arena.object.*;
+import net.novaplay.bedwars.arena.shop.ShopTemplate;
 
 public class ArenaData implements IArenaData{
 	
@@ -27,12 +28,12 @@ public class ArenaData implements IArenaData{
 	@Getter
 	@Setter
 	public String regime;
-	@Getter
-	@Setter
-	public String islandsType;
 	private String author;
 	public ArrayList<BWTeam> teams = new ArrayList<BWTeam>();
 	public ArrayList<MaterialSpawner> spawners = new ArrayList<>();
+	@Getter
+	@Setter
+	public ShopTemplate template;
 	public int maxPlayers;
 	public String playersMode;
 	

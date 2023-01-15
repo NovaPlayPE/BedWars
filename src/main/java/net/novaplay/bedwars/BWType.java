@@ -31,9 +31,9 @@ public enum BWType {
 	}
 	
 	public static BWType searchType(String id) {
-		if(id.equals("classic")) {
+		if(id.contains("classic")) {
 			return BWType.CLASSIC;
-		} else if(id.equals("quick")) {
+		} else if(id.contains("quick")) {
 			return BWType.QUICK;
 		} else {
 			return BWType.UNDEFINED;

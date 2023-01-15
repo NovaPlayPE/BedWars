@@ -27,7 +27,7 @@ public class BWPlayer extends GamePlayer{
 	public static String MASTER = "master";
 	public static String CHAMPION = "champion";
 	
-	public static String SHOP_CLASSIC = "classic";
+	public static String SHOP_CHEST = "chest";
 	public static String SHOP_FORM = "form";
 	
 	//public static String 
@@ -48,7 +48,7 @@ public class BWPlayer extends GamePlayer{
 	public int xp = 0;
 	public int gamesPlayed=0;
 	public int bedsBroken=0;
-	public String shopSystem = "classic";
+	public String shopSystem = "chest";
 
 	
 	public BWPlayer(Player player) {

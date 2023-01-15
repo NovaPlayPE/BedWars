@@ -9,7 +9,6 @@ import ru.ragnok123.menuAPI.inventory.InventoryCategory;
 import ru.ragnok123.menuAPI.inventory.InventoryMenu;
 import ru.ragnok123.menuAPI.inventory.InventoryMenuHandler;
 import ru.ragnok123.menuAPI.inventory.item.ItemClick;
-import ru.ragnok123.menuAPI.inventory.item.ItemData;
 import cn.nukkit.Player;
 import cn.nukkit.inventory.Inventory;
 import cn.nukkit.item.Item;
@@ -25,15 +24,20 @@ public class InventoryShop extends BWShop {
 	*	    x
 	*/
 	
+	public InventoryShop(ShopTemplate template) {
+		super(template);
+		// TODO Auto-generated constructor stub
+	}
+
 	public void onOpen(Player player, Arena a) {
 		InventoryMenu menu = new InventoryMenu();
 		menu.setName(Lang.send(player, new String[] {"&l&eSHOP", "&l&eМАГАЗИН"}));
-		menu.setOnlyRead(true);
 		menu.setDoubleChest();
 		menu.setMainCategory(new InventoryCategory() {{
-			for(int it = 0; it <= 8; it++) {
-				ShopCategory category = categories[it];
-				addElement(it, ItemData.fromItem(category.getInventoryIcon(player)), new ItemClick() {
+			setOnlyRead(true);
+			for(int it = 0; it < categories.size(); it++) {
+				ShopCategory category = categories.get(it);
+				addElement(it, category.getInventoryIcon(player), new ItemClick() {
 					@Override
 					public void onClick(Player player, Item item) {
 						openInventoryCategory(player, category);
@@ -41,8 +45,8 @@ public class InventoryShop extends BWShop {
 				});
 			}
 		}});
-		for(int i = 0; i <= 7; i++) {
-			ShopCategory ctg = categories[i];
+		for(int i = 0; i < categories.size(); i++) {
+			ShopCategory ctg = categories.get(i);
 			menu.addCategory(String.valueOf(i), convert(player, menu, ctg, a));
 		}
 		menu.show(player);
@@ -56,16 +60,28 @@ public class InventoryShop extends BWShop {
 	
 	private InventoryCategory convert(Player player, InventoryMenu menu, ShopCategory ctg, Arena a) {
 		InventoryCategory category = new InventoryCategory();
+		category.setOnlyRead(true);
+		for(int it = 0; it < categories.size(); it++) {
+			ShopCategory c = categories.get(it);
+			category.addElement(it, c.getInventoryIcon(player), new ItemClick() {
+				@Override
+				public void onClick(Player player, Item item) {
+					openInventoryCategory(player, c);
+				}
+			});
+		}
 		switch(((BWParams)a.getParameters()).getBwType()) {
 		case CLASSIC:
 		case QUICK:
 			int i = 18;
 			for(ShopItem items : ctg.items) {
-				Item item = items.getItem();
-				ShopPrice price = items.getPrice();
-				Item priceItem = price.getItemPrice();
-				String stringPrice = Lang.send(player, new String[] {"Price: %0 %1", "Цена: %0 %1"}, new String[] {String.valueOf(price.getPrice()), price.getPriceData().getTranslated(player)});
-				category.addElement(i, new ItemData(item.getId(), item.getDamage(), item.getCount(), stringPrice, item.getLore()), new ItemClick() {
+				Item item = items.getItem();            // SWORD
+				ShopPrice price = items.getPrice();     //5
+				//Item priceItem = price.getItemPrice();
+				Item material = template.getTemplate()[price.priceTier-1].getMaterial();  //     Iron
+				Item priceItem = Item.get(material.getId(),material.getDamage(),price.getPrice());  // 5 irons
+				String stringPrice = Lang.send(player, new String[] {"Price: %0 %1", "Цена: %0 %1"}, new String[] {String.valueOf(price.getPrice()), PriceItem.matchItem(priceItem).getTranslated(player)});
+				category.addElement(i, item, new ItemClick() {
 					@Override
 					public void onClick(Player player, Item item) {
 						Inventory inv = player.getInventory();
@@ -76,12 +92,12 @@ public class InventoryShop extends BWShop {
 						}
 						player.sendMessage(BedWars.get().getPrefix("c") + Lang.send(player, new String[] {
 								"You don't have enough ", "У тебя недостаточно"	
-						}) + price.getPriceData().getTranslated(player));
+						}) + PriceItem.matchItem(priceItem).getTranslated(player));
 					}
 				});
 				i++;
 			}
-			category.addElement(20, new ItemData(Item.WOOL,14,1,Lang.send(player, new String[] {"&cBACK","&cНАЗАД"})), new ItemClick() {
+			category.addElement(49, Item.get(Item.WOOL,14,1).setCustomName(Lang.send(player, new String[] {"&cBACK","&cНАЗАД"})), new ItemClick() {
 				public void onClick(Player player, Item it) {
 					menu.openMainCategory(player);
 				}

@@ -3,7 +3,9 @@ package net.novaplay.bedwars.maps;
 import net.novaplay.api.minigames.TeamSettings;
 import net.novaplay.bedwars.BedWars;
 import net.novaplay.bedwars.arena.object.Bed;
+import net.novaplay.bedwars.arena.object.Material;
 import net.novaplay.bedwars.arena.object.MaterialSpawner;
+import net.novaplay.bedwars.arena.shop.ShopTemplate;
 import net.novaplay.bedwars.arena.object.BWTeam;
 import net.novaplay.core.Settings;
 
@@ -25,14 +27,14 @@ public class ArenaLoader {
 		String author = config.getString("author");
 		String mapType = config.getString("type"); // solo, doubles, trios, squads, octets
 		String regime = config.getString("regime"); //classic, material, quick
-		String islandsType = config.getString("islands"); //8, 4, 2
 		int maxPlayers = config.getInt("maxPlayers"); //16, 8 etc
+		String materials = config.getString("materials");
 		
 		ArenaData data = new ArenaData(world, maxPlayers);
 		data.setAuthor(author);
 		data.setMapType(mapType);
 		data.setRegime(regime);
-		data.setIslandsType(islandsType);
+		data.setTemplate(new ShopTemplate(materials));
 		
 		ConfigSection teams = config.getSection("teams");
 		for(Entry<String, Object> map : teams.getAll().entrySet()) {
@@ -59,16 +61,18 @@ public class ArenaLoader {
 				int spawnerX = Integer.valueOf(spawnerData[1]);
 				int spawnerY = Integer.valueOf(spawnerData[2]);
 				int spawnerZ = Integer.valueOf(spawnerData[3]);
-				
-				Item it;
-				if(spawnerType.equals("b")) {
-					it = Item.get(Item.BRICK);
-				} else if(spawnerType.equals("s")) {
-					it = Item.get(Item.IRON_INGOT);
-				} else if(spawnerType.equals("g")) {
-					it = Item.get(Item.GOLD_INGOT);
-				}
-				MaterialSpawner s = new MaterialSpawner(new Vector3(spawnerX, spawnerY, spawnerZ), it);
+				int tier = Integer.valueOf(spawnerData[4]);
+				//
+				//
+				// lapis - l
+				// iron - i
+				// gold - g
+				// diamond - d
+				//
+				//
+				Item it = BedWars.getInstance().convertFromString(spawnerType);
+				Material material = new Material(it, tier);
+				MaterialSpawner s = new MaterialSpawner(new Vector3(spawnerX, spawnerY, spawnerZ), material);
 				team.addMaterialSpawner(s);
 			}
 			
@@ -77,27 +81,20 @@ public class ArenaLoader {
 			data.addTeam(team);
 		}
 		
-		ConfigSection generators = config.getSection("generators");
-		for(String spawner : generators.) {
+		List<String> generators = config.getList("generators");
+		for(String spawner : generators) {
 			String[] spawnerData = spawner.split(";");
 			String spawnerType = spawnerData[0];
 			int spawnerX = Integer.valueOf(spawnerData[1]);
 			int spawnerY = Integer.valueOf(spawnerData[2]);
 			int spawnerZ = Integer.valueOf(spawnerData[3]);
+			int tier = Integer.valueOf(spawnerData[4]);
 			
-			Item it;
-			if(spawnerType.equals("b")) {
-				it = Item.get(Item.BRICK);
-			} else if(spawnerType.equals("s")) {
-				it = Item.get(Item.IRON_INGOT);
-			} else if(spawnerType.equals("g")) {
-				it = Item.get(Item.GOLD_INGOT);
-			} else if(spawnerType.equals("c")) {
-				it = Item.get(Item.CLOCK);
-			}
-			MaterialSpawner s = new MaterialSpawner(new Vector3(spawnerX, spawnerY, spawnerZ), it);
+			Item it = BedWars.getInstance().convertFromString(spawnerType);			
+			Material material = new Material(it, tier);
+			MaterialSpawner s = new MaterialSpawner(new Vector3(spawnerX, spawnerY, spawnerZ), material);
 			data.addMaterialSpawner(s);
-		}
+		}/*
 		int goldGenerators = generators.getInt("goldGenerators");
 		int clockGenerators = generators.getInt("clockGenerators");
 		if(goldGenerators >= 1) {
@@ -113,7 +110,7 @@ public class ArenaLoader {
 						generators.getInt("clock."+bronz+".Y"), generators.getInt("clock."+bronz+".Z")), Item.get(Item.CLOCK));
 				data.addMaterialSpawner(spawner);
 			}
-		} 
+		} */
 		
 		return data;
 	}

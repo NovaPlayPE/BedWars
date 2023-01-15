@@ -6,7 +6,7 @@ author
 
 settings1
 1 [SETTINGS]
-2 solo/double/trios/squads/octets ; <num of islands>
+2 solo/double/trios/squads/octets
 3 normal/quick
 4 maxplayers
 
@@ -20,14 +20,12 @@ team positions
 
 0 red
 1 <max players>
-2 <inventory pos>
-3 <scoreboard pos>
 
-generators
-0 bronz/silver/diamond/gold/clock
-1 (red)
-2
-3
+0 generators
+1 l/i/g/d
+2 1/2/3/4 //tier
+3  (red)
+
 
 beds
 0 bed

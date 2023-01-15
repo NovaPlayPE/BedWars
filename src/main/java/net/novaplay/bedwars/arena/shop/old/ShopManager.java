@@ -8,7 +8,6 @@ import net.novaplay.core.player.NPlayer;
 import ru.ragnok123.menuAPI.inventory.InventoryCategory;
 import ru.ragnok123.menuAPI.inventory.InventoryMenu;
 import ru.ragnok123.menuAPI.inventory.item.ItemClick;
-import ru.ragnok123.menuAPI.inventory.item.ItemData;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -21,7 +20,7 @@ import cn.nukkit.item.enchantment.Enchantment;
 import cn.nukkit.utils.TextFormat;
 
 public class ShopManager {
-	
+	/*
 	public Arena arena;
 	
 	private Item bronz = Item.get(Item.BRICK);
@@ -104,7 +103,7 @@ public class ShopManager {
 		});
 		/**
 		 * BLOCKS
-		 */
+		 
 		blocks.addElement(0,new ItemData(Item.SANDSTONE,0,2), new ItemClick() {
 			public void onClick(Player p, Item i) {
 				buyItem(p,1,bronz,i);
@@ -126,7 +125,7 @@ public class ShopManager {
 		
 		/**
 		 * SWORDS
-		 */
+		 
 		swords.addElement(0,new ItemData(Item.STICK,0,1), new ItemClick() {
 			public void onClick(Player p, Item i) {
 				Item stick = Item.get(Item.STICK);
@@ -155,7 +154,7 @@ public class ShopManager {
 		swords.addElement(7,new ItemData(Item.GOLD_INGOT,0,5));
 		/**
 		 * ARMOR
-		 */
+		 
 		armor.addElement(0, new ItemData(Item.LEATHER_CAP), new ItemClick() {
 			public void onClick(Player p, Item i) {
 				buyItem(p,1,bronz,i);
@@ -200,7 +199,7 @@ public class ShopManager {
 		armor.addElement(13, new ItemData(Item.GOLD_INGOT,0,15));
 		/**
 		 * bows
-		 */
+		 
 		bows.addElement(0, new ItemData(Item.BOW), new ItemClick() {
 			public void onClick(Player p, Item i) {
 				Item i1 = Item.get(Item.BOW);
@@ -239,7 +238,7 @@ public class ShopManager {
 		bows.addElement(7,new ItemData(Item.IRON_INGOT,0,3));
 		/**
 		 * pickaxes
-		 */
+		 
 		pickaxes.addElement(0, new ItemData(Item.WOODEN_PICKAXE), new ItemClick() {
 			public void onClick(Player p, Item i) {
 				buyItem(p,4,bronz,i);
@@ -260,7 +259,7 @@ public class ShopManager {
 		pickaxes.addElement(5, new ItemData(Item.GOLD_INGOT,0,2));
 		/**
 		 * FOOD
-		 */
+		 
 		food.addElement(0, new ItemData(Item.APPLE), new ItemClick() {
 			public void onClick(Player p, Item i) {
 				buyItem(p,1,bronz,i);
@@ -294,7 +293,7 @@ public class ShopManager {
 		/**
 		 * 
 		 * POTIONS
-		 */
+		 
 		potions.addElement(0, new ItemData(Item.POTION, ItemPotion.INSTANT_HEALTH,1), new ItemClick() {
 			public void onClick(Player p, Item i) {
 				buyItem(p,1,gold,i);
@@ -321,7 +320,7 @@ public class ShopManager {
 		potions.addElement(7, new ItemData(Item.GOLD_INGOT,0,4));
 		/**
 		 * chests
-		 */
+		 
 		chests.addElement(0,new ItemData(Item.LADDER), new ItemClick() {
 			public void onClick(Player p, Item i) {
 				buyItem(p,1,bronz,i);
@@ -342,7 +341,7 @@ public class ShopManager {
 		chests.addElement(5,new ItemData(Item.IRON_INGOT));
 		/**
 		 * SPECIAL ITEMS
-		 */
+		 
 		specialItems.addElement(0,new ItemData(Item.PRISMARINE_CRYSTALS,0,1,"§6Bridge Builder"), new ItemClick() {
 			public void onClick(Player p, Item i) {
 				buyItem(p,64,bronz,i);
@@ -389,7 +388,7 @@ public class ShopManager {
 		 * 
 		 * BACK ITEM
 		 * 
-		 */
+		 
 		
 		 blocks.addElement(20,b1,b2);
 		 swords.addElement(20,b1,b2);
@@ -404,7 +403,7 @@ public class ShopManager {
 		 
 		 /***
 		  * AND NOW, FINNALY
-		  */
+		  
 		 
 		menu.setMainCategory(main);
 		menu.addCategory("blocks", blocks);
@@ -442,5 +441,5 @@ public class ShopManager {
 			return;
 		}
 	}
-
+*/
 }

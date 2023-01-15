@@ -7,15 +7,15 @@ import cn.nukkit.level.Position;
 public class MaterialSpawner {
 	
 	public Vector3 materializer;
-	public Item material;
+	public Material material;
 	
-	public MaterialSpawner(Vector3 i, Item m) {
+	public MaterialSpawner(Vector3 i, Material m) {
 		materializer = i;
 		material = m;
 	}
 	
-	public Item getMaterial() {
-		return material;
+	public Material getMaterial() {
+		return this.material;
 	}
 	
 	public Vector3 getMaterializer() {
@@ -24,14 +24,14 @@ public class MaterialSpawner {
 	
 	public int delay() {
 		int i = 0;
-		if(getMaterial().getId() == Item.BRICK) {
+		if(getMaterial().tier == Material.TIER_BASIC) {
 			i = 200;
-		} else if(getMaterial().getId() == Item.IRON_INGOT) {
+		} else if(getMaterial().tier == Material.TIER_BETTER) {
 			i = 1200;
-		} else if(getMaterial().getId() == Item.GOLD_INGOT) {
+		} else if(getMaterial().tier == Material.TIER_UPGRADE) {
 			i = 2400;
-		} else if(getMaterial().getId() == Item.CLOCK) {
-			i = 3600;
+		//} else if(getMaterial().getId() == Item.CLOCK) {
+		//	i = 3600;
 		}
 		return i;
 	}

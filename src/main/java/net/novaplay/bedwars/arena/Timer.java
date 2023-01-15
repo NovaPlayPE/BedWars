@@ -17,6 +17,7 @@ import net.novaplay.bedwars.BWPlayer;
 import net.novaplay.bedwars.BWType;
 import net.novaplay.bedwars.BedWars;
 import net.novaplay.bedwars.arena.object.BWTeam;
+import net.novaplay.bedwars.arena.object.MaterialSpawner;
 import net.novaplay.core.lang.Lang;
 import net.novaplay.core.player.NPlayer;
 import net.novaplay.core.utils.ActivableItem;
@@ -207,6 +208,9 @@ public class Timer extends ArenaTimer<Arena>{
 					}));
 				}
 			}
+			for(MaterialSpawner spawner : arena.getData().getMaterialSpawners()) {
+			}
+
 			break;
 		case 1:
 			for(Player p : arena.players.values()) {
@@ -255,9 +259,7 @@ public class Timer extends ArenaTimer<Arena>{
 				}));
 			}
 			break;
-
 		}
-		
 	}
 
 	@Override

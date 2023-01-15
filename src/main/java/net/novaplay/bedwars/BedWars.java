@@ -24,6 +24,7 @@ import cn.nukkit.event.server.DataPacketReceiveEvent;
 import cn.nukkit.event.level.ThunderChangeEvent;
 import cn.nukkit.event.level.WeatherChangeEvent;
 import cn.nukkit.item.Item;
+import cn.nukkit.item.ItemDye;
 import cn.nukkit.level.Position;
 import cn.nukkit.math.Vector3;
 import cn.nukkit.nbt.tag.CompoundTag;
@@ -53,12 +54,14 @@ import net.novaplay.common.social.Party;
 import net.novaplay.core.NovaCore;
 import net.novaplay.core.Settings;
 import net.novaplay.core.bossbar.BossBar;
+import net.novaplay.core.cosmetics.CosmeticsManager;
 import net.novaplay.core.entity.BasicNPC;
 import net.novaplay.core.event.NPCClickEvent;
 import net.novaplay.core.lang.Lang;
 import net.novaplay.core.player.NPlayer;
 import net.novaplay.core.social.PartyManager;
 import net.novaplay.core.utils.ActivableItem;
+import net.novaplay.core.utils.Utils;
 import ru.ragnok123.gtscoreboard.GTScoreboard;
 import ru.ragnok123.gtscoreboard.scoreboard.Criteria;
 import ru.ragnok123.gtscoreboard.scoreboard.DisplaySlot;
@@ -90,6 +93,7 @@ public class BedWars extends Minigame{
 	public static HashMap<String, BWPlayer> bw_players = new HashMap<String, BWPlayer>();
 	
 	
+	@SuppressWarnings("deprecation")
 	public void loadMinigame() {
 		instance = this;
 		//worlds
@@ -103,6 +107,20 @@ public class BedWars extends Minigame{
 		mainBossbar = new BossBar();
 		Entity.registerEntity("NPC",NPC.class);
 		new EggBuilderUtil();
+		
+		Server.getInstance().getScheduler().scheduleRepeatingTask(new Runnable() {
+			@Override
+			public void run() {
+				for (Player player : Server.getInstance().getOnlinePlayers().values()) {
+					NPlayer p = NovaCore.getPlayer(player.getName());
+					if (p.getGadgetsManager() != null) {
+						if (p.getGadgetsManager().getCurrentParticle() != null) {
+							p.getGadgetsManager().getCurrentParticle().run();
+						}
+					}
+				}
+			}
+		}, 1);
 	}
 	
 	public void loadModes() {
@@ -233,7 +251,7 @@ public class BedWars extends Minigame{
 	public CompoundTag getItemNBT(MaterialSpawner spawner) {
 		double rand = (double)mt_rand(-100,100)*0.001;
 		double x = (double)spawner.getMaterializer().getX();
-		double y = (double)spawner.getMaterializer().getY();
+		double y = (double)spawner.getMaterializer().getY() + 1;
 		double z = (double)spawner.getMaterializer().getZ();
 		CompoundTag nbt = new CompoundTag()
 				.putList(new ListTag<DoubleTag>("Pos")
@@ -249,7 +267,7 @@ public class BedWars extends Minigame{
 		        		.add(new FloatTag("", (float) 0)))
 		        .putShort("Health",5)
 		        .putCompound("Item", new CompoundTag()
-		        		.putShort("id", spawner.getMaterial().getId())
+		        		.putShort("id", spawner.getMaterial().material.getId())
 		        		.putShort("Damage", 0)
 		        		.putShort("Count", 1))
 		        .putShort("PickupDelay", 0);
@@ -318,6 +336,8 @@ public class BedWars extends Minigame{
 					);
 			simple.show(p);
 		}));
+		//p.getInventory().setItem(1, Utils.serverList);
+		p.getInventory().setItem(4, CosmeticsManager.ITEM_MENU);
 		p.getInventory().setItem(8, new ActivableItem(Item.COMPASS, new String[] {"&eBACK TO HUB","&bНАЗАД В ХАБ"}, pl ->{
 			NPlayer d = NovaCore.getPlayer(p.getName());
 			String[] lobbies = {"Lobby-1", "Lobby-2"};
@@ -356,6 +376,14 @@ public class BedWars extends Minigame{
 					
 					switcher.show(p);
 				}
+			} else {
+				BWType typ = BWType.searchType(type);
+				SimpleFormMenu switcher = new SimpleFormMenu(typ.getFormTitle(), Lang.send(
+						p,
+						typ.getTranslations(),
+						new String[] {}));
+				
+				switcher.show(p);
 			}
 		}
 	}
@@ -488,6 +516,34 @@ public class BedWars extends Minigame{
 						.putByteArray("GeometryData",pos.getSkin().getGeometryData().getBytes(StandardCharsets.UTF_8)))
 				.putBoolean("Sneak", pos.isSneaking());
 		return nbt;
+	}
+	
+	public Item convertFromString(String item) {
+		Item i = null;
+		switch(item) {
+		case "i":
+			i = Item.get(Item.IRON_INGOT);
+			break;
+		case "g":
+			i = Item.get(Item.GOLD_INGOT);
+			break;
+		case "d":
+			i = Item.get(Item.DIAMOND);
+			break;
+		case "e":
+			i = Item.get(Item.EMERALD);
+			break;
+		case "l":
+			i = Item.get(Item.DYE, ItemDye.LAPIS_LAZULI);
+			break;
+		case "b":
+			i = Item.get(Item.BRICK);
+			break;
+		case "c":
+			i = Item.get(Item.CLOCK);
+			break;
+		}
+		return i;
 	}
 
 	@Override

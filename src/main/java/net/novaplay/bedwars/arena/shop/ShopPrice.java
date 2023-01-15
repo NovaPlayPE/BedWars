@@ -2,13 +2,22 @@ package net.novaplay.bedwars.arena.shop;
 
 import cn.nukkit.Player;
 import cn.nukkit.item.Item;
+import cn.nukkit.item.ItemDye;
 import net.novaplay.core.NovaCore;
 import net.novaplay.core.player.NPlayer;
 
 public class ShopPrice {
 	
 	public enum PriceItem{
-		BRONZ("Bronze", "Бронз"), SILVER("Silver", "Железо"), GOLD("Gold","Золото"), CLOCK("",""), REDSTONE("","");
+		BRONZ("Bronze", "Бронз"),
+		IRON("Iron", "Железо"),
+		GOLD("Gold","Золото"),
+		CLOCK("",""),
+		REDSTONE("",""),
+		DIAMOND("Diamond", "Алмаз"),
+		EMERALD("Emerald","Изумруд"),
+		LAPIS("Lapis", "Лапис"),
+		UNDEFINED("","");
 		PriceItem(String eng, String rus){
 			this.eng = eng;
 			this.rus = rus;
@@ -24,14 +33,36 @@ public class ShopPrice {
 				return eng;
 			}
 		}
+		
+		public static PriceItem matchItem(Item item) {
+			if(item.getId() == Item.BRICK) {
+				return PriceItem.BRONZ;
+			} else if(item.getId() == Item.IRON_INGOT) {
+				return PriceItem.IRON;
+			} else if(item.getId() == Item.GOLD_INGOT) {
+				return PriceItem.GOLD;
+			} else if(item.getId() == Item.DIAMOND) {
+				return PriceItem.DIAMOND;
+			} else if(item.getId() == Item.REDSTONE_DUST) {
+				return PriceItem.REDSTONE;
+			} else if(item.getId() == Item.EMERALD) {
+				return PriceItem.EMERALD;
+			} else if(item.getId() == Item.DYE && item.getDamage() == ItemDye.LAPIS_LAZULI) {
+				return PriceItem.LAPIS;
+			} else if(item.getId() == Item.CLOCK) {
+				return PriceItem.CLOCK;
+			} else {
+				return PriceItem.UNDEFINED;
+			}
+		}
 	}
 	
-	protected PriceItem item;
+	protected int priceTier;
 	protected int price;
 	protected int materialPrice;
 	
-	public ShopPrice(PriceItem item, int price, int materialPrice) {
-		this.item = item;
+	public ShopPrice(int priceTier, int price, int materialPrice) {
+		this.priceTier = priceTier;
 		this.price = price;
 		this.materialPrice = materialPrice;
 	}
@@ -44,20 +75,16 @@ public class ShopPrice {
 		return this.materialPrice;
 	}
 	
-	public PriceItem getPriceData() {
-		return item;
-	}
-	
-	public Item getItemPrice() {
+	/*public Item getItemPrice() {
 		switch(item) {
 		case BRONZ:
 			return new Item(Item.BRICK, 0 ,getPrice());
-		case SILVER:
+		case IRON:
 			return new Item(Item.IRON_INGOT, 0, getPrice());
 		case GOLD:
 			return new Item(Item.GOLD_INGOT, 0, getPrice());
 		}
 		return null;
-	}
+	}*/
 	
 }

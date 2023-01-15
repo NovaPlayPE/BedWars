@@ -15,6 +15,9 @@ import net.novaplay.bedwars.arena.object.GameData;
 import net.novaplay.bedwars.arena.object.SpecialItems;
 import net.novaplay.bedwars.arena.object.BWTeam;
 import net.novaplay.bedwars.arena.object.Trap;
+import net.novaplay.bedwars.arena.shop.BWShop;
+import net.novaplay.bedwars.arena.shop.FormShop;
+import net.novaplay.bedwars.arena.shop.InventoryShop;
 import net.novaplay.bedwars.arena.shop.old.Shop;
 import net.novaplay.bedwars.arena.voting.VotingManager;
 import net.novaplay.bedwars.arena.voting.VotingMap;
@@ -36,6 +39,7 @@ import ru.ragnok123.menuAPI.form.impl.response.ButtonResponse;
 import cn.nukkit.Player;
 import cn.nukkit.Server;
 import cn.nukkit.scheduler.Task;
+import cn.nukkit.utils.TextFormat;
 
 import java.io.IOException;
 import java.util.*;
@@ -48,8 +52,8 @@ public class Arena extends ITeamArena<BWTeam>{
 	public static String MODE_SQUADS = "squads";
 	
 	public BossBar bossBar;
-	@Getter
-	public Shop shopManager;
+	//@Getter
+	//public Shop shopManager;
 	
 	public HashMap<String, Player> players = new HashMap<String, Player>();
 	public ArrayList<String> maps1;
@@ -68,8 +72,11 @@ public class Arena extends ITeamArena<BWTeam>{
 	public ResourceSpawner spawnerManager;
 	public SpecialItems specItems;
 	
+	public BWShop chestShop;
+	public BWShop formShop;
 	
-	public ActivableItem VOTE_ITEM = new ActivableItem(Item.EMPTY_MAP, new String[] {"&l&2MAP VOTE","&l&2ВЫБРАТЬ КАРТУ"}, pla -> {
+	
+	public ActivableItem VOTE_ITEM = new ActivableItem(Item.EMPTY_MAP, new String[] {"&2MAP VOTE","&2ВЫБРАТЬ КАРТУ"}, pla -> {
 		SimpleFormMenu menu = new SimpleFormMenu(Lang.send(pla, new String[] {"&l&2MAPS","&l&2КАРТЫ"}),"");
 		for(VotingMap mapka : votingManager.maps) {
 			menu.addButton("§l§aMap: " + mapka.getName() + " §7(VOTES: §b"+votingManager.getVotes(mapka)+"§7)",Button.PathMethod.PATH,"textures/items/map_locked.png", new ButtonResponse() {
@@ -80,6 +87,29 @@ public class Arena extends ITeamArena<BWTeam>{
 			});
 		}
 		menu.show(pla);
+	});
+	
+	public ActivableItem TEAM_ITEM = new ActivableItem(Item.BED, new String[] {"&cSELECT TEAM","&cВЫБРАТЬ КОМАНДУ"}, pla -> {
+		if(pla.hasPermission("novaplay.mvp")) {
+			SimpleFormMenu menu = new SimpleFormMenu(Lang.send(pla, new String[] {"&cSELECT TEAM","&cВЫБРАТЬ КОМАНДУ"}), "");
+			for(BWTeam team : getTeams()) {
+				String name = team.getSettings().getName();
+				String players = String.valueOf(team.players.size());
+				String maxPlayers = String.valueOf(team.maxMembers);
+				String button = team.getSettings().getColor() + name + TextFormat.GRAY + "(" + TextFormat.GREEN + players + TextFormat.GRAY +"/"+TextFormat.RED + maxPlayers + TextFormat.GRAY + ")";
+				menu.addButton(button, new ButtonResponse() {
+
+					@Override
+					public void onResponse(Player player, Button button) {
+						selectTeam(pla, team);
+					}
+					
+				});
+			}
+			menu.show(pla);
+		} else {
+			pla.sendMessage(NovaCore.getPrefix("c") + Lang.send(pla, new String[] {"Sorry, but you can select teams with "+TextFormat.DARK_PURPLE+"MVP &crank!","Извини. но выбирать команды можно только с привиленией "+TextFormat.DARK_PURPLE+"MVP&c!"}));
+		}
 	});
 	
 	
@@ -114,8 +144,6 @@ public class Arena extends ITeamArena<BWTeam>{
 		super(bw, params, id);
 		this.bossBar = new BossBar();
 		this.votingManager = new VotingManager(this);
-		
-		//loadShopManager();
 		
 		this.maps1 = maps;
 		try {
@@ -244,6 +272,8 @@ public class Arena extends ITeamArena<BWTeam>{
 	public void loadArenaData(ArenaData data) {
 		this.mapsData = data;
 		this.aliveTeams = new ArrayList<BWTeam>(data.getTeams());
+		this.chestShop = new InventoryShop(data.getTemplate());
+		this.formShop = new FormShop(data.getTemplate());
 	}
 	
 	
@@ -332,7 +362,7 @@ public class Arena extends ITeamArena<BWTeam>{
 			player.getInventory().setItem(4,kitItem);
 			player.getInventory().setItem(8,leaveItem);
 		} else if( PHASE == 1 && time <= 30 && time > 0) { //there is no voting now
-			
+			player.getInventory().setItem(0,TEAM_ITEM);
 			player.getInventory().setItem(4,kitItem);
 			player.getInventory().setItem(8,leaveItem);
 		}
