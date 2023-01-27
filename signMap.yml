@@ -10,14 +10,13 @@ settings1
 3 normal/quick
 4 maxplayers
 
-settings2
-1 [TEAMS]
-2
+settings
+1 [MATERIALS]
+2 l/i/g/d //item and tier
 3
 4
 
 team positions
-
 0 red
 1 <max players>
 

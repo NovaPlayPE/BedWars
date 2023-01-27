@@ -59,7 +59,7 @@ public class FormShop extends BWShop {
 						Inventory inv = player.getInventory();
 						if(inv.contains(priceItem)) {
 							inv.removeItem(priceItem);
-							inv.addItem(item);
+							inv.addItem(items.getReveiceValues());
 							menu.show(player);
 							return;
 						}

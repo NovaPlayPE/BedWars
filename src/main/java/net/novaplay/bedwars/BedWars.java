@@ -36,6 +36,7 @@ import cn.nukkit.network.protocol.SetLocalPlayerAsInitializedPacket;
 import net.novaplay.api.minigames.Minigame;
 import net.novaplay.api.minigames.ModeRegistry;
 import net.novaplay.api.minigames.arena.IArena;
+import net.novaplay.api.minigames.arena.MapType;
 import net.novaplay.api.player.GameDataCreationEvent;
 import net.novaplay.api.player.GamePlayer;
 import net.novaplay.bedwars.arena.*;
@@ -47,7 +48,6 @@ import net.novaplay.bedwars.kit.KitManager;
 import net.novaplay.bedwars.manager.ArenaWorldManager;
 import net.novaplay.bedwars.manager.BedWarsManager;
 import net.novaplay.bedwars.maps.ArenaData;
-import net.novaplay.bedwars.maps.MapType;
 import net.novaplay.bedwars.util.EggBuilderUtil;
 import net.novaplay.common.server.ServerType;
 import net.novaplay.common.social.Party;
@@ -541,6 +541,9 @@ public class BedWars extends Minigame{
 			break;
 		case "c":
 			i = Item.get(Item.CLOCK);
+			break;
+		case "r":
+			i = Item.get(Item.REDSTONE);
 			break;
 		}
 		return i;

@@ -16,13 +16,13 @@ import net.novaplay.api.minigames.Minigame;
 import net.novaplay.api.minigames.arena.ArenaManager;
 import net.novaplay.api.minigames.arena.ArenaParameters;
 import net.novaplay.api.minigames.arena.IArena;
+import net.novaplay.bedwars.BWType;
 import net.novaplay.bedwars.BedWars;
 import net.novaplay.bedwars.arena.Arena;
 import net.novaplay.bedwars.arena.ArenaListener;
 import net.novaplay.bedwars.arena.BWParams;
 import net.novaplay.bedwars.maps.ArenaData;
 import net.novaplay.bedwars.maps.ArenaLoader;
-import net.novaplay.bedwars.maps.MapType;
 import net.novaplay.common.social.Party;
 
 public class BedWarsManager extends ArenaManager{
@@ -64,7 +64,7 @@ public class BedWarsManager extends ArenaManager{
 		ArrayList<String> mapicky = new ArrayList<String>();
 		for(String map : mapy.keySet()) {
 			ArenaData data = (ArenaData)maps.get(map);
-			if(data.getRegime().equals(MapType.bwTypeToRegime( ((BWParams)type).getBwType() ))
+			if(data.getRegime().equals(BWType.bwTypeToRegime( ((BWParams)type).getBwType() ))
 					&& data.getMapType().equals( ((BWParams)type).getPlayerMode().getStringMode() )
 					) {
 				mapicky.add(map);

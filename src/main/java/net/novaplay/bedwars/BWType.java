@@ -40,4 +40,14 @@ public enum BWType {
 		}
 	}
 	
+	public static String bwTypeToRegime(BWType type) {
+		if(type == BWType.CLASSIC) {
+			return "normal";
+		} else if (type == BWType.QUICK) {
+			return "quick";
+		} else {
+			return "normal";
+		}
+	}
+	
 }

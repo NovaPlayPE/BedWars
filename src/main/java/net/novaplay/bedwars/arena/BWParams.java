@@ -2,8 +2,8 @@ package net.novaplay.bedwars.arena;
 
 import lombok.Getter;
 import net.novaplay.api.minigames.arena.ArenaParameters;
+import net.novaplay.api.minigames.arena.MapType;
 import net.novaplay.bedwars.BWType;
-import net.novaplay.bedwars.maps.MapType;
 
 public class BWParams extends ArenaParameters {
 	
