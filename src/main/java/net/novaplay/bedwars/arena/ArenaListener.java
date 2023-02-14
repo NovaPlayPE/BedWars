@@ -43,6 +43,10 @@ import cn.nukkit.nbt.tag.ListTag;
 import cn.nukkit.network.protocol.UpdateBlockPacket;
 import cn.nukkit.potion.Effect;
 import net.novaplay.api.minigames.SmartDeathManager;
+import net.novaplay.api.minigames.death.impl.EngDeathMessages;
+import net.novaplay.api.minigames.death.impl.RuDeathMessages;
+import net.novaplay.api.minigames.event.SmartDeathEvent;
+import net.novaplay.api.utils.Utils;
 import net.novaplay.bedwars.BWPlayer;
 import net.novaplay.bedwars.BWType;
 import net.novaplay.bedwars.BedWars;
@@ -55,7 +59,6 @@ import net.novaplay.bedwars.util.EggBuilderUtil;
 import net.novaplay.bedwars.util.ExplosionUtil;
 import net.novaplay.core.lang.Lang;
 import net.novaplay.core.player.NPlayer;
-import net.novaplay.core.utils.Utils;
 
 public class ArenaListener implements Listener {
 
@@ -452,6 +455,10 @@ public class ArenaListener implements Listener {
 		e.setCancelled();
 	}
 	
+	/*
+	 * 
+	 * TODO: Finish that
+	 */
 	public void handleDamageNew(EntityDamageEvent event) {
 		Entity entity = event.getEntity();
 		if(entity instanceof Player) {
@@ -471,9 +478,35 @@ public class ArenaListener implements Listener {
 		}
 	}
 	
+	@EventHandler
+	public void onDeath(SmartDeathEvent e) {
+		Player victim = e.getPlayer();
+		BWPlayer target = BedWars.getPlayer(victim.getName());
+		Arena a = (Arena) BedWars.get().getArenaManager().getArenaByPlayer(victim);
+		if(e.getDamager() != null) {
+			Player damager = (Player)e.getDamager();
+			BWPlayer attacker = BedWars.getPlayer(damager.getName());
+			a.players.forEach((s,p) -> {
+				Lang.send(p,
+						new String[] {new EngDeathMessages().getKillMessage(e.getCause(), true),
+				                        new RuDeathMessages().getKillMessage(e.getCause(), true)},
+						new String[] {target.getGameNick(),attacker.getGameNick()}
+						);
+			});
+		} else {
+			a.players.forEach((s,p) -> {
+				Lang.send(p,
+						new String[] {new EngDeathMessages().getKillMessage(e.getCause(), false),
+				                        new RuDeathMessages().getKillMessage(e.getCause(), false)},
+						new String[] {target.getGameNick()}
+						);
+			});
+		}
+	}
+	
 	/*
 	 * 
-	 * TODO: Finish that
+	 * 
 	 */
 	
 	@EventHandler

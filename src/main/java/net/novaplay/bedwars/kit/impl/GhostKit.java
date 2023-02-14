@@ -6,9 +6,9 @@ import cn.nukkit.event.player.PlayerInteractEvent;
 import cn.nukkit.item.Item;
 import cn.nukkit.potion.Effect;
 import net.novaplay.api.kits.Kit;
+import net.novaplay.api.utils.ActivableItem;
+import net.novaplay.api.utils.Utils;
 import net.novaplay.core.lang.Lang;
-import net.novaplay.core.utils.ActivableItem;
-import net.novaplay.core.utils.Utils;
 
 public class GhostKit implements Kit {
 
