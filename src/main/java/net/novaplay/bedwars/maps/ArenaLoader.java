@@ -1,6 +1,6 @@
 package net.novaplay.bedwars.maps;
 
-import net.novaplay.api.minigames.TeamSettings;
+import net.novaplay.api.minigames.team.TeamSettings;
 import net.novaplay.bedwars.BedWars;
 import net.novaplay.bedwars.arena.object.Bed;
 import net.novaplay.bedwars.arena.object.Material;

@@ -4,6 +4,7 @@ import cn.nukkit.plugin.PluginBase;
 import cn.nukkit.scheduler.NukkitRunnable;
 import cn.nukkit.utils.Config;
 import cn.nukkit.utils.ConfigSection;
+import cn.nukkit.utils.TextFormat;
 import cn.nukkit.Player;
 import cn.nukkit.Server;
 import cn.nukkit.blockentity.BlockEntity;
@@ -373,7 +374,7 @@ public class BedWars extends Minigame{
 							p,
 							typ.getTranslations(),
 							new String[] {}));
-					
+					addButtons(p,switcher,typ,party);
 					switcher.show(p);
 				}
 			} else {
@@ -382,10 +383,24 @@ public class BedWars extends Minigame{
 						p,
 						typ.getTranslations(),
 						new String[] {}));
-				
+				addButtons(p,switcher,typ,null);
 				switcher.show(p);
 			}
 		}
+	}
+	
+	public void addButtons(Player player, SimpleFormMenu menu, BWType type, Party party) {
+		menu.addButton(TextFormat.BOLD + "" + TextFormat.LIGHT_PURPLE + "SQUADS", new ButtonResponse() {
+			@Override
+			public void onResponse(Player player, Button button) {
+					BWParams params = new BWParams(type, MapType.SQUADS);
+					if(party != null) {
+						getArenaManager().getAvailableArena(params,party).addParty(party);
+					} else {
+						getArenaManager().getAvailableArena(params).addPlayer(player);
+					}
+			}
+		});
 	}
 	/*
 	@EventHandler

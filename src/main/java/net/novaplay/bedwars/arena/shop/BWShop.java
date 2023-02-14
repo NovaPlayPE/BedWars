@@ -9,7 +9,7 @@ import cn.nukkit.item.ItemBootsLeather;
 import cn.nukkit.item.ItemChestplateLeather;
 import cn.nukkit.item.ItemHelmetLeather;
 import cn.nukkit.item.ItemLeggingsLeather;
-import net.novaplay.api.minigames.TeamSettings;
+import net.novaplay.api.minigames.team.TeamSettings;
 import net.novaplay.bedwars.BedWars;
 import net.novaplay.bedwars.arena.Arena;
 import net.novaplay.bedwars.arena.object.Material;

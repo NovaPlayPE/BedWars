@@ -42,6 +42,7 @@ import cn.nukkit.nbt.tag.FloatTag;
 import cn.nukkit.nbt.tag.ListTag;
 import cn.nukkit.network.protocol.UpdateBlockPacket;
 import cn.nukkit.potion.Effect;
+import net.novaplay.api.minigames.SmartDeathManager;
 import net.novaplay.bedwars.BWPlayer;
 import net.novaplay.bedwars.BWType;
 import net.novaplay.bedwars.BedWars;
@@ -450,7 +451,31 @@ public class ArenaListener implements Listener {
 	public void craftItem(CraftItemEvent e) {
 		e.setCancelled();
 	}
-
+	
+	public void handleDamageNew(EntityDamageEvent event) {
+		Entity entity = event.getEntity();
+		if(entity instanceof Player) {
+			Player p = (Player)entity;
+			BWPlayer data = BedWars.getPlayer(((Player) entity).getName());
+			if(BedWars.get().getArenaManager().inArena(data)) {
+				Arena a = (Arena) BedWars.get().getArenaManager().getArenaByPlayer(p);
+				if(a.PHASE != Arena.GAME) {
+					event.setCancelled();
+				} else {
+					SmartDeathManager.onEntityDamage(event);
+					if(event instanceof EntityDamageByEntityEvent) {
+						EntityDamageByEntityEvent e = (EntityDamageByEntityEvent)event;
+					}
+				}
+			}
+		}
+	}
+	
+	/*
+	 * 
+	 * TODO: Finish that
+	 */
+	
 	@EventHandler
 	public void handleDamage(EntityDamageEvent event) {
 		Entity entity = event.getEntity();

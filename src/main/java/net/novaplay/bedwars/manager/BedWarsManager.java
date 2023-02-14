@@ -16,6 +16,7 @@ import net.novaplay.api.minigames.Minigame;
 import net.novaplay.api.minigames.arena.ArenaManager;
 import net.novaplay.api.minigames.arena.ArenaParameters;
 import net.novaplay.api.minigames.arena.IArena;
+import net.novaplay.api.minigames.arena.MapType;
 import net.novaplay.bedwars.BWType;
 import net.novaplay.bedwars.BedWars;
 import net.novaplay.bedwars.arena.Arena;
@@ -62,19 +63,27 @@ public class BedWarsManager extends ArenaManager{
 	public ArrayList<String> getRandomMaps(ArenaParameters type) {
 		HashMap<String, IArenaData> mapy = new HashMap<String, IArenaData>(maps);
 		ArrayList<String> mapicky = new ArrayList<String>();
+		ArrayList<String> mapyyy = new ArrayList<String>();
 		for(String map : mapy.keySet()) {
 			ArenaData data = (ArenaData)maps.get(map);
-			if(data.getRegime().equals(BWType.bwTypeToRegime( ((BWParams)type).getBwType() ))
-					&& data.getMapType().equals( ((BWParams)type).getPlayerMode().getStringMode() )
-					) {
+			MapType mapType = ((BWParams)type).getPlayerMode();
+			if(mapType == MapType.DOUBLES) {
+				mapType = MapType.SOLO;
+			} else if(mapType == MapType.TRIOS) {
+				mapType = MapType.SQUADS;
+			}
+			if(data.getRegime().equals(BWType.bwTypeToRegime(((BWParams)type).getBwType())) && data.getMapType().equals(mapType.getStringMode())) {
 				mapicky.add(map);
 			}
-			/*
-			if(data.getMapType().equals(type)) {
-				mapicky.add(map);
-			}*/
 		}
-		Collections.shuffle(mapicky);
+		if(mapicky.size() > 3) {
+			return mapicky;
+		}
+		for(int i = 0; i < 3; i++) {
+			int rand = new Random().nextInt(mapicky.size());
+			mapyyy.add(mapicky.get(rand));
+		}
+		Collections.shuffle(mapyyy);
 		
 		return mapicky;
 		

@@ -9,11 +9,11 @@ import cn.nukkit.math.Vector3;
 import cn.nukkit.utils.TextFormat;
 import lombok.Getter;
 import lombok.Setter;
-import net.novaplay.api.minigames.TeamSettings;
+import net.novaplay.api.minigames.team.TeamSettings;
 import net.novaplay.bedwars.BWPlayer;
 import net.novaplay.bedwars.BedWars;
 
-public class BWTeam extends net.novaplay.api.minigames.Team{
+public class BWTeam extends net.novaplay.api.minigames.team.Team{
 	
 
 	@Getter
