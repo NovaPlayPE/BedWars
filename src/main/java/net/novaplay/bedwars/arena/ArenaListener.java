@@ -50,8 +50,13 @@ import net.novaplay.api.utils.Utils;
 import net.novaplay.bedwars.BWPlayer;
 import net.novaplay.bedwars.BWType;
 import net.novaplay.bedwars.BedWars;
+import net.novaplay.bedwars.arena.object.BWTeam;
 import net.novaplay.bedwars.arena.object.GameData;
 import net.novaplay.bedwars.arena.object.Trap;
+import net.novaplay.bedwars.arena.object.Upgrade;
+import net.novaplay.bedwars.arena.object.trap.BlindMine;
+import net.novaplay.bedwars.arena.object.trap.ExplosiveMine;
+import net.novaplay.bedwars.arena.shop.ShopBuyEvent;
 import net.novaplay.bedwars.entity.EggBuilderEntity;
 import net.novaplay.bedwars.entity.FireballEntity;
 import net.novaplay.bedwars.manager.BedWarsManager;
@@ -238,6 +243,16 @@ public class ArenaListener implements Listener {
 			}
 		}
 	}
+	
+	@EventHandler
+	public void shopBuy(ShopBuyEvent e) {
+		Player p = e.getPlayer();
+		GameData data = BedWars.getPlayer(p.getName()).getGameData();
+		BWTeam team = ((Arena) BedWars.get().getArenaManager().getArenaByPlayer(p)).getTeam(p);
+		if(e.getMainItem() == Item.get(Item.SANDSTONE,0,2)) {
+			e.setCancelled();
+		}
+	}
 
 	@EventHandler
 	public void quit(PlayerQuitEvent e) {
@@ -369,9 +384,12 @@ public class ArenaListener implements Listener {
 				a.placedBlocks.add(event.getBlock().asBlockVector3().asVector3());
 
 				Item item = event.getItem();
-				if (item.getCustomName().equals("§eBlinding Trap")) {
-					Trap trap = new Trap(event.getBlock(), a.getTeam(player));
+				if (item.getCustomName().equals("§eBlinding Mine")) {
+					Trap trap = new BlindMine(event.getBlock(), a.getTeam(player));
 					a.traps.add(trap);
+				} else if(item.getCustomName().equals("§4Explosive Mine")) {
+					Trap mine2 = new ExplosiveMine(event.getBlock(), a.getTeam(player), player, a);
+					a.traps.add(mine2);
 				}
 			}
 		}

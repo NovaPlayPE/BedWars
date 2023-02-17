@@ -10,6 +10,7 @@ import ru.ragnok123.menuAPI.inventory.InventoryMenu;
 import ru.ragnok123.menuAPI.inventory.InventoryMenuHandler;
 import ru.ragnok123.menuAPI.inventory.item.ItemClick;
 import cn.nukkit.Player;
+import cn.nukkit.Server;
 import cn.nukkit.inventory.Inventory;
 import cn.nukkit.item.Item;
 
@@ -83,11 +84,15 @@ public class InventoryShop extends BWShop {
 				String stringPrice = Lang.send(player, new String[] {"Price: %0 %1", "Цена: %0 %1"}, new String[] {String.valueOf(price.getPrice()), PriceItem.matchItem(priceItem).getTranslated(player)});
 				category.addElement(i, item, new ItemClick() {
 					@Override
-					public void onClick(Player player, Item item) {
+					public void onClick(Player player, Item itemm) {
 						Inventory inv = player.getInventory();
 						if(inv.contains(priceItem)) {
-							inv.removeItem(priceItem);
-							inv.addItem(items.getReveiceValues());
+							ShopBuyEvent ev = new ShopBuyEvent(player, item, items.getReveiceValues());
+							Server.getInstance().getPluginManager().callEvent(ev);
+							if(!ev.isCancelled()) {
+								inv.removeItem(priceItem);
+								inv.addItem(items.getReveiceValues());
+							}
 							return;
 						}
 						player.sendMessage(BedWars.get().getPrefix("c") + Lang.send(player, new String[] {

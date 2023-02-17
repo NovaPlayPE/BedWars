@@ -3,6 +3,7 @@ package net.novaplay.bedwars.arena.shop;
 import java.util.*;
 import cn.nukkit.Player;
 import cn.nukkit.item.Item;
+import cn.nukkit.item.ItemPotion;
 import net.novaplay.core.lang.Lang;
 
 public class ShopCategory {
@@ -18,6 +19,7 @@ public class ShopCategory {
 	public static int POTIONS = 5;
 	public static int CHESTS = 6;
 	public static int SPECIAL_ITEMS = 7;
+	public static int UPGRADES = 8;
 	
 	public BWShop shop;
 	protected int categoryId;
@@ -49,6 +51,8 @@ public class ShopCategory {
 			return new String[] {"&l&aCHESTS", "&l&aСУНДУКИ"};
 		case 7:
 			return new String[] {"&l&bSPECIAL ITEMS", "&l&bСПЕЦИАЛЬНЫЕ ВЕШИ"};
+		case 8:
+			return new String[] {"&l&9U&bP&gG&aR&8A&eD&4E&2S", "&l&9У&bЛ&gУ&aЧ&8Ш&eЕ&4Г&2И&6Я"};
 		}
 		return null;
 	}
@@ -66,11 +70,13 @@ public class ShopCategory {
 		case 4:
 			return Item.get(Item.GOLDEN_PICKAXE).setCustomName(Lang.send(p, getTranslations()));
 		case 5:
-			return Item.get(Item.STEAK).setCustomName(Lang.send(p, getTranslations()));
+			return Item.get(Item.POTION, ItemPotion.INSTANT_HEALTH).setCustomName(Lang.send(p, getTranslations()));
 		case 6:
 			return Item.get(Item.CHEST).setCustomName(Lang.send(p, getTranslations()));
 		case 7:
 			return Item.get(Item.TNT).setCustomName(Lang.send(p, getTranslations()));
+		case 8:
+			return Item.get(Item.ANVIL).setCustomName(Lang.send(p, getTranslations()));
 		}
 		return null;
 	}

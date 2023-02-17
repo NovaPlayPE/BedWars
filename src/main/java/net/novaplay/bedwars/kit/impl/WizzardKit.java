@@ -20,6 +20,43 @@ import net.novaplay.core.lang.Lang;
 public class WizzardKit implements Kit {
 
 	private boolean reloaded = true;
+	private ActivableItem posoch = new ActivableItem(Item.BLAZE_ROD, new String[] {}, pl -> {
+		BWPlayer d = BedWars.getPlayer(pl.getName());
+		if(reloaded) {
+			reloaded = false;
+			CompoundTag nbt = new CompoundTag()
+					.putList(new ListTag<DoubleTag>("Pos")
+							.add(new DoubleTag("", pl.x))
+							.add(new DoubleTag("", pl.y + pl.getEyeHeight()))
+							.add(new DoubleTag("", pl.z)))
+			        .putList(new ListTag<DoubleTag>("Motion")
+			        		.add(new DoubleTag("", -Math.sin(pl.yaw / 180 * Math.PI) * Math.cos(pl.pitch / 180 * Math.PI)))
+			        		.add(new DoubleTag("", -Math.sin(pl.pitch / 180 * Math.PI)))
+			        		.add(new DoubleTag("", Math.cos(pl.yaw / 180 * Math.PI) * Math.cos(pl.pitch / 180 * Math.PI))))
+			        .putList(new ListTag<FloatTag>("Rotation")
+			        		.add(new FloatTag("", (float) pl.yaw))
+			        		.add(new FloatTag("", (float) pl.pitch)))
+			        .putString("kit_id", "wizard")
+			        .putString("player",pl.getName())
+			        .putString("team", d.getArena().getTeam(pl).getName());
+			FireballEntity snowball = new FireballEntity(pl.chunk,nbt,pl);
+			snowball.setMotion(snowball.getMotion().multiply(1));
+			snowball.spawnToAll();
+			pl.getServer().getScheduler().scheduleDelayedTask(new Runnable() {
+				public void run() {
+					reloaded = true;
+					pl.sendMessage(Lang.send(pl, new String[] {
+							"&aMagic rod was reloaded",
+							"&aПосох зарядился"}));
+				}
+			},20*40);
+		} else {
+			pl.sendMessage(Lang.send(pl, new String[] {
+					"&cMagic rod needs to charge to launch",
+					"&cПосох нуждается в зарядке для выстрела"
+			}));
+		}
+	});
 	
 	public String getName() {
 		return "WIZZARD";
@@ -39,44 +76,6 @@ public class WizzardKit implements Kit {
 		
 		Item stick = Item.get(Item.STICK);
 		stick.addEnchantment(Enchantment.getEnchantment(Enchantment.ID_KNOCKBACK).setLevel(2));
-		
-		ActivableItem posoch = new ActivableItem(Item.BLAZE_ROD, new String[] {}, pl -> {
-			if(reloaded) {
-				reloaded = false;
-				CompoundTag nbt = new CompoundTag()
-						.putList(new ListTag<DoubleTag>("Pos")
-								.add(new DoubleTag("", p.x))
-								.add(new DoubleTag("", p.y + p.getEyeHeight()))
-								.add(new DoubleTag("", p.z)))
-				        .putList(new ListTag<DoubleTag>("Motion")
-				        		.add(new DoubleTag("", -Math.sin(p.yaw / 180 * Math.PI) * Math.cos(p.pitch / 180 * Math.PI)))
-				        		.add(new DoubleTag("", -Math.sin(p.pitch / 180 * Math.PI)))
-				        		.add(new DoubleTag("", Math.cos(p.yaw / 180 * Math.PI) * Math.cos(p.pitch / 180 * Math.PI))))
-				        .putList(new ListTag<FloatTag>("Rotation")
-				        		.add(new FloatTag("", (float) p.yaw))
-				        		.add(new FloatTag("", (float) p.pitch)))
-				        .putString("kit_id", "wizard")
-				        .putString("player",p.getName())
-				        .putString("team", d.getArena().getTeam(p).getName());
-				FireballEntity snowball = new FireballEntity(p.chunk,nbt,p);
-				snowball.setMotion(snowball.getMotion().multiply(1));
-				snowball.spawnToAll();
-				p.getServer().getScheduler().scheduleDelayedTask(new Runnable() {
-					public void run() {
-						reloaded = true;
-						p.sendMessage(Lang.send(p, new String[] {
-								"&aMagic rod was reloaded",
-								"&aПосох зарядился"}));
-					}
-				},20*40);
-			} else {
-				p.sendMessage(Lang.send(p, new String[] {
-						"&cMagic rod needs to charge to launch",
-						"&cПосох нуждается в зарядке для выстрела"
-				}));
-			}
-		});
-		
 		p.getInventory().addItem(posoch,stick);
 
 	}
@@ -107,42 +106,8 @@ public class WizzardKit implements Kit {
 	@Override
 	public void respawn(Player p) {
 		BWPlayer d = BedWars.getPlayer(p.getName());
-		ActivableItem posoch = new ActivableItem(Item.BLAZE_ROD, new String[] {}, pl -> {
-			if(reloaded) {
-				reloaded = false;
-				CompoundTag nbt = new CompoundTag()
-						.putList(new ListTag<DoubleTag>("Pos")
-								.add(new DoubleTag("", p.x))
-								.add(new DoubleTag("", p.y + p.getEyeHeight()))
-								.add(new DoubleTag("", p.z)))
-				        .putList(new ListTag<DoubleTag>("Motion")
-				        		.add(new DoubleTag("", -Math.sin(p.yaw / 180 * Math.PI) * Math.cos(p.pitch / 180 * Math.PI)))
-				        		.add(new DoubleTag("", -Math.sin(p.pitch / 180 * Math.PI)))
-				        		.add(new DoubleTag("", Math.cos(p.yaw / 180 * Math.PI) * Math.cos(p.pitch / 180 * Math.PI))))
-				        .putList(new ListTag<FloatTag>("Rotation")
-				        		.add(new FloatTag("", (float) p.yaw))
-				        		.add(new FloatTag("", (float) p.pitch)))
-				        .putString("kit_id", "wizard")
-				        .putString("player",p.getName())
-				        .putString("team", d.getArena().getTeam(p).getName());
-				FireballEntity snowball = new FireballEntity(p.chunk,nbt,p);
-				snowball.setMotion(snowball.getMotion().multiply(1));
-				snowball.spawnToAll();
-				p.getServer().getScheduler().scheduleDelayedTask(new Runnable() {
-					public void run() {
-						reloaded = true;
-						p.sendMessage(Lang.send(p, new String[] {
-								"&aMagic rod was reloaded",
-								"&aПосох зарядился"}));
-					}
-				},20*40);
-			} else {
-				p.sendMessage(Lang.send(p, new String[] {
-						"&cMagic rod needs to charge to launch",
-						"&cПосох нуждается в зарядке для выстрела"
-				}));
-			}
-		});
+		Item stick = Item.get(Item.STICK);
+		stick.addEnchantment(Enchantment.getEnchantment(Enchantment.ID_KNOCKBACK).setLevel(2));
 		p.getInventory().addItem(posoch);
 	}
 

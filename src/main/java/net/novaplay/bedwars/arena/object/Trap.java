@@ -7,7 +7,7 @@ import lombok.Getter;
 import lombok.Setter;
 import net.novaplay.core.lang.Lang;
 
-public class Trap {
+public abstract class Trap {
 	
 	@Getter
 	@Setter
@@ -18,19 +18,6 @@ public class Trap {
 	
 	public Trap(Block trap,BWTeam team) {this.team = team;this.trap = trap;}
 	
-	public void activate(Player p) {
-		Effect blindness = Effect.getEffect(Effect.BLINDNESS);
-		blindness.setAmplifier(100);
-		blindness.setDuration(120);
-		Effect slowness = Effect.getEffect(Effect.SLOWNESS);
-		slowness.setAmplifier(100);
-		slowness.setDuration(120);
-		p.addEffect(blindness);
-		p.addEffect(slowness);
-		p.getLevel().setBlock(trap,Block.get(Block.AIR));
-		getTeam().players.forEach((is,player) -> {
-			player.sendTitle(Lang.send(player, new String[] {"&l&cTRAP ACTIVATED", "&l&АКТИВИРОВАНА ЛОВУШКА"}));
-		});
-	}
+	public abstract void activate(Player p);
 
 }

@@ -14,12 +14,13 @@ import net.novaplay.bedwars.BWPlayer;
 import net.novaplay.bedwars.BedWars;
 
 public class BWTeam extends net.novaplay.api.minigames.team.Team{
-	
 
 	@Getter
 	@Setter
 	public Bed teamBed = null;
 	public ArrayList<MaterialSpawner> spawners = new ArrayList<>();
+	@Getter
+	public ArrayList<Upgrade> upgrades = new ArrayList<Upgrade>();
 
 	public boolean canRespawn = true;
 	
@@ -27,7 +28,26 @@ public class BWTeam extends net.novaplay.api.minigames.team.Team{
 	public BWTeam(TeamSettings settings, Vector3 pos, int maxPlayers) {
 		super(settings, pos, maxPlayers);
 	}
-
+	
+	public boolean addUpgrade(Upgrade upgrade) {
+		for(Upgrade u : getUpgrades()) {
+			if(u.getCode() == upgrade.getCode()) {
+				return false;
+			}
+			this.upgrades.add(upgrade);
+			return true;
+		}
+		return false;
+	}
+	
+	public boolean hasUpgrade(int code) {
+		for(Upgrade upgrade : getUpgrades()) {
+			if(upgrade.getCode() == code) {
+				return true;
+			}
+		}
+		return false;
+	}
 	
 	public void addMaterialSpawner(MaterialSpawner spawner) {
 		if(!spawners.contains(spawner)) {

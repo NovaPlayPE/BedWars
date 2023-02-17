@@ -67,7 +67,7 @@ public class Arena extends ITeamArena<BWTeam>{
 	
 	public ArenaData mapsData = null;
 	public ArrayList<Vector3> placedBlocks = new ArrayList<Vector3>();
-	public HashSet<Integer> allowedBlocks = new HashSet<Integer>(Arrays.asList(24, 26, 70, 92, 30, 42, 54, 89, 121, 19, 49, 45, 130));
+	//public HashSet<Integer> allowedBlocks = new HashSet<Integer>(Arrays.asList(24, 26, 70, 92, 30, 42, 54, 89, 121, 19, 49, 45, 130));
 	public VotingManager votingManager;
 	public ResourceSpawner spawnerManager;
 	public SpecialItems specItems;
@@ -274,6 +274,13 @@ public class Arena extends ITeamArena<BWTeam>{
 		this.aliveTeams = new ArrayList<BWTeam>(data.getTeams());
 		this.chestShop = new InventoryShop(data.getTemplate());
 		this.formShop = new FormShop(data.getTemplate());
+		if(((BWParams) getParameters()).getBwType() == BWType.CLASSIC) {
+			this.chestShop.setUpgrade(true);
+			this.formShop.setUpgrade(true);
+		}
+		
+		this.chestShop.loadCategories();
+		this.formShop.loadCategories();
 	}
 	
 	

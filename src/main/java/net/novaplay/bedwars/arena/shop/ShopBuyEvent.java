@@ -5,16 +5,22 @@ import cn.nukkit.event.Cancellable;
 import cn.nukkit.event.Event;
 import cn.nukkit.event.HandlerList;
 import cn.nukkit.item.Item;
+import lombok.Getter;
 
 public class ShopBuyEvent extends Event implements Cancellable {
 	
 	private static final HandlerList handlers = new HandlerList();
+	@Getter
 	private Player player;
-	private Item[] item;
+	@Getter
+	private Item mainItem;
+	@Getter
+	private Item[] items;
 	
-	public ShopBuyEvent(Player p, Item[] i) {
+	public ShopBuyEvent(Player p, Item mainItem, Item[] items) {
 		this.player = p;
-		this.item = i;
+		this.mainItem = mainItem;
+		this.items = items;
 	}
 	
 }

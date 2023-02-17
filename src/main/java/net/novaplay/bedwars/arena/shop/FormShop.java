@@ -1,6 +1,7 @@
 package net.novaplay.bedwars.arena.shop;
 
 import cn.nukkit.Player;
+import cn.nukkit.Server;
 import cn.nukkit.inventory.Inventory;
 import cn.nukkit.item.Item;
 import net.novaplay.bedwars.BedWars;
@@ -58,8 +59,12 @@ public class FormShop extends BWShop {
 					public void onResponse(Player player, Button button) {
 						Inventory inv = player.getInventory();
 						if(inv.contains(priceItem)) {
-							inv.removeItem(priceItem);
-							inv.addItem(items.getReveiceValues());
+							ShopBuyEvent ev = new ShopBuyEvent(player, item, items.getReveiceValues());
+							Server.getInstance().getPluginManager().callEvent(ev);
+							if(!ev.isCancelled()) {
+								inv.removeItem(priceItem);
+								inv.addItem(items.getReveiceValues());
+							}
 							menu.show(player);
 							return;
 						}
