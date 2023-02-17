@@ -1,6 +1,7 @@
 package net.novaplay.bedwars.arena;
 
 import java.util.ArrayList;
+import java.util.Map;
 
 import cn.nukkit.Player;
 import cn.nukkit.Server;
@@ -32,6 +33,7 @@ import cn.nukkit.event.player.PlayerMoveEvent;
 import cn.nukkit.event.player.PlayerQuitEvent;
 import cn.nukkit.event.player.PlayerRespawnEvent;
 import cn.nukkit.item.Item;
+import cn.nukkit.item.enchantment.Enchantment;
 import cn.nukkit.level.GlobalBlockPalette;
 import cn.nukkit.level.Position;
 import cn.nukkit.level.Sound;
@@ -60,6 +62,7 @@ import net.novaplay.bedwars.arena.shop.ShopBuyEvent;
 import net.novaplay.bedwars.entity.EggBuilderEntity;
 import net.novaplay.bedwars.entity.FireballEntity;
 import net.novaplay.bedwars.manager.BedWarsManager;
+import net.novaplay.bedwars.util.Constants;
 import net.novaplay.bedwars.util.EggBuilderUtil;
 import net.novaplay.bedwars.util.ExplosionUtil;
 import net.novaplay.core.lang.Lang;
@@ -114,7 +117,7 @@ public class ArenaListener implements Listener {
 							}
 						});
 					}
-					if (item.getCustomName().equals("§6Bridge Builder")) {
+					if (item.getCustomName().equals(Constants.BRIDGE)) {
 						event.setCancelled();
 						Utils.reduceItem(player, item);
 						CompoundTag nbt = new CompoundTag()
@@ -135,7 +138,7 @@ public class ArenaListener implements Listener {
 						e.setMotion(e.getMotion().multiply(1));
 						e.spawnToAll();
 						EggBuilderUtil.bridges.put(e, Block.get(Block.SANDSTONE));
-					} else if (item.getCustomName().equals("§6Teleport to base")) {
+					} else if (item.getCustomName().equals(Constants.TELEPORTER)) {
 						event.setCancelled();
 						Utils.reduceItem(player, item);
 						Effect nausea = Effect.getEffect(Effect.NAUSEA);
@@ -148,7 +151,7 @@ public class ArenaListener implements Listener {
 							}
 						}, 100);
 						player.teleport(a.getTeam(player).getTeamSpawn());
-					} else if (item.getCustomName().equals("§cRescue Platform")) {
+					} else if (item.getCustomName().equals(Constants.TELEPORTER)) {
 						event.setCancelled(); // xx0
 						Utils.reduceItem(player, item); // xxx
 						Vector3 vec = player.clone().subtract(0, 7, 0); // xx0
@@ -237,7 +240,7 @@ public class ArenaListener implements Listener {
 		if (mgr.inArena(d)) {
 			Arena a = (Arena) mgr.getArenaByPlayer(p);
 			if (a.game(p)) {
-				if (a.PHASE < a.GAME) {
+				if (a.PHASE != Arena.GAME) {
 					e.setCancelled();
 				}
 			}
@@ -249,8 +252,69 @@ public class ArenaListener implements Listener {
 		Player p = e.getPlayer();
 		GameData data = BedWars.getPlayer(p.getName()).getGameData();
 		BWTeam team = ((Arena) BedWars.get().getArenaManager().getArenaByPlayer(p)).getTeam(p);
-		if(e.getMainItem() == Item.get(Item.SANDSTONE,0,2)) {
+		
+		Item price = e.getPriceItem();
+		//Firstly handle upgrades
+		if(e.getMainItem().getCustomName().equals(Constants.UPGRADE_SHARPNESS)) {
 			e.setCancelled();
+			if(team.hasUpgrade(Upgrade.SHARPNESS)) {
+				p.sendMessage(BedWars.get().getPrefix("a") + Lang.send(p, new String[] {"You already have that upgrade", "У вас уже есть это улучшение"}));
+				return;
+			}
+			team.addUpgrade(Upgrade.get(Upgrade.SHARPNESS));
+			p.getInventory().removeItem(price);
+			
+			Enchantment sharpness = Enchantment.get(Enchantment.ID_DAMAGE_ALL).setLevel(2);
+			for(Player pla : team.players.values()) {
+				for(Map.Entry<Integer,Item> map : pla.getInventory().slots.entrySet()) {
+					Item it = map.getValue();
+					if(it.getId() == Item.WOODEN_SWORD || it.getId() == Item.STONE_SWORD || it.getId() == Item.IRON_SWORD
+							|| it.getId() == Item.DIAMOND_SWORD || it.getId() == Item.NETHERITE_SWORD) {
+					Item itemNew = Item.get(it.getId(), it.getDamage(), it.getCount());
+					itemNew.addEnchantment(sharpness);
+					pla.getInventory().removeItem(it);
+					pla.getInventory().setItem(map.getKey(), itemNew);
+					}
+				}
+				pla.sendMessage(BedWars.get().getPrefix("a") + Lang.send(pla, new String[] {
+						"%0 &r&abought &bSHARPNESS II &eupgrade&a.",
+						"%0 &r&aкупил &eапгрейд &bSHARPNESS II&a."
+				}, new String[] {data.getPlayer().getGameNick()}));
+			}
+			
+		} else if(e.getMainItem().getCustomName().equals(Constants.UPGRADE_HEAL_POOL)) {
+			if(team.hasUpgrade(Upgrade.HEAL_POOL)) {
+				p.sendMessage(BedWars.get().getPrefix("a") + Lang.send(p, new String[] {"You already have that upgrade", "У вас уже есть это улучшение"}));
+				return;
+			}
+			team.addUpgrade(Upgrade.get(Upgrade.HEAL_POOL));
+			p.getInventory().removeItem(price);
+			for(Player pla : team.players.values()) {
+				pla.sendMessage(BedWars.get().getPrefix("a") + Lang.send(pla, new String[] {
+						"%0 &r&abought &cHEAL POOL&a.",
+						"%0 &r&aкупил &cHEAL POOL&a."
+				}, new String[] {data.getPlayer().getGameNick()}));
+			}
+		} else if(e.getMainItem().getCustomName().equals(Constants.UPGRADE_PROTECTION)) {
+			if(team.hasUpgrade(Upgrade.PROTECTION)) {
+				p.sendMessage(BedWars.get().getPrefix("a") + Lang.send(p, new String[] {"You already have that upgrade", "У вас уже есть это улучшение"}));
+				return;
+			}
+			team.addUpgrade(Upgrade.get(Upgrade.PROTECTION));
+			p.getInventory().removeItem(price);
+		}
+		
+		///now other items
+		else if(e.getMainItem().getId() == Item.STONE_SWORD || e.getMainItem().getId() == Item.IRON_SWORD
+							|| e.getMainItem().getId() == Item.DIAMOND_SWORD || e.getMainItem().getId() == Item.NETHERITE_SWORD) {
+			if(team.hasUpgrade(Upgrade.SHARPNESS)) {
+				e.setCancelled();
+				Enchantment sharpness = Enchantment.get(Enchantment.ID_DAMAGE_ALL).setLevel(2);
+				Item newSword = new Item(e.getMainItem().getId(), e.getMainItem().getDamage(), e.getMainItem().getCount());
+				newSword.addEnchantment(sharpness);
+				p.getInventory().removeItem(price);
+				p.getInventory().addItem(newSword);
+			}
 		}
 	}
 
@@ -286,6 +350,7 @@ public class ArenaListener implements Listener {
 		BedWarsManager mgr = (BedWarsManager) BedWars.get().getArenaManager();
 		if (mgr.inArena(d)) {
 			Arena a = (Arena) mgr.getArenaByPlayer(p);
+			BWTeam team = a.getTeam(p);
 			if (a.PHASE >= Arena.GAME && a.game(p)) {
 				if (p.getY() < 5) {
 					if (d.getGameData().damager == null) {
@@ -303,6 +368,13 @@ public class ArenaListener implements Listener {
 							if (!trap.getTeam().getName().equals(a.getTeam(p).getName())) {
 								trap.activate(p);
 								a.traps.remove(trap);
+							}
+						}
+					}
+					if(team.hasUpgrade(Upgrade.HEAL_POOL)) {
+						if(team.getTeamSpawn().distance(p) <= 30) {
+							if(!p.hasEffect(Effect.REGENERATION)) {
+								p.addEffect(Effect.getEffect(Effect.REGENERATION).setDuration(20));
 							}
 						}
 					}
@@ -442,7 +514,7 @@ public class ArenaListener implements Listener {
 					if (mgr.inArena(p)) {
 						Arena a = (Arena) mgr.getArenaByPlayer(player);
 						ExplosionUtil explo = new ExplosionUtil(entity.getPosition(), 0.8, null);
-						explo.explode(a, entity.namedTag.getString("team"));
+						explo.explode(a, entity.namedTag.getString("team"), false);
 					}
 				}
 			}

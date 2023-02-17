@@ -15,11 +15,14 @@ public class ShopBuyEvent extends Event implements Cancellable {
 	@Getter
 	private Item mainItem;
 	@Getter
+	private Item priceItem;
+	@Getter
 	private Item[] items;
 	
-	public ShopBuyEvent(Player p, Item mainItem, Item[] items) {
+	public ShopBuyEvent(Player p, Item mainItem, Item priceItem, Item[] items) {
 		this.player = p;
 		this.mainItem = mainItem;
+		this.priceItem = priceItem;
 		this.items = items;
 	}
 	

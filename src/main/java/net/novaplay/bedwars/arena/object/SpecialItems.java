@@ -14,8 +14,8 @@ public class SpecialItems {
 
 	public Arena arena = null;
 	
-	public ActivableItem TEAMS_ITEM = null;
-	public ActivableItem VOTE_ITEM = null;
+	public static ActivableItem TEAMS_ITEM = null;
+	public static ActivableItem VOTE_ITEM = null;
 	
 	public SpecialItems(Arena arena) {
 		this.arena = arena;

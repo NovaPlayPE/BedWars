@@ -220,7 +220,6 @@ public class BWPlayer extends GamePlayer{
 		case "champion":
 			break;
 		}
-		//getPlayer().sendTitle(BWLang.t("rank_up",getPlayer()),BWLang.t("rank_new",getPlayer(),getPrefix()));
 		getPlayer().sendMessage(Lang.send(getPlayer(), new String[] {
 			BedWars.get().getPrefix("a")+"Congratulations, you become " + getPrefix(),
 			BedWars.get().getPrefix("a")+"Поздравляем, ты достиг уровня " + getPrefix()

@@ -87,7 +87,7 @@ public class InventoryShop extends BWShop {
 					public void onClick(Player player, Item itemm) {
 						Inventory inv = player.getInventory();
 						if(inv.contains(priceItem)) {
-							ShopBuyEvent ev = new ShopBuyEvent(player, item, items.getReveiceValues());
+							ShopBuyEvent ev = new ShopBuyEvent(player, item, priceItem, items.getReveiceValues());
 							Server.getInstance().getPluginManager().callEvent(ev);
 							if(!ev.isCancelled()) {
 								inv.removeItem(priceItem);

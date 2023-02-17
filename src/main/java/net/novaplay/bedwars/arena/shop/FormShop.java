@@ -59,7 +59,7 @@ public class FormShop extends BWShop {
 					public void onResponse(Player player, Button button) {
 						Inventory inv = player.getInventory();
 						if(inv.contains(priceItem)) {
-							ShopBuyEvent ev = new ShopBuyEvent(player, item, items.getReveiceValues());
+							ShopBuyEvent ev = new ShopBuyEvent(player, item, priceItem, items.getReveiceValues());
 							Server.getInstance().getPluginManager().callEvent(ev);
 							if(!ev.isCancelled()) {
 								inv.removeItem(priceItem);

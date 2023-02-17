@@ -19,6 +19,7 @@ import net.novaplay.bedwars.BedWars;
 import net.novaplay.bedwars.arena.Arena;
 import net.novaplay.bedwars.arena.object.Material;
 import net.novaplay.bedwars.arena.shop.ShopPrice.PriceItem;
+import net.novaplay.bedwars.util.Constants;
 import net.novaplay.core.item.ItemCrossbow;
 
 public abstract class BWShop {
@@ -97,11 +98,11 @@ public abstract class BWShop {
 		categories.add(chests);
 		
 		ShopCategory spec = new ShopCategory(this, ShopCategory.SPECIAL_ITEMS);
-		Item bridge = Item.get(Item.PRISMARINE_CRYSTALS,0,1).setCustomName("§6Bridge Builder");
-		Item mine1 = Item.get(Item.CARPET,DyeColor.YELLOW.getWoolData(),1).setCustomName("§eBlinding Mine");
-		Item mine2 = Item.get(Item.CARPET,DyeColor.RED.getWoolData(),1).setCustomName("§4Explosive Mine");
-		Item teleporter = Item.get(Item.STICK,0,1).setCustomName("§6Teleport to base");
-		Item rescue = Item.get(Item.SLIME_BLOCK,0,1).setCustomName("§cRescue Platform");
+		Item bridge = Item.get(Item.PRISMARINE_CRYSTALS,0,1).setCustomName(Constants.BRIDGE);
+		Item mine1 = Item.get(Item.CARPET,DyeColor.YELLOW.getWoolData(),1).setCustomName(Constants.MINE_1);
+		Item mine2 = Item.get(Item.CARPET,DyeColor.RED.getWoolData(),1).setCustomName(Constants.MINE_2);
+		Item teleporter = Item.get(Item.STICK,0,1).setCustomName(Constants.TELEPORTER);
+		Item rescue = Item.get(Item.SLIME_BLOCK,0,1).setCustomName(Constants.RESCUE);
 		Item pearl = Item.get(Item.ENDER_PEARL,0,1);
 		spec.addShopItem(new ShopItem(bridge, new ShopPrice(Material.TIER_BASIC,64,0)));
 		spec.addShopItem(new ShopItem(mine1, new ShopPrice(Material.TIER_BETTER,10,0)));
@@ -109,8 +110,13 @@ public abstract class BWShop {
 		spec.addShopItem(new ShopItem(teleporter, new ShopPrice(Material.TIER_BETTER,20,0)));
 		spec.addShopItem(new ShopItem(rescue, new ShopPrice(Material.TIER_EXTRA,1,0)));
 		spec.addShopItem(new ShopItem(pearl, new ShopPrice(Material.TIER_EXTRA,4,0)));
+		categories.add(spec);
+		
 		if(isUpgrade()) {
-			
+			ShopCategory up = new ShopCategory(this, ShopCategory.UPGRADES);
+			up.addShopItem(new ShopItem(Item.get(Item.IRON_SWORD).setCustomName(Constants.UPGRADE_SHARPNESS), new ShopPrice(Material.TIER_UPGRADE, 4, 0)));
+			//up.addShopItem(new ShopItem(Item.get(Item.IRON_CHESTPLATE).setCustomName(Constants.UPGRADE_PROTECTION), new ShopPrice(Material.TIER_UPGRADE, 4, 0)));
+			up.addShopItem(new ShopItem(Item.get(Item.GOLDEN_APPLE).setCustomName(Constants.UPGRADE_HEAL_POOL), new ShopPrice(Material.TIER_UPGRADE, 4, 0)));
 		}
 	}
 	
