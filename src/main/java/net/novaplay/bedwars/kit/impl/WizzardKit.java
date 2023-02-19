@@ -22,7 +22,7 @@ import net.novaplay.core.lang.Lang;
 public class WizzardKit implements Kit {
 
 	private boolean reloaded = true;
-	private ActivableItem posoch = new ActivableItem(Item.BLAZE_ROD, new String[] {}, pl -> {
+	private ActivableItem posoch = new ActivableItem(Item.BLAZE_ROD, new String[] {"&l&aMAGIC ROD", "&l&aВОЛШЕБНЫЙ ПОСОХ"}, pl -> {
 		Arena a = (Arena) BedWars.getInstance().getArenaManager().getArenaByPlayer(pl);
 		BWPlayer d = BedWars.getPlayer(pl.getName());
 		if(reloaded) {

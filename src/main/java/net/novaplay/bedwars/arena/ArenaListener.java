@@ -333,7 +333,8 @@ public class ArenaListener implements Listener {
 							|| e.getMainItem().getId() == Item.DIAMOND_SWORD || e.getMainItem().getId() == Item.NETHERITE_SWORD) {
 			if(team.hasUpgrade(Upgrade.SHARPNESS)) {
 				e.setCancelled();
-				Enchantment sharpness = Enchantment.get(Enchantment.ID_DAMAGE_ALL).setLevel(2);
+				Enchantment sharpness = Enchantment.get(Enchantment.ID_DAMAGE_ALL);
+				sharpness.setLevel(2);
 				Item newSword = new Item(e.getMainItem().getId(), e.getMainItem().getDamage(), e.getMainItem().getCount());
 				newSword.addEnchantment(sharpness);
 				p.getInventory().removeItem(price);
@@ -416,7 +417,6 @@ public class ArenaListener implements Listener {
 			if (a.PHASE < Arena.GAME) {
 				event.setCancelled();
 				player.dataPacket(pk);
-				player.sendMessage("blockBreak cancelled");
 			} else {
 				if (!a.placedBlocks.contains(event.getBlock().asBlockVector3().asVector3())) {
 					if(event.getBlock().getId() == BlockID.BED_BLOCK) {
@@ -448,14 +448,12 @@ public class ArenaListener implements Listener {
 								} else {
 									event.setCancelled();
 									player.dataPacket(pk);
-									player.sendMessage("blockBreak");
 								}
 							}
 						});
 					} else {
 						event.setCancelled();
 						player.dataPacket(pk);
-						player.sendMessage("blockBreak cancelled");
 					}
 				}
 			}
@@ -499,7 +497,7 @@ public class ArenaListener implements Listener {
 				e.setCancelled();
 				if (a.getTeam(p) == null) {
 					a.players.forEach((n, pla) -> {
-						pla.sendMessage("§7[§dLOBBY§7] " + p.getDisplayName() + " §l§7> " + e.getMessage());
+						pla.sendMessage("§7[§dLOBBY§7] " + p.getDisplayName() + " §7> " + e.getMessage());
 					});
 				} else {
 					if (e.getMessage().startsWith("!")) {
@@ -630,20 +628,20 @@ public class ArenaListener implements Listener {
 				Player damager = (Player)e.getDamager();
 				BWPlayer attacker = BedWars.getPlayer(damager.getName());
 				a.players.forEach((s,p) -> {
-					Lang.send(p,
+					p.sendMessage(BedWars.get().getPrefix("7") + Lang.send(p,
 							new String[] {new EngDeathMessages().getKillMessage(e.getCause(), true),
 					                        new RuDeathMessages().getKillMessage(e.getCause(), true)},
 							new String[] {target.getGameNick(),attacker.getGameNick()}
-							);
+							));
 					attacker.getGameData().addKill(1);
 				});
 			} else {
 				a.players.forEach((s,p) -> {
-					Lang.send(p,
+					p.sendMessage(BedWars.get().getPrefix("7") + Lang.send(p,
 							new String[] {new EngDeathMessages().getKillMessage(e.getCause(), false),
 					                        new RuDeathMessages().getKillMessage(e.getCause(), false)},
 							new String[] {target.getGameNick()}
-							);
+							));
 				});
 			}
 			
@@ -673,13 +671,15 @@ public class ArenaListener implements Listener {
 					}
 				}, 80);
 			} else { // tady uz je znicena
+				Vector3 v = a.getTeam(victim).getTeamSpawn();
+				target.getPlayer().teleport(v);
 				target.getPlayer().setMaxHealth(20);
 				target.getPlayer().setHealth(20);
 				target.getPlayer().removeAllEffects();
 				a.getTeam(victim).removePlayer(victim);
 				victim.getFoodData().setLevel(20);
 				victim.getInventory().clearAll();
-				a.proccessSpectator(victim, target);
+				a.addSpectator(victim);
 				//a.leave(victim, "lobby");
 				target.addLoses(1);
 			}

@@ -2,6 +2,11 @@ package net.novaplay.bedwars.arena.object;
 
 import cn.nukkit.item.Item;
 import cn.nukkit.math.Vector3;
+import cn.nukkit.utils.TextFormat;
+import net.novaplay.api.utils.SkinUtils;
+import net.novaplay.core.NovaCore;
+import net.novaplay.core.entity.NPC;
+import net.novaplay.core.entity.NPC.NPCClick;
 import cn.nukkit.level.Position;
 
 public class MaterialSpawner {
@@ -23,7 +28,7 @@ public class MaterialSpawner {
 	}
 	
 	public int delay() {
-		int i = 0;
+		int i = 20*60*5;
 		if(getMaterial().tier == Material.TIER_BASIC) {
 			i = 200;
 		} else if(getMaterial().tier == Material.TIER_BETTER) {

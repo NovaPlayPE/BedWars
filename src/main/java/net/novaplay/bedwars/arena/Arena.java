@@ -22,6 +22,7 @@ import net.novaplay.bedwars.BWType;
 import net.novaplay.bedwars.BedWars;
 import net.novaplay.bedwars.NPCOld;
 import net.novaplay.bedwars.arena.object.GameData;
+import net.novaplay.bedwars.arena.object.MaterialSpawner;
 import net.novaplay.bedwars.arena.object.SpecialItems;
 import net.novaplay.bedwars.arena.object.BWTeam;
 import net.novaplay.bedwars.arena.object.Trap;
@@ -166,10 +167,10 @@ public class Arena extends ITeamArena<BWTeam> {
 		level.unload();
 		BedWars.getInstance().worldMgr.deleteWorld(map, id);
 		map = "Voting";
-		level = null;
 		for (NPC npcs : villagerNPCs) {
 			npcs.destroy();
 		}
+		level = null;
 	}
 
 	public int getMinPlayers() {
@@ -491,7 +492,9 @@ public class Arena extends ITeamArena<BWTeam> {
 		BWTeam team = getTeam(p);
 		Item sword = Item.get(Item.WOODEN_SWORD);
 		if (team.hasUpgrade(Upgrade.SHARPNESS)) {
-			sword.addEnchantment(Enchantment.getEnchantment(Enchantment.ID_DAMAGE_ALL).setLevel(2));
+			Enchantment sharpness = Enchantment.getEnchantment(Enchantment.ID_DAMAGE_ALL);
+			sharpness.setLevel(2);
+			sword.addEnchantment(sharpness);
 		}
 		p.getInventory().addItem(sword);
 		if (BedWars.getPlayer(p.getName()).getGameData().hasKit()) {

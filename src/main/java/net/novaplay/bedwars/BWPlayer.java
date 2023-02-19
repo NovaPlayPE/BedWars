@@ -53,7 +53,7 @@ public class BWPlayer extends GamePlayer{
 	
 	public BWPlayer(Player player) {
 		super(player);
-
+		this.kitMgr = new KitManager(this.player);
 	}
 	
 	public GameData getGameData() {
@@ -100,7 +100,7 @@ public class BWPlayer extends GamePlayer{
 	
 	public String getGameNick() {
 		DisplayName display = getBaseData().getDisplayManager();
-		return display.getSuffix()+display.getColor()+display.getName();
+		return (getBaseData().getFakeManager().checkRank() ? getBaseData().getRank().getPrefix() : "") + display.getColor()+display.getName();
 	}
 	
 	public void setupTeamDisplayName(TextFormat color) {
@@ -357,7 +357,6 @@ public class BWPlayer extends GamePlayer{
 	}
 	
 	public void loadData() {
-		this.kitMgr = new KitManager(this.player);
 		NovaCore.getDatabase().select("bw_stats", "nickname", player.getName().toLowerCase(), map -> {
 			if(!map.isEmpty()) {
 				rank = (String) map.get("rank");
