@@ -6,6 +6,7 @@ import cn.nukkit.event.player.PlayerInteractEvent;
 import cn.nukkit.item.Item;
 import cn.nukkit.item.enchantment.Enchantment;
 import net.novaplay.api.kits.Kit;
+import net.novaplay.bedwars.util.Constants;
 import net.novaplay.core.lang.Lang;
 
 public class ProtectorKit implements Kit {
@@ -24,8 +25,7 @@ public class ProtectorKit implements Kit {
 	
 	@Override
 	public void giveKit(Player p) {
-		Item stick = Item.get(Item.STICK);
-		stick.addEnchantment(Enchantment.getEnchantment(Enchantment.ID_KNOCKBACK).setLevel(2));
+		Item stick = Item.get(Item.STICK).setCustomName(Constants.KNOCKBACK_STICK);
 		p.getInventory().addItem(Item.get(Item.SANDSTONE,0,16), Item.get(Item.END_STONE,0,32),stick ,Item.get(Item.APPLE,0,4));
 	}
 

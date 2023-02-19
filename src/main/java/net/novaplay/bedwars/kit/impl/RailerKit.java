@@ -5,6 +5,7 @@ import cn.nukkit.event.entity.EntityDamageByEntityEvent;
 import cn.nukkit.event.player.PlayerInteractEvent;
 import cn.nukkit.item.Item;
 import net.novaplay.api.kits.Kit;
+import net.novaplay.bedwars.util.Constants;
 import net.novaplay.core.lang.Lang;
 
 public class RailerKit implements Kit {
@@ -24,7 +25,7 @@ public class RailerKit implements Kit {
 	@Override
 	public void giveKit(Player p) {
 		Item item = new Item(Item.PRISMARINE_CRYSTALS,0,2);
-		item.setCustomName("§6Bridge Builder");
+		item.setCustomName(Constants.BRIDGE);
 		p.getInventory().addItem(item, Item.get(Item.APPLE,0,4));
 	}
 

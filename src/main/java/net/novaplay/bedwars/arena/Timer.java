@@ -7,18 +7,24 @@ import cn.nukkit.Player;
 import cn.nukkit.Server;
 import cn.nukkit.entity.Attribute;
 import cn.nukkit.item.Item;
+import cn.nukkit.level.GameRule;
 import cn.nukkit.level.Position;
 import cn.nukkit.level.Sound;
 import cn.nukkit.math.Vector3;
 import cn.nukkit.scheduler.Task;
+import cn.nukkit.utils.TextFormat;
 import net.novaplay.api.minigames.arena.ArenaTimer;
 import net.novaplay.api.minigames.arena.IArena;
 import net.novaplay.api.utils.ActivableItem;
+import net.novaplay.api.utils.SkinUtils;
 import net.novaplay.bedwars.BWPlayer;
 import net.novaplay.bedwars.BWType;
 import net.novaplay.bedwars.BedWars;
 import net.novaplay.bedwars.arena.object.BWTeam;
 import net.novaplay.bedwars.arena.object.MaterialSpawner;
+import net.novaplay.core.NovaCore;
+import net.novaplay.core.entity.NPC;
+import net.novaplay.core.entity.NPC.NPCClick;
 import net.novaplay.core.lang.Lang;
 import net.novaplay.core.player.NPlayer;
 import ru.ragnok123.menuAPI.form.impl.SimpleFormMenu;
@@ -32,17 +38,19 @@ public class Timer extends ArenaTimer<Arena>{
 	}
 
 	public Arena getArena() {
-		return (Arena)getArena();
+		return this.arena;
 	}
 	
 	public int drop = 0;
 	public String getTeammates(Player p) {
 		String list = "";
 		try {
-			for(Player pla : getArena().getTeam(p).players.values()) {
-				if(!pla.getName().equals(p.getName())) {
-					list += "|";
-					list += pla.getName();
+			if(this.arena.game(p)) {
+				for(Player pla : getArena().getTeam(p).players.values()) {
+					if(!pla.getName().equals(p.getName())) {
+						list += "|";
+						list += pla.getName();
+					}
 				}
 			}
 		} catch(NullPointerException e) {
@@ -50,30 +58,30 @@ public class Timer extends ArenaTimer<Arena>{
 		}
 		return list;
 	}
-	/*
-	public void sendBossBar() {
+	
+	public void sendBossBar(HashMap<String, Player> map) {
 		if(this.arena.players.size() > 0) {
-			for(Player player : this.arena.players.values()) {
+			for(Player player : map.values()) {
 				switch(this.arena.PHASE) {
-				case 0:
+				case Arena.WAITING_FOR_PLAYERS:
 					try {
 						String players = String.valueOf(this.arena.players.size());
 						String maxPlayers = String.valueOf(this.arena.maxPlayers);
 						String waitBar = Lang.send(player, new String[] {
-								"&fPlayers: &b"+players+"&7/&b"+maxPlayers+" &7| &fArena: &b"+this.arena.id +" &7| &cWAITING",
-								"&fИгроков: &b"+players+"&7/&b"+maxPlayers+" &7| &fАрена: &b"+this.arena.id+" &7| &cОЖИДАНИЕ"
+								"&fArena: &b"+String.valueOf(this.arena.getId()) +" &7| &cWAITING",
+								"&fАрена: &b"+String.valueOf(this.arena.getId())+" &7| &cОЖИДАНИЕ"
 						});
 						this.arena.bossBar.setText(player,waitBar);
 					}catch(NullPointerException e) {}
 					break;
-				case 1:
+				case Arena.COUNTDOWN:
 					try {
 						String players = String.valueOf(this.arena.players.size());
 						String maxPlayers = String.valueOf(this.arena.maxPlayers);
 						String time = this.arena.getTime(this.arena.time);
 						String countBar = Lang.send(player, new String[] {
-								"&fPlayers: &b"+players+"&7/&b"+maxPlayers+" &7| &fArena: &b"+this.arena.id +" &7| &fTime: &b"+time,
-								"&fИгроков: &b"+players+"&7/&b"+maxPlayers+" &7| &fАрена: &b"+this.arena.id+" &7| &fВремя: &b"+time
+								"&fArena: &b"+String.valueOf(this.arena.getId()) +" &7| &fTime: &b"+time,
+								"&fАрена: &b"+String.valueOf(this.arena.getId())+" &7| &fВремя: &b"+time
 						});
 						if(this.arena.time > 30) {
 							this.arena.bossBar.setText(countBar);	
@@ -87,17 +95,15 @@ public class Timer extends ArenaTimer<Arena>{
 						}
 					}catch(NullPointerException e) {}
 					break;
-				case 2:
-				case 3:
-				case 4:
+				case Arena.GAME:
 					try {
 						String team = this.arena.getTeam(player).getColor() + this.arena.getTeam(player).getName();
 						String players = String.valueOf(this.arena.players.size());
 						String maxPlayers = String.valueOf(this.arena.maxPlayers);
 						String time = this.arena.getTime(this.arena.time);
 						String gameBar = Lang.send(player, new String[] {
-								"&fPlayers: &b"+players+"&7/&b"+maxPlayers+" &7| &fTeam: "+team +" &7| &fTime: &b"+time,
-								"&fИгроков: &b"+players+"&7/&b"+maxPlayers+" &7| &fКомманда: "+team+" &7| &fВремя: &b"+time
+								"&fArena: &b"+String.valueOf(this.arena.getId()) +" &7| &fTime: &b"+time,
+								"&fArena: &b"+String.valueOf(this.arena.getId()) +" &7| &fTime: &b"+time
 						});
 						String teammatesBar = Lang.send(player, new String[] {
 								"&bTeammates: "+getTeammates(player),
@@ -106,7 +112,7 @@ public class Timer extends ArenaTimer<Arena>{
 						this.arena.bossBar.setText(player,gameBar,teammatesBar);	
 					}catch(NullPointerException e) {}
 					break;
-				case 5:
+				case Arena.END:
 					try {
 						String restartBar = Lang.send(player, new String[] {
 							"&aRestart in " + String.valueOf(this.arena.time),
@@ -118,7 +124,7 @@ public class Timer extends ArenaTimer<Arena>{
 				}
 			}
 		}
-	}*/
+	}
 	
 	public void checkAlive() {
 		for(Player p : this.arena.players.values()) {
@@ -152,9 +158,20 @@ public class Timer extends ArenaTimer<Arena>{
 									"&aУчастие в игре:\n&e- &b20 &aexp\n&e- &b20&e•\n" + winReward
 							}));
 					reward.show(p);
-					this.arena.PHASE = 5;
-					this.arena.time = 10;
+					this.arena.PHASE = Arena.END;
+					this.arena.time = 15;
 				}
+				this.arena.spectators.forEach((s,pla) -> {
+					BWPlayer dat = BedWars.getPlayer(pla.getName());
+					dat.getBaseData().addExperience(20);
+					dat.getBaseData().addMoney(20);
+					SimpleFormMenu reward = new SimpleFormMenu(Lang.send(p, new String[] {"&aREWARD", "&aНАГРАДА"}),
+							Lang.send(pla, new String[] {
+									"&aParcitipation:\n&e- &b20 &aexp\n&e- &b20&e•",
+									"&aУчастие в игре:\n&e- &b20 &aexp\n&e- &b20&e•"
+							}));
+					reward.show(pla);
+				});
 			}
 		}
 	}
@@ -173,6 +190,7 @@ public class Timer extends ArenaTimer<Arena>{
 			}));
 			p.setExperience(0, second);
 		}
+		sendBossBar(this.arena.players);
 		
 		switch(second) {
 		case 0:
@@ -185,13 +203,17 @@ public class Timer extends ArenaTimer<Arena>{
 						v.getTeamBed().destroyBed();
 					}
 				});
+				arena.gameScoreboard(p);
 				Vector3 v = arena.getTeam(p).getTeamSpawn();
 				p.teleport(new Position(v.x,v.y,v.z,arena.level));
 				arena.level.setTime(6000);
 				arena.level.checkTime();
 				arena.level.stopTime();
 				arena.level.checkTime();
+				arena.level.getGameRules().setGameRule(GameRule.DO_DAYLIGHT_CYCLE, false);
+				arena.level.getGameRules().setGameRule(GameRule.DO_WEATHER_CYCLE, false);
 				p.getInventory().clearAll();
+				arena.spawn(p,true);
 				BedWars.getPlayer(p.getName()).addGames(1);
 				p.sendTitle(Lang.send(p, new String[] {
 						"&aGAME STARTED",
@@ -200,15 +222,20 @@ public class Timer extends ArenaTimer<Arena>{
 						"&7> Good luck",
 						"&7> Удачи"
 				}));
-				if(BedWars.getPlayer(p.getName()).getGameData().hasKit()) {
-					BedWars.getPlayer(p.getName()).getGameData().getKit().giveKit(p);
-					p.sendMessage(Lang.send(p, new String[] {
-							BedWars.get().getPrefix("a") + "Given kit &b"+ BedWars.getPlayer(p.getName()).getGameData().getKit().getName(),
-							BedWars.get().getPrefix("a") + "Выдан класс &b"+ BedWars.getPlayer(p.getName()).getGameData().getKit().getName()
-					}));
+				int i = 0;
+				for(Vector3 pos : ((Arena)arena).getData().villagers) {
+					i++;
+					NPC npc = new NPC();
+					npc.setNpcId("villager");
+					npc.setClickMethod(NPCClick.RIGHT);
+					npc.setSize(1);
+					npc.setPosition(new Position(pos.x+0.5,pos.y+1,pos.z+0.5,arena.level));
+					npc.getNameManager().putLine(TextFormat.YELLOW + "RIGHT CLICK TO OPEN");
+					npc.getNameManager().putLine("");
+					npc.getNameManager().putLine(TextFormat.BOLD + "" + TextFormat.AQUA + "VILLAGER");
+					npc.setSkin(SkinUtils.from(NovaCore.SKINS_FOLDER, "villagerNPC.png"));
+					npc.spawn(p);
 				}
-			}
-			for(MaterialSpawner spawner : arena.getData().getMaterialSpawners()) {
 			}
 
 			break;
@@ -241,7 +268,9 @@ public class Timer extends ArenaTimer<Arena>{
 				p.sendTitle("§45");
 				p.getLevel().addSound(p, Sound.NOTE_HARP);
 				if(arena.getTeam(p) == null) {
-					arena.joinRandomTeam(p);
+					BWTeam team = arena.getSmallestTeam();
+					//System.out.println(team.getName());
+					arena.selectTeam(p, team);
 				}
 			}
 			arena.level = Server.getInstance().getLevelByName(arena.map + "_" + arena.getId());
@@ -249,9 +278,8 @@ public class Timer extends ArenaTimer<Arena>{
 		case 30:
 			arena.selectLevel();
 			for(Player p : arena.players.values()) {
-				p.getInventory().setItem(0, Item.get(Item.AIR));
+				p.getInventory().setItem(0, arena.TEAM_ITEM);
 				if(p.hasPermission("novaplay.mvp")) {
-					//ActivableItem vote_item = new ActivableItem();
 				}
 				p.sendMessage(Lang.send(p, new String[] {
 						BedWars.get().getPrefix("a") + "Selected map &e"+arena.map,
@@ -274,6 +302,8 @@ public class Timer extends ArenaTimer<Arena>{
 			});
 		}
 		checkAlive();
+		sendBossBar(this.arena.players);
+		sendBossBar(this.arena.spectators);
 		switch(second) {
 		case 1:
 		case 2:
@@ -316,6 +346,17 @@ public class Timer extends ArenaTimer<Arena>{
 									}));
 							reward.show(p);
 						}
+						this.arena.spectators.forEach((s,pla) -> {
+							BWPlayer dat = BedWars.getPlayer(pla.getName());
+							dat.getBaseData().addExperience(20);
+							dat.getBaseData().addMoney(20);
+							SimpleFormMenu reward = new SimpleFormMenu(Lang.send(p, new String[] {"&aREWARD", "&aНАГРАДА"}),
+									Lang.send(pla, new String[] {
+											"&aParcitipation:\n&e- &b20 &aexp\n&e- &b20&e•",
+											"&aУчастие в игре:\n&e- &b20 &aexp\n&e- &b20&e•"
+									}));
+							reward.show(pla);
+						});
 					}
 				}
 			} catch(NullPointerException e) {}
@@ -334,7 +375,11 @@ public class Timer extends ArenaTimer<Arena>{
 
 	@Override
 	public void tickEnd(int second) {
-		
+		if(second == 0) {
+			this.arena.destroyArena();
+		}
+		sendBossBar(this.arena.players);
+		sendBossBar(this.arena.spectators);
 	}
 
 }

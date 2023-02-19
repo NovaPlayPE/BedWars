@@ -4,7 +4,13 @@ import cn.nukkit.Player;
 import cn.nukkit.event.entity.EntityDamageByEntityEvent;
 import cn.nukkit.event.player.PlayerInteractEvent;
 import cn.nukkit.item.Item;
+import cn.nukkit.item.enchantment.Enchantment;
 import net.novaplay.api.kits.Kit;
+import net.novaplay.bedwars.BedWars;
+import net.novaplay.bedwars.arena.Arena;
+import net.novaplay.bedwars.arena.object.BWTeam;
+import net.novaplay.bedwars.arena.object.Upgrade;
+import net.novaplay.bedwars.util.Constants;
 import net.novaplay.core.lang.Lang;
 
 public class RusherKit implements Kit {
@@ -24,8 +30,15 @@ public class RusherKit implements Kit {
 	@Override
 	public void giveKit(Player p) {
 		Item item = new Item(Item.PRISMARINE_CRYSTALS,0,2);
-		item.setCustomName("§6Bridge Builder");
-		p.getInventory().addItem(Item.get(Item.WOODEN_SWORD,0,1), Item.get(Item.SANDSTONE,0,5), Item.get(Item.WOODEN_PICKAXE,0,1),item);
+		item.setCustomName(Constants.BRIDGE);
+		Arena a = (Arena) BedWars.get().getArenaManager().getArenaByPlayer(p);
+		BWTeam team = a.getTeam(p);
+		Item sword = Item.get(Item.STONE_SWORD);
+		if(team.hasUpgrade(Upgrade.SHARPNESS)) {
+			sword.addEnchantment(Enchantment.get(Enchantment.ID_DAMAGE_ALL).setLevel(2));
+		}
+		p.getInventory().setItem(0, sword);
+		p.getInventory().addItem(Item.get(Item.SANDSTONE,0,5), Item.get(Item.WOODEN_PICKAXE,0,1),item);
 
 	}
 

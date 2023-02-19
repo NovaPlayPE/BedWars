@@ -12,7 +12,9 @@ import cn.nukkit.event.entity.EntityDamageByEntityEvent;
 import cn.nukkit.event.player.PlayerInteractEvent;
 import net.novaplay.bedwars.BWPlayer;
 import net.novaplay.bedwars.BedWars;
+import net.novaplay.bedwars.arena.Arena;
 import net.novaplay.bedwars.entity.FireballEntity;
+import net.novaplay.bedwars.util.Constants;
 import net.novaplay.api.kits.Kit;
 import net.novaplay.api.utils.ActivableItem;
 import net.novaplay.core.lang.Lang;
@@ -21,6 +23,7 @@ public class WizzardKit implements Kit {
 
 	private boolean reloaded = true;
 	private ActivableItem posoch = new ActivableItem(Item.BLAZE_ROD, new String[] {}, pl -> {
+		Arena a = (Arena) BedWars.getInstance().getArenaManager().getArenaByPlayer(pl);
 		BWPlayer d = BedWars.getPlayer(pl.getName());
 		if(reloaded) {
 			reloaded = false;
@@ -38,7 +41,7 @@ public class WizzardKit implements Kit {
 			        		.add(new FloatTag("", (float) pl.pitch)))
 			        .putString("kit_id", "wizard")
 			        .putString("player",pl.getName())
-			        .putString("team", d.getArena().getTeam(pl).getName());
+			        .putString("team", a.getTeam(pl).getName());
 			FireballEntity snowball = new FireballEntity(pl.chunk,nbt,pl);
 			snowball.setMotion(snowball.getMotion().multiply(1));
 			snowball.spawnToAll();
@@ -74,8 +77,7 @@ public class WizzardKit implements Kit {
 	public void giveKit(Player p) {
 		BWPlayer d = BedWars.getPlayer(p.getName());
 		
-		Item stick = Item.get(Item.STICK);
-		stick.addEnchantment(Enchantment.getEnchantment(Enchantment.ID_KNOCKBACK).setLevel(2));
+		Item stick = Item.get(Item.STICK).setCustomName(Constants.KNOCKBACK_STICK);
 		p.getInventory().addItem(posoch,stick);
 
 	}
@@ -106,9 +108,8 @@ public class WizzardKit implements Kit {
 	@Override
 	public void respawn(Player p) {
 		BWPlayer d = BedWars.getPlayer(p.getName());
-		Item stick = Item.get(Item.STICK);
-		stick.addEnchantment(Enchantment.getEnchantment(Enchantment.ID_KNOCKBACK).setLevel(2));
-		p.getInventory().addItem(posoch);
+		Item stick = Item.get(Item.STICK).setCustomName(Constants.KNOCKBACK_STICK);
+		p.getInventory().addItem(posoch,stick);
 	}
 
 }

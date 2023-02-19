@@ -106,7 +106,7 @@ public class BedWars extends Minigame{
 		arenaManager = new BedWarsManager(this);
 		
 		mainBossbar = new BossBar();
-		Entity.registerEntity("NPC",NPC.class);
+		Entity.registerEntity("NPC",NPCOld.class);
 		new EggBuilderUtil();
 		
 		Server.getInstance().getScheduler().scheduleRepeatingTask(new Runnable() {
@@ -269,7 +269,7 @@ public class BedWars extends Minigame{
 		        .putShort("Health",5)
 		        .putCompound("Item", new CompoundTag()
 		        		.putShort("id", spawner.getMaterial().material.getId())
-		        		.putShort("Damage", 0)
+		        		.putShort("Damage", spawner.getMaterial().material.getDamage())
 		        		.putShort("Count", 1))
 		        .putShort("PickupDelay", 0);
 		return nbt;
@@ -549,7 +549,7 @@ public class BedWars extends Minigame{
 			i = Item.get(Item.EMERALD);
 			break;
 		case "l":
-			i = Item.get(Item.DYE, ItemDye.LAPIS_LAZULI);
+			i = Item.get(351,4);
 			break;
 		case "b":
 			i = Item.get(Item.BRICK);

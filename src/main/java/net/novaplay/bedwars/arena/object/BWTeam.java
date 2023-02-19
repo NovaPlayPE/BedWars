@@ -79,14 +79,15 @@ public class BWTeam extends net.novaplay.api.minigames.team.Team{
 		String bed = "";
 		if(this.getTeamBed().isDestroyed()){
 			if(this.players.size() > 0) {
-				bed = TextFormat.GREEN + String.valueOf(players.size());
+				bed = getFirstLetter() + TextFormat.WHITE + " " +getName() + TextFormat.RESET + TextFormat.GREEN + "     " + String.valueOf(players.size());
 			} else {
-				bed = TextFormat.RED+"✘";
+				bed = getFirstLetter() + TextFormat.WHITE + " " +getName() + TextFormat.RESET + TextFormat.RED+"     ✘";
 			}
 		} else {
-			bed = TextFormat.GREEN+"♥";
+			//bed = TextFormat.GREEN+"♥";
+			bed = getFirstLetter() + TextFormat.WHITE + " " +getName() + TextFormat.RESET +  TextFormat.GREEN+"     ♥";
 		}
-		return getName() + ": " + bed;
+		return bed;
 	}
 	
 	public String getStatus() {

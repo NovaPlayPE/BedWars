@@ -8,9 +8,9 @@ import cn.nukkit.network.protocol.AddPlayerPacket;
 import cn.nukkit.network.protocol.DataPacket;
 import net.novaplay.core.entity.BasicNPC;
 
-public class NPC extends BasicNPC {
+public class NPCOld extends BasicNPC {
 
-	public NPC(FullChunk chunk, CompoundTag nbt) {
+	public NPCOld(FullChunk chunk, CompoundTag nbt) {
 		super(chunk, nbt);
 	}
 	

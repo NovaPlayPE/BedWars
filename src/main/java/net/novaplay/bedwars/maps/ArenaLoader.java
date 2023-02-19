@@ -94,23 +94,16 @@ public class ArenaLoader {
 			Material material = new Material(it, tier);
 			MaterialSpawner s = new MaterialSpawner(new Vector3(spawnerX, spawnerY, spawnerZ), material);
 			data.addMaterialSpawner(s);
-		}/*
-		int goldGenerators = generators.getInt("goldGenerators");
-		int clockGenerators = generators.getInt("clockGenerators");
-		if(goldGenerators >= 1) {
-			for(int bronz = 1; bronz <= goldGenerators; bronz++) {
-				MaterialSpawner spawner = new MaterialSpawner(new Vector3(generators.getInt("gold."+bronz+".X"), 
-						generators.getInt("gold."+bronz+".Y"), generators.getInt("gold."+bronz+".Z")), Item.get(Item.GOLD_INGOT));
-				data.addMaterialSpawner(spawner);
-			}
-		} 
-		if(clockGenerators >= 1) {
-			for(int bronz = 1; bronz <= clockGenerators; bronz++) {
-				MaterialSpawner spawner = new MaterialSpawner(new Vector3(generators.getInt("clock."+bronz+".X"), 
-						generators.getInt("clock."+bronz+".Y"), generators.getInt("clock."+bronz+".Z")), Item.get(Item.CLOCK));
-				data.addMaterialSpawner(spawner);
-			}
-		} */
+		}
+		List<String> villagers = config.getList("villagers");
+		for(String pos : villagers) {
+			String[] spawnerData = pos.split(";");
+			int X = Integer.valueOf(spawnerData[0]);
+			int Y = Integer.valueOf(spawnerData[1]);
+			int Z = Integer.valueOf(spawnerData[2]);
+			Vector3 vec = new Vector3(X, Y, Z);
+			data.addVillager(vec);
+		}
 		
 		return data;
 	}

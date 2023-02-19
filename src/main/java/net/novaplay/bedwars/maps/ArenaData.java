@@ -12,7 +12,7 @@ import net.novaplay.api.minigames.IArenaData;
 import net.novaplay.bedwars.arena.object.*;
 import net.novaplay.bedwars.arena.shop.ShopTemplate;
 
-public class ArenaData implements IArenaData{
+public class ArenaData implements IArenaData, Cloneable{
 	
 	public static String ISLANDS_TYPE_8 = "8";
 	public static String ISLANDS_TYPE_4 = "4";
@@ -31,6 +31,7 @@ public class ArenaData implements IArenaData{
 	private String author;
 	public ArrayList<BWTeam> teams = new ArrayList<BWTeam>();
 	public ArrayList<MaterialSpawner> spawners = new ArrayList<>();
+	public ArrayList<Vector3> villagers = new ArrayList<>();
 	@Getter
 	@Setter
 	public ShopTemplate template;
@@ -45,6 +46,12 @@ public class ArenaData implements IArenaData{
 	public void addMaterialSpawner(MaterialSpawner spawner) {
 		if(!spawners.contains(spawner)) {
 			spawners.add(spawner);
+		}
+	}
+	
+	public void addVillager(Vector3 pos) {
+		if(!villagers.contains(pos)) {
+			villagers.add(pos);
 		}
 	}
 	
@@ -74,5 +81,9 @@ public class ArenaData implements IArenaData{
 		return teams.size();
 	}
 	
-
+	public Object clone() throws CloneNotSupportedException
+    {
+        return super.clone();
+    }
+	
 }

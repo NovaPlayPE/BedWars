@@ -6,6 +6,11 @@ import cn.nukkit.event.player.PlayerInteractEvent;
 import cn.nukkit.item.Item;
 import cn.nukkit.item.enchantment.Enchantment;
 import net.novaplay.api.kits.Kit;
+import net.novaplay.bedwars.BedWars;
+import net.novaplay.bedwars.arena.Arena;
+import net.novaplay.bedwars.arena.object.BWTeam;
+import net.novaplay.bedwars.arena.object.Upgrade;
+import net.novaplay.bedwars.util.Constants;
 import net.novaplay.core.lang.Lang;
 
 public class KnightKit implements Kit {
@@ -24,10 +29,18 @@ public class KnightKit implements Kit {
 	
 	@Override
 	public void giveKit(Player p) {
-		Item stick = Item.get(Item.STICK);
-		stick.addEnchantment(Enchantment.getEnchantment(Enchantment.ID_KNOCKBACK).setLevel(2));
-		p.getInventory().addItem(Item.get(Item.STONE_SWORD),stick);
+		Arena a = (Arena) BedWars.get().getArenaManager().getArenaByPlayer(p);
+		BWTeam team = a.getTeam(p);
+		Item stick = Item.get(Item.STICK).setCustomName(Constants.KNOCKBACK_STICK);
+		//stick.addEnchantment(Enchantment.getEnchantment(Enchantment.ID_KNOCKBACK).setLevel(2));
+		Item sword = Item.get(Item.STONE_SWORD);
+		if(team.hasUpgrade(Upgrade.SHARPNESS)) {
+			sword.addEnchantment(Enchantment.get(Enchantment.ID_DAMAGE_ALL).setLevel(2));
+		}
+		p.getInventory().setItem(0, sword);
+		p.getInventory().addItem(stick);
 		p.getInventory().setArmorItem(1, Item.get(Item.CHAIN_CHESTPLATE));
+		p.getInventory().setArmorItem(2, Item.get(Item.CHAIN_LEGGINGS));
 
 	}
 
@@ -55,8 +68,7 @@ public class KnightKit implements Kit {
 
 	@Override
 	public void respawn(Player p) {
-		// TODO Auto-generated method stub
-		
+		giveKit(p);
 	}
 
 }

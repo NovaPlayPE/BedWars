@@ -39,10 +39,10 @@ public class BedWarsManager extends ArenaManager{
 		if(!file.exists()) {
 			ArrayList<String> mapy = new ArrayList<String>();
 			mapy.add("bwTest"); mapy.add("bwTest2");
-			cfg.set("maps", mapy);
+			cfg.set("arenas", mapy);
 			cfg.save();
 		}
-		ArrayList<String> mapy = (ArrayList<String>) cfg.getStringList("maps");
+		ArrayList<String> mapy = (ArrayList<String>) cfg.getStringList("arenas");
 		for(String map : mapy) {
 			ArenaData mapData = ArenaLoader.loadArenaData(map);
 			maps.put(map, mapData);
@@ -76,7 +76,7 @@ public class BedWarsManager extends ArenaManager{
 				mapicky.add(map);
 			}
 		}
-		if(mapicky.size() > 3) {
+		if(mapicky.size() < 4) {
 			return mapicky;
 		}
 		for(int i = 0; i < 3; i++) {

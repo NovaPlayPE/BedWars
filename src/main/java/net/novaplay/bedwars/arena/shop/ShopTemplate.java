@@ -12,7 +12,7 @@ public class ShopTemplate {
 	private Material[] template;
 	
 	public ShopTemplate(String template) {
-		String[] items = template.split(";");
+		String[] items = template.split("/");
 		this.template = new Material[] {convertItemToMaterial(items[0],Material.TIER_BASIC),
 				convertItemToMaterial(items[1],Material.TIER_BETTER),
 				convertItemToMaterial(items[2],Material.TIER_UPGRADE),

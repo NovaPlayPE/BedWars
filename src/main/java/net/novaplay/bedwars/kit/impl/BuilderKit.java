@@ -24,7 +24,7 @@ public class BuilderKit implements Kit {
 	
 	@Override
 	public void giveKit(Player p) {
-		p.getInventory().addItem(Item.get(Item.WOODEN_PICKAXE),Item.get(Item.SANDSTONE,0,64),Item.get(Item.APPLE,0,4));
+		p.getInventory().addItem(Item.get(Item.WOODEN_PICKAXE),Item.get(Item.SANDSTONE,0,32),Item.get(Item.APPLE,0,4));
 	}
 
 	@Override

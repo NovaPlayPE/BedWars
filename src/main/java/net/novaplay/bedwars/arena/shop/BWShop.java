@@ -117,28 +117,7 @@ public abstract class BWShop {
 			up.addShopItem(new ShopItem(Item.get(Item.IRON_SWORD).setCustomName(Constants.UPGRADE_SHARPNESS), new ShopPrice(Material.TIER_UPGRADE, 4, 0)));
 			//up.addShopItem(new ShopItem(Item.get(Item.IRON_CHESTPLATE).setCustomName(Constants.UPGRADE_PROTECTION), new ShopPrice(Material.TIER_UPGRADE, 4, 0)));
 			up.addShopItem(new ShopItem(Item.get(Item.GOLDEN_APPLE).setCustomName(Constants.UPGRADE_HEAL_POOL), new ShopPrice(Material.TIER_UPGRADE, 4, 0)));
-		}
-	}
-	
-	public void checkForArmor(Player p, Item[] items) {
-		TeamSettings settings = BedWars.getPlayer(p.getName()).getArena().getTeam(p).getSettings();
-		for(Item item : items) {
-			if(item instanceof ItemHelmetLeather) {
-				ItemHelmetLeather i2 = (ItemHelmetLeather)item;
-				i2.setColor(settings.getMeta());
-			}
-			if(item instanceof ItemChestplateLeather) {
-				ItemChestplateLeather i2 = (ItemChestplateLeather)item;
-				i2.setColor(settings.getMeta());
-			}
-			if(item instanceof Item) {
-				ItemLeggingsLeather i2 = (ItemLeggingsLeather)item;
-				i2.setColor(settings.getMeta());
-			}
-			if(item instanceof ItemChestplateLeather) {
-				ItemBootsLeather i2 = (ItemBootsLeather)item;
-				i2.setColor(settings.getMeta());
-			}
+			categories.add(up);
 		}
 	}
 	

@@ -28,8 +28,8 @@ public class MaterialSpawner {
 			i = 200;
 		} else if(getMaterial().tier == Material.TIER_BETTER) {
 			i = 1200;
-		} else if(getMaterial().tier == Material.TIER_UPGRADE) {
-			i = 2400;
+		} else if(getMaterial().tier == Material.CLOCK) {
+			i = 20*60;
 		//} else if(getMaterial().getId() == Item.CLOCK) {
 		//	i = 3600;
 		}

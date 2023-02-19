@@ -17,6 +17,7 @@ public class GameData implements IGameData{
 	@Getter
 	private BWPlayer player;
 	
+	@Getter
 	private int kills = 0;
 	private int deaths = 0;
 	private int beds = 0;
@@ -24,10 +25,6 @@ public class GameData implements IGameData{
 	private int highKillStreak;
 	
 	public boolean dead = false;
-	
-	
-	public Player damager = null;
-	public Player target = null;
 	
 	
 	public Kit kit = null;

@@ -56,10 +56,6 @@ public class BWPlayer extends GamePlayer{
 
 	}
 	
-	public Arena getArena() {
-		return (Arena)getArena();
-	}
-	
 	public GameData getGameData() {
 		return (GameData)this.gameData;
 	}
@@ -361,7 +357,7 @@ public class BWPlayer extends GamePlayer{
 	}
 	
 	public void loadData() {
-		kitMgr = new KitManager(this.player);
+		this.kitMgr = new KitManager(this.player);
 		NovaCore.getDatabase().select("bw_stats", "nickname", player.getName().toLowerCase(), map -> {
 			if(!map.isEmpty()) {
 				rank = (String) map.get("rank");

@@ -8,6 +8,8 @@ import cn.nukkit.potion.Effect;
 import net.novaplay.api.kits.Kit;
 import net.novaplay.api.utils.ActivableItem;
 import net.novaplay.api.utils.Utils;
+import net.novaplay.bedwars.BedWars;
+import net.novaplay.bedwars.arena.object.GameData;
 import net.novaplay.core.lang.Lang;
 
 public class GhostKit implements Kit {
@@ -21,8 +23,8 @@ public class GhostKit implements Kit {
 	@Override
 	public String getDescription(Player p) {
 		String description = Lang.send(p, new String[] {
-				"&aWhen you buy kit &fGhost&a, you get this:\n&e- for every 5 hits you get gtick for being invisible for 5 seconds\n&bPrice: &f10000&ecoins",
-				"&aЕсли ты купишь класс &fПризрак&a, ты получишь:\n&e- За каждые 5 ударов ты получишь предмет для становления невидимым на 5 секунд\n&bЦена: &f10000&eмонет"
+				"&aWhen you buy kit &fGhost&a, you get this:\n&e- for every 5 kills you get gtick for being invisible for 5 seconds\n&bPrice: &f10000&ecoins",
+				"&aЕсли ты купишь класс &fПризрак&a, ты получишь:\n&e- За каждые 5 убийств ты получишь предмет для становления невидимым на 5 секунд\n&bЦена: &f10000&eмонет"
 		});
 		return description;
 	}
@@ -41,10 +43,9 @@ public class GhostKit implements Kit {
 	@Override
 	public void useDanage(EntityDamageByEntityEvent e) {
 		if(e.getDamager() instanceof Player) {	
-			hits++;
-			if(hits == 5) {
-				hits = 0;
-				Player p = (Player)e.getDamager();
+			Player p = (Player)e.getDamager();
+			GameData data = BedWars.getPlayer(p.getName().toLowerCase()).getGameData();
+			if(data.getKills() % 5 == 0) {
 				ActivableItem item = new ActivableItem(Item.STICK, new String[] {"&l&fMake me invisible", "&l&fСтать невидимым"}, pl -> {
 					Utils.reduceItem(p, p.getInventory().getItemInHand());
 					Effect invis = Effect.getEffect(Effect.INVISIBILITY);
@@ -64,7 +65,7 @@ public class GhostKit implements Kit {
 						}
 					},100);
 				});
-				p.getInventory().addItem(item);
+				item.giveItem(p);
 			}
 		}
 	}
