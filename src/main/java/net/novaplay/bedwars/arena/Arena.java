@@ -257,7 +257,8 @@ public class Arena extends ITeamArena<BWTeam> {
 	}
 
 	/*
-	 * BEDWARS Players: 0/16
+	 * BEDWARS 
+	 * Players: 0/16
 	 * 
 	 * Mode: Solo
 	 * 
@@ -281,18 +282,18 @@ public class Arena extends ITeamArena<BWTeam> {
 		obj.registerScore("5", "   ", 5);
 		obj.registerScore("4", Lang.send(player, new String[] { "&fStarting in &a60s", "&fНачало через &a60с" }), 4);
 		obj.registerScore("3", "  ", 3);
-		obj.registerScore("2", Lang.send(player, new String[] { "&fKit: &aNONE", "&fКласс: &aОТСУТСТВУЕТ" }), 2);
+		obj.registerScore("2", Lang.send(player, new String[] { "&fKit: &cNONE", "&fКласс: &cОТСУТСТВУЕТ" }), 2);
 		obj.registerScore("1", " ", 1);
 		obj.registerScore("0", NovaCore.webScore, 0);
 		board.addUpdater(b -> {
 			GameData data = BedWars.getPlayer(player.getName()).getGameData();
-			String kitName = data.hasKit() ? data.getKit().getName()
-					: Lang.send(player, new String[] { "NONE", "ОТСУТСТВУЕТ" });
+			String kitName = data.hasKit() ? TextFormat.GREEN + data.getKit().getName()
+					: Lang.send(player, new String[] { "&cNONE", "&cОТСУТСТВУЕТ" });
 			obj.setScoreText("8", Lang.send(player, new String[] { "&fPlayers: &a%0/%1", "&fИгроков: &a%0/%1" },
 					new String[] { String.valueOf(this.players.size()), String.valueOf(getMaxPlayers()) }));
 			obj.setScoreText("4", Lang.send(player, new String[] { "&fStarting in &a%0s", "&fНачало через &a%0с" },
 					new String[] { String.valueOf(this.time) }));
-			obj.setScoreText("2", Lang.send(player, new String[] { "&fKit: &e", "&fКласс: &e" }) + kitName);
+			obj.setScoreText("2", Lang.send(player, new String[] { "&fKit: ", "&fКласс: " }) + kitName);
 		});
 		GTScoreboard.sendScoreboard(player, board);
 	}
