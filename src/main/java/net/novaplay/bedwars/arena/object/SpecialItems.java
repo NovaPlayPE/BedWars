@@ -8,7 +8,6 @@ import ru.ragnok123.menuAPI.form.impl.elements.Button;
 import ru.ragnok123.menuAPI.form.impl.response.ButtonResponse;
 import net.novaplay.api.utils.ActivableItem;
 import net.novaplay.bedwars.arena.Arena;
-import net.novaplay.bedwars.arena.voting.VotingMap;
 
 public class SpecialItems {
 
@@ -34,19 +33,6 @@ public class SpecialItems {
 			});
 			form.show(pl);
 		}); 
-		
-		VOTE_ITEM = new ActivableItem(Item.EMPTY_MAP, new String[] {"&l&2MAP VOTE","&l&2ВЫБРАТЬ КАРТУ"}, pla -> {
-			SimpleFormMenu menu = new SimpleFormMenu(Lang.send(pla, new String[] {"&l&2MAPS","&l&2КАРТЫ"}),"");
-			for(VotingMap mapka : arena.votingManager.maps) {
-				menu.addButton("§l§aMap: " + mapka.getName() + " §7(VOTES: §b"+arena.votingManager.getVotes(mapka)+"§7)",Button.PathMethod.PATH,"textures/items/map_locked.png", new ButtonResponse() {
-					@Override
-					public void onResponse(Player player, Button button) {
-							arena.votingManager.vote(player,mapka);
-					}
-				});
-			}
-			menu.show(pla);
-		});
 	}
 
 }

@@ -14,6 +14,8 @@ import net.novaplay.api.minigames.arena.ArenaManager;
 import net.novaplay.api.minigames.arena.IArena;
 import net.novaplay.api.minigames.arena.ITeamArena;
 import net.novaplay.api.minigames.team.TeamSettings;
+import net.novaplay.api.minigames.voting.VotingManager;
+import net.novaplay.api.minigames.voting.VotingMap;
 import net.novaplay.api.player.GamePlayer;
 import net.novaplay.api.utils.ActivableItem;
 import net.novaplay.api.utils.SkinUtils;
@@ -31,8 +33,6 @@ import net.novaplay.bedwars.arena.shop.BWShop;
 import net.novaplay.bedwars.arena.shop.FormShop;
 import net.novaplay.bedwars.arena.shop.InventoryShop;
 import net.novaplay.bedwars.arena.shop.old.Shop;
-import net.novaplay.bedwars.arena.voting.VotingManager;
-import net.novaplay.bedwars.arena.voting.VotingMap;
 import net.novaplay.bedwars.maps.ArenaData;
 import net.novaplay.common.social.Party;
 import net.novaplay.core.NovaCore;
@@ -113,22 +113,6 @@ public class Arena extends ITeamArena<BWTeam> {
 					BedWars.getInstance().addButtons(player, switcher, typ, null);
 					switcher.show(player);
 				}
-			});
-
-	public ActivableItem VOTE_ITEM = new ActivableItem(Item.EMPTY_MAP, new String[] { "&2MAP VOTE", "&2ВЫБРАТЬ КАРТУ" },
-			pla -> {
-				SimpleFormMenu menu = new SimpleFormMenu(Lang.send(pla, new String[] { "&l&2MAPS", "&l&2КАРТЫ" }), "");
-				for (VotingMap mapka : votingManager.maps) {
-					menu.addButton(
-							"§l§aMap: " + mapka.getName() + " §7(VOTES: §b" + votingManager.getVotes(mapka) + "§7)",
-							Button.PathMethod.PATH, "textures/items/map_locked.png", new ButtonResponse() {
-								@Override
-								public void onResponse(Player player, Button button) {
-									votingManager.vote(player, mapka);
-								}
-							});
-				}
-				menu.show(pla);
 			});
 
 	public ActivableItem TEAM_ITEM = new ActivableItem(Item.BED, new String[] { "&cSELECT TEAM", "&cВЫБРАТЬ КОМАНДУ" },
@@ -397,17 +381,6 @@ public class Arena extends ITeamArena<BWTeam> {
 		}
 	}
 
-	public String getTime(int seconds) {
-		int h = seconds / 3600;
-		int m = (seconds % 3600) / 60;
-		int s = seconds % 60;
-		String sh = (h > 0 ? String.valueOf(h) + " " + "h" : "");
-		String sm = (m < 10 && m > 0 && h > 0 ? "0" : "")
-				+ (m > 0 ? (h > 0 && s == 0 ? String.valueOf(m) : String.valueOf(m) + " " + "min") : "");
-		String ss = (s == 0 && (h > 0 || m > 0) ? ""
-				: (s < 10 && (h > 0 || m > 0) ? "0" : "") + String.valueOf(s) + " " + "sec");
-		return sh + (h > 0 ? " " : "") + sm + (m > 0 ? " " : "") + ss;
-	}
 
 	public ArenaData getData() {
 		return mapsData;
@@ -468,7 +441,7 @@ public class Arena extends ITeamArena<BWTeam> {
 		// if it's voting time
 		waitScoreboard(player);
 		if (PHASE == 0 || PHASE == 1 && time > 30) {
-			player.getInventory().setItem(0, VOTE_ITEM);
+			player.getInventory().setItem(0, VotingManager.giveVoteItem(player, votingManager));
 			player.getInventory().setItem(4, kitItem);
 			player.getInventory().setItem(8, leaveItem);
 		} else if (PHASE == 1 && time <= 30 && time > 0) { // there is no voting now

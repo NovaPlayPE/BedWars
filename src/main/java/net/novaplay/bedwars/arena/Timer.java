@@ -17,6 +17,7 @@ import net.novaplay.api.minigames.arena.ArenaTimer;
 import net.novaplay.api.minigames.arena.IArena;
 import net.novaplay.api.utils.ActivableItem;
 import net.novaplay.api.utils.SkinUtils;
+import net.novaplay.api.utils.Utils;
 import net.novaplay.bedwars.BWPlayer;
 import net.novaplay.bedwars.BWType;
 import net.novaplay.bedwars.BedWars;
@@ -78,10 +79,10 @@ public class Timer extends ArenaTimer<Arena>{
 					try {
 						String players = String.valueOf(this.arena.players.size());
 						String maxPlayers = String.valueOf(this.arena.maxPlayers);
-						String time = this.arena.getTime(this.arena.time);
+						String time = Utils.getTime(this.arena.time);
 						String countBar = Lang.send(player, new String[] {
-								"&fArena: &b"+String.valueOf(this.arena.getId()) +" &7| &fTime: &b"+time,
-								"&fАрена: &b"+String.valueOf(this.arena.getId())+" &7| &fВремя: &b"+time
+								"&fArena: &bbw-"+String.valueOf(this.arena.getId()) +" &7| &fTime: &b"+time,
+								"&fАрена: &bbw-"+String.valueOf(this.arena.getId())+" &7| &fВремя: &b"+time
 						});
 						if(this.arena.time > 30) {
 							this.arena.bossBar.setText(countBar);	
@@ -100,10 +101,10 @@ public class Timer extends ArenaTimer<Arena>{
 						String team = this.arena.getTeam(player).getColor() + this.arena.getTeam(player).getName();
 						String players = String.valueOf(this.arena.players.size());
 						String maxPlayers = String.valueOf(this.arena.maxPlayers);
-						String time = this.arena.getTime(this.arena.time);
+						String time = Utils.getTime(this.arena.time);
 						String gameBar = Lang.send(player, new String[] {
-								"&fArena: &b"+String.valueOf(this.arena.getId()) +" &7| &fTime: &b"+time,
-								"&fArena: &b"+String.valueOf(this.arena.getId()) +" &7| &fTime: &b"+time
+								"&fArena: &bbw-"+String.valueOf(this.arena.getId()) +" &7| &fTime: &b"+time,
+								"&fArena: &bbw-"+String.valueOf(this.arena.getId()) +" &7| &fTime: &b"+time
 						});
 						String teammatesBar = Lang.send(player, new String[] {
 								"&bTeammates: "+getTeammates(player),
@@ -319,8 +320,8 @@ public class Timer extends ArenaTimer<Arena>{
 			try {
 				for(Player p : this.arena.players.values()) {
 					p.sendMessage(Lang.send(p, new String[] {
-							BedWars.get().getPrefix("a")+"Game ends in &b"+this.arena.getTime(second),
-							BedWars.get().getPrefix("a")+"Игра закончится через &b"+this.arena.getTime(second)
+							BedWars.get().getPrefix("a")+"Game ends in &b"+Utils.getTime(second),
+							BedWars.get().getPrefix("a")+"Игра закончится через &b"+Utils.getTime(second)
 					}));
 				}
 				} catch(NullPointerException e) {}
