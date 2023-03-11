@@ -283,9 +283,14 @@ public class Arena extends ITeamArena<BWTeam> {
 	}
 
 	/*
-	 * BEDWARS RED: ♥ BLUE: 5 GREEN: ✘ YELLOW: ✘
+	 * BEDWARS 
+	 * R RED: ♥
+	 * B BLUE: 5
+	 * G GREEN: ✘
+	 * Y YELLOW: ✘
 	 * 
-	 * TIME| Kit: NONE
+	 * Bed time: 05:00
+	 * Kit: NONE
 	 * 
 	 * www.nova-play.eu
 	 */
