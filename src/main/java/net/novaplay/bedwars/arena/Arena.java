@@ -345,7 +345,7 @@ public class Arena extends ITeamArena<BWTeam> {
 	 * 
 	 */
 
-	public void loadArenaData(ArenaData data) {
+	private void loadArenaData(ArenaData data) {
 		this.mapsData = data;
 		this.aliveTeams = new ArrayList<BWTeam>(data.getTeams());
 		for(BWTeam teams : getTeams()) {
@@ -377,7 +377,7 @@ public class Arena extends ITeamArena<BWTeam> {
 		this.votingManager = null;
 	}
 
-	public void loadArenaLevel() {
+	protected void loadArenaLevel() {
 		try {
 			BedWars.getInstance().worldMgr.restartArena(this.map, this.id);
 			Server.getInstance().loadLevel(this.map + "_" + id);
@@ -409,13 +409,13 @@ public class Arena extends ITeamArena<BWTeam> {
 	 * 
 	 */
 
-	public void initGameData(GamePlayer pla) {
+	protected void initGameData(GamePlayer pla) {
 		BWPlayer player = (BWPlayer) pla;
 		GameData data = new GameData(player);
 		player.setGameData(data);
 	}
 
-	public void processSpawn(Player player, GamePlayer play) {
+	protected void processSpawn(Player player, GamePlayer play) {
 		BWPlayer pl = (BWPlayer) play;
 		BedWars.getBossBar().removePlayer(player);
 		player.removeAllEffects();
@@ -456,7 +456,7 @@ public class Arena extends ITeamArena<BWTeam> {
 		}
 	}
 
-	public void proccessSpectator(Player player, GamePlayer play) {
+	protected void proccessSpectator(Player player, GamePlayer play) {
 		player.getInventory().setItem(4, SPECTATOR_NEXT);
 		player.teleport(level.getSafeSpawn());
 	}

@@ -672,9 +672,9 @@ public class ArenaListener implements Listener {
 				}, 80);
 			} else { // tady uz je znicena
 				Vector3 v = a.getTeam(victim).getTeamSpawn();
-				target.getPlayer().teleport(v);
 				target.getPlayer().setMaxHealth(20);
 				target.getPlayer().setHealth(20);
+				target.getPlayer().teleport(v);
 				target.getPlayer().removeAllEffects();
 				a.getTeam(victim).removePlayer(victim);
 				victim.getFoodData().setLevel(20);
