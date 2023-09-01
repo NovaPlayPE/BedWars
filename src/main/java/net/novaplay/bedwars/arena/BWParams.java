@@ -10,11 +10,11 @@ public class BWParams extends ArenaParameters {
 	@Getter
 	private BWType bwType;
 	@Getter
-	private MapType playerMode;
+	private MapType mapMode;
 	
-	public BWParams(BWType type, MapType playerMode) {
+	public BWParams(BWType type, MapType mapMode) {
 		this.bwType = type;
-		this.playerMode = playerMode;
+		this.mapMode = mapMode;
 	}
 	
 	@Override
@@ -26,7 +26,7 @@ public class BWParams extends ArenaParameters {
 		default -> type = "undefined";
 		}
 		
-		return type + "AND" + this.playerMode.getStringMode();
+		return type + "AND" + this.mapMode.getStringMode();
 	}
 
 }

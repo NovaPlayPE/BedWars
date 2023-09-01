@@ -101,6 +101,7 @@ public class BedWars extends Minigame{
 		worldMgr = new ArenaWorldManager();
 		//loadWorlds();
 		new File(getServer().getDataPath() + "arenas/").mkdirs();
+		worldMgr.cleanDirectory(new File(getServer().getDataPath()+"worlds/"));
 		getServer().getPluginManager().registerEvents(this,this);
 
 		arenaManager = new BedWarsManager(this);
@@ -373,7 +374,14 @@ public class BedWars extends Minigame{
 					SimpleFormMenu switcher = new SimpleFormMenu(typ.getFormTitle(), Lang.send(
 							p,
 							typ.getTranslations(),
-							new String[] {}));
+							new String[] {
+									String.valueOf(((BedWarsManager) arenaManager).getAllPlayers(new BWParams(typ, MapType.SOLO))),
+									String.valueOf(((BedWarsManager) arenaManager).getAllPlayers(new BWParams(typ, MapType.DOUBLES))),
+									String.valueOf(((BedWarsManager) arenaManager).getAllPlayers(new BWParams(typ, MapType.TRIOS))),
+									String.valueOf(((BedWarsManager) arenaManager).getAllPlayers(new BWParams(typ, MapType.SQUADS))),
+									String.valueOf(((BedWarsManager) arenaManager).getAllPlayers(new BWParams(typ, MapType.OCTETS)))
+									}
+							));
 					addButtons(p,switcher,typ,party);
 					switcher.show(p);
 				}
@@ -382,7 +390,13 @@ public class BedWars extends Minigame{
 				SimpleFormMenu switcher = new SimpleFormMenu(typ.getFormTitle(), Lang.send(
 						p,
 						typ.getTranslations(),
-						new String[] {}));
+						new String[] {
+								String.valueOf(((BedWarsManager) arenaManager).getAllPlayers(new BWParams(typ, MapType.SOLO))),
+								String.valueOf(((BedWarsManager) arenaManager).getAllPlayers(new BWParams(typ, MapType.DOUBLES))),
+								String.valueOf(((BedWarsManager) arenaManager).getAllPlayers(new BWParams(typ, MapType.TRIOS))),
+								String.valueOf(((BedWarsManager) arenaManager).getAllPlayers(new BWParams(typ, MapType.SQUADS))),
+								String.valueOf(((BedWarsManager) arenaManager).getAllPlayers(new BWParams(typ, MapType.OCTETS)))
+								}));
 				addButtons(p,switcher,typ,null);
 				switcher.show(p);
 			}

@@ -31,6 +31,16 @@ public class BedWarsManager extends ArenaManager{
 	public BedWarsManager(Minigame plugin) {
 		super(plugin);
 	}
+	
+	public int getAllPlayers(BWParams params) {
+		int pl = 0;
+		for(IArena arenas : getArenas()) {
+			if(arenas.getParameters().paramsToString().equals(params.paramsToString())) {
+				pl += arenas.players.size();
+			}
+		}
+		return pl;
+	}
 
 	public void loadMaps() {
 		File file = new File(BedWars.getInstance().getDataFolder() + "/arenas.yml");
@@ -66,7 +76,7 @@ public class BedWarsManager extends ArenaManager{
 		ArrayList<String> mapyyy = new ArrayList<String>();
 		for(String map : mapy.keySet()) {
 			ArenaData data = (ArenaData)maps.get(map);
-			MapType mapType = ((BWParams)type).getPlayerMode();
+			MapType mapType = ((BWParams)type).getMapMode();
 			if(mapType == MapType.DOUBLES) {
 				mapType = MapType.SOLO;
 			} else if(mapType == MapType.TRIOS) {

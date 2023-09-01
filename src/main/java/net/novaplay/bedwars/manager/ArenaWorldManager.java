@@ -14,8 +14,17 @@ public class ArenaWorldManager {
 	}
 
 	public void restartArena(String worldname, int id) throws IOException {
-		deleteWorld(worldname,id);
+		deleteWorld(worldname, id);
 		copyWorld(worldname, id);
+	}
+
+	public void cleanDirectory(File dir) {
+		for (File file : dir.listFiles()) {
+			if (file.getName().equals("bedwars_lobby")) {
+			} else {
+				file.delete();
+			}
+		}
 	}
 
 	public void copyWorld(String worldname, String from, String to) {
@@ -29,15 +38,15 @@ public class ArenaWorldManager {
 	}
 
 	public void copyWorld(String worldname, int id) {
-    	try {
-    		Server server = Server.getInstance();
-    		File from = new File(server.getDataPath() + "/arenas/" + worldname);
-    		File to = new File(server.getDataPath() + "/worlds/" + worldname + "_" + id);
-    		FileUtils.copyDirectory(from, to);
-    	} catch (IOException e) {
+		try {
+			Server server = Server.getInstance();
+			File from = new File(server.getDataPath() + "/arenas/" + worldname);
+			File to = new File(server.getDataPath() + "/worlds/" + worldname + "_" + id);
+			FileUtils.copyDirectory(from, to);
+		} catch (IOException e) {
 			e.printStackTrace();
 		}
-    }
+	}
 
 	public void deleteWorld(String worldname, int id) {
 		try {

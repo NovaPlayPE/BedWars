@@ -164,7 +164,7 @@ public class Arena extends ITeamArena<BWTeam> {
 
 	public int getMaxPlayers() {
 		int i = 0;
-		switch (((BWParams) getParameters()).getPlayerMode().getStringMode()) {
+		switch (((BWParams) getParameters()).getMapMode().getStringMode()) {
 		case "octets":
 			i = 16;
 			break;
@@ -186,7 +186,7 @@ public class Arena extends ITeamArena<BWTeam> {
 	
 	private int getMaxTeamPlayers() {
 		int i = 0;
-		switch (((BWParams) getParameters()).getPlayerMode().getStringMode()) {
+		switch (((BWParams) getParameters()).getMapMode().getStringMode()) {
 		case "octets":
 			i = 18;
 			break;

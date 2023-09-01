@@ -43,7 +43,7 @@ public class WizzardKit implements Kit {
 			        .putString("player",pl.getName())
 			        .putString("team", a.getTeam(pl).getName());
 			FireballEntity snowball = new FireballEntity(pl.chunk,nbt,pl);
-			snowball.setMotion(snowball.getMotion().multiply(1));
+			snowball.setMotion(snowball.getMotion().multiply(1.8));
 			snowball.spawnToAll();
 			pl.getServer().getScheduler().scheduleDelayedTask(new Runnable() {
 				public void run() {
