@@ -47,7 +47,7 @@ public class ShopPrice {
 				return PriceItem.REDSTONE;
 			} else if(item.getId() == Item.EMERALD) {
 				return PriceItem.EMERALD;
-			} else if(item.getId() == Item.DYE && item.getDamage() == ItemDye.LAPIS_LAZULI) {
+			} else if(item.getId() == Item.DYE && item.getDamage() == 4) {
 				return PriceItem.LAPIS;
 			} else if(item.getId() == Item.CLOCK) {
 				return PriceItem.CLOCK;
