@@ -134,7 +134,7 @@ public class BWPlayer extends GamePlayer{
 	}
 	
 	public void addLoses(int loses) {
-		this.loses = loses;
+		this.loses += loses;
 	}
 	
 	public int getBeds() {
