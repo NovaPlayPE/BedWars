@@ -3,7 +3,7 @@ package net.novaplay.bedwars.kit;
 import java.util.*;
 
 import cn.nukkit.Player;
-import net.novaplay.api.kits.BaseKitManager;
+import net.novaplay.api.minigames.kits.BaseKitManager;
 import net.novaplay.bedwars.BWPlayer;
 import net.novaplay.bedwars.BedWars;
 import net.novaplay.bedwars.kit.data.*;

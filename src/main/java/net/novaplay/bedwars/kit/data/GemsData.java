@@ -1,8 +1,8 @@
 package net.novaplay.bedwars.kit.data;
 
 import cn.nukkit.Player;
-import net.novaplay.api.kits.KitData;
-import net.novaplay.api.player.GamePlayer;
+import net.novaplay.api.minigames.kits.KitData;
+import net.novaplay.api.minigames.player.GamePlayer;
 import net.novaplay.bedwars.BWPlayer;
 import net.novaplay.bedwars.BedWars;
 import net.novaplay.core.lang.Lang;

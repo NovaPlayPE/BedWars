@@ -5,7 +5,7 @@ import cn.nukkit.event.entity.EntityDamageByEntityEvent;
 import cn.nukkit.event.player.PlayerInteractEvent;
 import cn.nukkit.item.Item;
 import cn.nukkit.item.enchantment.Enchantment;
-import net.novaplay.api.kits.Kit;
+import net.novaplay.api.minigames.kits.Kit;
 import net.novaplay.bedwars.util.Constants;
 import net.novaplay.core.lang.Lang;
 

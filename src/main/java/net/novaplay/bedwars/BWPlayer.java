@@ -3,7 +3,7 @@ package net.novaplay.bedwars;
 import cn.nukkit.utils.TextFormat;
 import lombok.Getter;
 import lombok.Setter;
-import net.novaplay.api.player.GamePlayer;
+import net.novaplay.api.minigames.player.GamePlayer;
 import net.novaplay.bedwars.arena.Arena;
 import net.novaplay.bedwars.arena.object.GameData;
 import net.novaplay.bedwars.kit.KitManager;

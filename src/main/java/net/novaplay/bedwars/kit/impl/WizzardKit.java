@@ -15,7 +15,7 @@ import net.novaplay.bedwars.BedWars;
 import net.novaplay.bedwars.arena.Arena;
 import net.novaplay.bedwars.entity.FireballEntity;
 import net.novaplay.bedwars.util.Constants;
-import net.novaplay.api.kits.Kit;
+import net.novaplay.api.minigames.kits.Kit;
 import net.novaplay.api.utils.ActivableItem;
 import net.novaplay.core.lang.Lang;
 
